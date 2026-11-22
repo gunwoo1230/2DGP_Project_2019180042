@@ -4,7 +4,7 @@
 #   python tools/pixelfx/fx.py list frost               이펙트 찾기 (id, 이름, 태그, 설명)
 #   python tools/pixelfx/fx.py preview fire/torch       미리보기 contact.png 만들기 (.tools/pixelfx-out/)
 #   python tools/pixelfx/fx.py bake impacts/dust-puff   resource/fx/dust-puff.png + .json 만들기
-#       --name 이름   --opts '{"palette":["#102","#fff"]}'   --seed 3   --fps 12   --shrink 2
+#       --name 이름   --opts '{"palette":["#102","#fff"]}'   --seed 3   --fps 12   --shrink 2   --tint '#e8dcc8' --tint-k 0.5
 #   python tools/pixelfx/fx.py new impacts/my-hit [--loop]   새 이펙트 초안 -> tools/pixelfx/custom/impacts/my-hit.js
 #   python tools/pixelfx/fx.py tool check.mjs impacts/my-hit  pixelfx node 도구 그대로 실행 (act.mjs 등)
 #   python tools/pixelfx/fx.py baked                    resource/fx에 구워 둔 이펙트 목록
@@ -255,7 +255,20 @@ def shrink_sheet(png_path, data, n):
     px['pivot'] = [v // n for v in px['pivot']]
 
 
-def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1):
+def tint_sheet(png_path, color, k):
+    # 밝은 장면용: 모든 픽셀 색을 color 쪽으로 k만큼 섞음 (알파는 그대로)
+    # pixelfx의 연기·먼지 그늘은 어두운 배경 기준이라 낮 장면에서 검게 보일 때 씀
+    w, h, rows = read_png(png_path)
+    c = [int(color.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)]
+    for r in rows:
+        for x in range(w):
+            if r[x * 4 + 3]:
+                for i in range(3):
+                    r[x * 4 + i] = round(r[x * 4 + i] * (1 - k) + c[i] * k)
+    write_png(png_path, w, h, rows)
+
+
+def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1, tint=None, tint_k=0.5):
     # 렌더 -> 시트(PNG+JSON) -> resource/fx/<name>.png/.json, shrink > 1이면 1/shrink로 줄임
     if '/' not in fx_id:
         sys.exit('이펙트 id는 <분류>/<이름> (예: impacts/dust-puff)')
@@ -269,9 +282,13 @@ def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1):
     data['meta']['image'] = f'{name}.png'
     if shrink > 1:
         shrink_sheet(FX_DIR / f'{name}.png', data, shrink)
+    if tint:
+        tint_sheet(FX_DIR / f'{name}.png', tint, tint_k)
     # 다시 구울 때 같은 결과가 나오도록 출처를 적어 둠
     data['meta']['pixelfx']['source'] = {'commit': COMMIT, 'opts': json.loads(opts) if opts else None,
                                          'seed': seed, 'fps': fps, 'shrink': shrink}
+    if tint:
+        data['meta']['pixelfx']['source']['tint'] = [tint, tint_k]
     (FX_DIR / f'{name}.json').write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding='utf-8')
     px = data['meta']['pixelfx']
     print(f'{FX_DIR / name}.png/.json  ({px["frames"]}프레임, {px["frameSize"][0]}x{px["frameSize"][1]}, '
@@ -343,6 +360,8 @@ def main():
         if name == 'bake':
             s.add_argument('--name')
             s.add_argument('--shrink', type=int, default=1, help='시트를 1/N로 줄임 (게임에서 N배로 그려 픽셀 크기 맞춤)')
+            s.add_argument('--tint', help='굽고 나서 모든 색을 이 색(#rrggbb) 쪽으로 섞음 (낮 장면에서 어두운 연기 그늘 밝히기)')
+            s.add_argument('--tint-k', type=float, default=0.5, help='--tint 섞는 정도 (0 ~ 1)')
     s = sub.add_parser('new')
     s.add_argument('id')
     s.add_argument('--loop', action='store_true')
@@ -361,7 +380,7 @@ def main():
     elif a.cmd == 'preview':
         cmd_preview(a.id, a.opts, a.seed, a.fps)
     elif a.cmd == 'bake':
-        cmd_bake(a.id, a.name, a.opts, a.seed, a.fps, a.shrink)
+        cmd_bake(a.id, a.name, a.opts, a.seed, a.fps, a.shrink, a.tint, a.tint_k)
     elif a.cmd == 'new':
         cmd_new(a.id, a.loop)
     elif a.cmd == 'tool':

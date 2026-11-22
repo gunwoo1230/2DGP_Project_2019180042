@@ -1,0 +1,376 @@
+{
+ "frames": [
+  {
+   "filename": "pull-dust 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 1",
+   "frame": {
+    "x": 60,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 2",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 3",
+   "frame": {
+    "x": 0,
+    "y": 34,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 4",
+   "frame": {
+    "x": 60,
+    "y": 34,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 5",
+   "frame": {
+    "x": 120,
+    "y": 34,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 6",
+   "frame": {
+    "x": 0,
+    "y": 68,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 7",
+   "frame": {
+    "x": 60,
+    "y": 68,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 8",
+   "frame": {
+    "x": 120,
+    "y": 68,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 9",
+   "frame": {
+    "x": 0,
+    "y": 102,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 10",
+   "frame": {
+    "x": 60,
+    "y": 102,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 11",
+   "frame": {
+    "x": 120,
+    "y": 102,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 12",
+   "frame": {
+    "x": 0,
+    "y": 136,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 13",
+   "frame": {
+    "x": 60,
+    "y": 136,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pull-dust 14",
+   "frame": {
+    "x": 120,
+    "y": 136,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "pull-dust.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 180,
+   "h": 170
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "pull-dust",
+    "from": 0,
+    "to": 14,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/pull-dust",
+   "name": "Pull dust",
+   "fps": 30,
+   "loop": true,
+   "frames": 15,
+   "frameSize": [
+    60,
+    34
+   ],
+   "pivot": [
+    30,
+    30
+   ],
+   "columns": 3,
+   "source": {
+    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "opts": null,
+    "seed": null,
+    "fps": null,
+    "shrink": 1
+   }
+  }
+ }
+}

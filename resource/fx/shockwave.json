@@ -1,0 +1,442 @@
+{
+ "frames": [
+  {
+   "filename": "dust-wave 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 1",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 2",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 3",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 4",
+   "frame": {
+    "x": 0,
+    "y": 22,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 5",
+   "frame": {
+    "x": 40,
+    "y": 22,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 6",
+   "frame": {
+    "x": 80,
+    "y": 22,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 7",
+   "frame": {
+    "x": 120,
+    "y": 22,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 8",
+   "frame": {
+    "x": 0,
+    "y": 44,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 9",
+   "frame": {
+    "x": 40,
+    "y": 44,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 10",
+   "frame": {
+    "x": 80,
+    "y": 44,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 11",
+   "frame": {
+    "x": 120,
+    "y": 44,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 12",
+   "frame": {
+    "x": 0,
+    "y": 66,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 13",
+   "frame": {
+    "x": 40,
+    "y": 66,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 14",
+   "frame": {
+    "x": 80,
+    "y": 66,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 15",
+   "frame": {
+    "x": 120,
+    "y": 66,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 16",
+   "frame": {
+    "x": 0,
+    "y": 88,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust-wave 17",
+   "frame": {
+    "x": 40,
+    "y": 88,
+    "w": 40,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 22
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "shockwave.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 160,
+   "h": 110
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "dust-wave",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/dust-wave",
+   "name": "Dust wave",
+   "fps": 30,
+   "loop": true,
+   "frames": 18,
+   "frameSize": [
+    40,
+    22
+   ],
+   "pivot": [
+    18,
+    20
+   ],
+   "columns": 4,
+   "source": {
+    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "opts": null,
+    "seed": null,
+    "fps": null,
+    "shrink": 1
+   }
+  }
+ }
+}

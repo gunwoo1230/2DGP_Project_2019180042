@@ -107,6 +107,7 @@ class Boss:
         self.pan = None         # 놓은 쓰레받기
         self.slam_count = 0     # 이번 내려찍기에서 찍은 횟수
         self.hit_count = 0      # 맞은 횟수 (체력바 깜빡임)
+        self.angry_fx = None    # 화남 효과 (반복)
 
     # ---------- 수치 ----------
     def p(self, name):
@@ -154,7 +155,8 @@ class Boss:
             self.phase2_ready = False
             self.set_state('angry')
             self.invincible = config.BOSS_ANGRY_TIME
-            spawn_fx('boss-angry', self.x, config.ROAD_Y + config.BOSS_HEAD_H)
+            # 머리 위 화남 표시·김 (효과 원점 = 발, 반복이라 화남이 끝나면 지움)
+            self.angry_fx = spawn_fx('boss-angry', self.x, config.ROAD_Y, flip=self.face < 0)
         elif self.time >= self.p('BOSS_IDLE_TIME'):
             self.choose()
 
@@ -168,7 +170,13 @@ class Boss:
     def do_angry(self, dt):
         if self.time >= config.BOSS_ANGRY_TIME:
             self.phase = 2
+            self.drop_angry_fx()
             self.set_state('idle')
+
+    def drop_angry_fx(self):
+        if self.angry_fx is not None and self.angry_fx in game_world.objects[game_world.LAYER_FX]:
+            game_world.remove_object(self.angry_fx)
+        self.angry_fx = None
 
     def do_down(self, dt):
         pass
@@ -232,8 +240,7 @@ class Boss:
                                self.x, config.BOSS_KNOCK_VX)
         game_world.add_object(self.zone, game_world.LAYER_ITEM)
         game_world.add_collision_pair('box:attack', None, self.zone)
-        spawn_fx('sweep-dust', self.front(config.BOSS_BB_W / 2 + config.SWEEP_RANGE / 2), config.ROAD_Y,
-                 flip=self.face > 0)
+        spawn_fx('sweep-dust', self.front(config.SWEEP_FX_DX), config.ROAD_Y, flip=self.face < 0)
 
     def sweep_active_end(self):
         self.drop_zone()
@@ -338,6 +345,7 @@ class Boss:
         self.pan = None
 
     def clear_attacks(self):
+        self.drop_angry_fx()
         self.drop_zone()
         self.drop_pan()
         for obj in game_world.objects[game_world.LAYER_ITEM][:]:

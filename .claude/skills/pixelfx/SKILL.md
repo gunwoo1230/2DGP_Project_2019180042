@@ -33,7 +33,7 @@ python tools/pixelfx/fx.py setup                         # pinned checkout + Nod
 python tools/pixelfx/fx.py list frost                    # search ids, names, tags, descriptions
 python tools/pixelfx/fx.py preview fire/torch [--opts JSON] [--seed N]
                                                          # -> .tools/pixelfx-out/<id>/contact.png  (open it with Read)
-python tools/pixelfx/fx.py bake impacts/heavy-landing [--name NAME] [--opts JSON] [--seed N] [--fps N]
+python tools/pixelfx/fx.py bake impacts/heavy-landing [--name NAME] [--opts JSON] [--seed N] [--fps N] [--shrink N] [--tint '#rrggbb' --tint-k K]
                                                          # -> resource/fx/<name>.png + .json  (commit these)
 python tools/pixelfx/fx.py baked                         # what is already in resource/fx
 python tools/pixelfx/fx.py new impacts/my-hit [--loop]   # new draft -> tools/pixelfx/custom/impacts/my-hit.js
@@ -63,6 +63,9 @@ it with `--shrink 2` (halves the sheet, keeping the most opaque pixel of each 2x
 same on-screen size as scale 1.5, but pixels on the art's grid. pixelfx defaults are tuned for dark scenes and glow is
 baked as color with alpha, so on this background: prefer mid-to-light ramps (`stone`, `smoke`, `gold`, `holy`, `heal`, or
 greys matched to the road), lower `light`, and avoid near-black ramp steps that read as dirt.
+Smoke and dust particles (`P.SMOKE`, `st.dust` from the `stone` option) keep dark shading made for night scenes whatever
+the palette; if they still read as dark smoke in the game, bake with `--tint '#d9c9ac' --tint-k 0.5` (mixes every
+pixel toward that colour after baking, alpha unchanged, recorded in `meta.pixelfx.source.tint`).
 The landing dust in the game (`config.LANDING_FX_SCALE = 3`):
 `fx.py bake impacts/heavy-landing --shrink 2 --opts '{"palette":["#3a3740","#4f4b55","#65616c","#7a7580","#938e98","#b3aeb6","#d6d2d8"],"stone":"#5f5a64"}'`.
 
@@ -87,7 +90,14 @@ game_world.add_object(FxPlayer('heavy-landing', box.x, box.y, scale=config.LANDI
   | `puddle-splash` | `water/splash`, shrink 2, blue, `stone: false` | landing on / jumping out of a puddle |
   | `puddle-ripples` | `water/ripples`, shrink 2, blue (loop) | `update_ripples`: follows the box while `in_puddle`, drawn under the box (`layer=LAYER_ITEM`) |
   | `feather-burst` | `holy/feather-burst`, shrink 2, pigeon greys | dashing pigeon hits (`hit()` returned True) |
-  | `window-hit` | `impacts/blunt-hit`, shrink 2 | open window hits |
+  | `window-hit` | `impacts/blunt-hit`, shrink 2 | open window hits; boss attack hits the box; `hud.lose_life` (screen, scale 2) |
+  | `sweep-dust` | `melee/spear-sweep`, shrink 2, dirt palette + tint | `project/boss.py` sweep attack |
+  | `slam-impact` | `impacts/ground-slam`, shrink 2, dirt palette + tint | boss slam strike |
+  | `shockwave` | custom `impacts/dust-wave` (loop) | `Shockwave` body, moved by the game |
+  | `pull-dust` | custom `impacts/pull-dust` (loop) | around the box while the dustpan pulls |
+  | `boss-hit` | `impacts/crit-hit`, shrink 2, gold | box body slam lands on the boss (`box.py`) |
+  | `boss-angry` | `status/rage` (loop, no shrink: mark lands at head height) | boss `angry` (removed when it ends) |
+  | `boss-down` | `spawn/poof`, shrink 2, greys | boss HP reaches 0 |
 
   Custom effects live in `tools/pixelfx/custom/` (authored at game size: 1 px = 3 screen px, no shrink).
 - One-shots remove themselves from `game_world` when done; loops play until you `game_world.remove_object` them.

@@ -9,6 +9,7 @@ import day
 import font_data
 import game_framework
 import game_world
+from fx_sheet import FxPlayer
 from guard import CELL_W, HAT_H, HAT_W
 from sprite_data import ITEM_RECT, art, draw_item
 
@@ -171,8 +172,10 @@ class Hud:
         if self.lives <= 0:
             return
         self.lives -= 1
-        game_world.add_object(TapeLoseFx(self.items, config.UI_LIFE_X + config.UI_LIFE_GAP * self.lives),
-                              game_world.LAYER_UI)
+        x = config.UI_LIFE_X + config.UI_LIFE_GAP * self.lives
+        game_world.add_object(TapeLoseFx(self.items, x), game_world.LAYER_UI)
+        if config.EFFECTS:      # 빠진 칸 자리에 작은 충격 (화면 좌표)
+            game_world.add_object(FxPlayer('window-hit', x, config.UI_LIFE_Y - 20, 2, world=False), game_world.LAYER_UI)
 
     def add_life(self):
         self.lives = min(self.lives + 1, config.TAPE_MAX)
