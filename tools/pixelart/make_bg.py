@@ -1,6 +1,6 @@
 # 픽셀 아트 배경: 하늘·구름·먼 산·도시 실루엣·가까운 동네 (resource/parts/bg_*.png와 같은 역할·배치)
 # 그림 1칸 = 화면 3px. 띠는 폭 1599 (533칸)로 만들어 좌우가 이어짐 (scenery.py는 그림 실제 폭으로 반복)
-# 멀수록 밝고 푸르게, 동네는 채도를 낮춰 앞 건물이 돋보이게
+# 멀수록 밝고 푸르게, 동네는 채도를 낮춰 앞 건물이 돋보이게, 하늘이 넓게 보이도록 산·도시·동네를 낮게
 # 저장소 루트에서: python tools/pixelart/make_bg.py  -> resource/pixel/parts/bg_*.png
 import math
 import os
@@ -36,13 +36,14 @@ SKY = [hexc('5a9fdc'), hexc('74b3e6'), hexc('91c6ee'), hexc('b2d9f4'), hexc('d3e
 def sky():
     c = Canvas(1560, 702, 0, 0)
     AW, AH = 520, 234
+    band = AH / (len(SKY) - 1)                  # 색 띠 하나의 줄 수
     for y in range(AH):
-        t = y / (AH - 1) * (len(SKY) - 1)      # 위 진한 파랑 -> 아래 밝은 하늘
+        t = y / band                            # 위 진한 파랑 -> 아래 밝은 하늘
         i = min(int(t), len(SKY) - 2)
-        f = t - i
+        left = (i + 1) * band - y               # 다음 띠까지 남은 줄
         for x in range(AW):
-            # 띠 경계는 바이어 디더로 (가운데 1/3 구간만 섞임)
-            k = min(max((f - 0.66) * 3, 0), 1)
+            # 띠 경계 바로 위 3줄만 디더로 섞음 (넓은 체크무늬 줄이 생기지 않게)
+            k = 0 if left > 3 else (4 - left) / 4
             c.put(x, y, SKY[i + 1] if dith(x, y, k) else SKY[i])
     c.save('bg_sky')
 
@@ -80,8 +81,8 @@ MOUNT_NEAR = [hexc('aab3d6'), hexc('b9c1de'), hexc('cdd3ea')]
 def mountain():
     c = Canvas(1599, 549, 0, 0)
     AH = 183
-    far = [round(14 + wave(x, [(9, 2, 0.4), (5, 5, 1.7), (2, 11, 0.2)])) for x in range(W)]
-    near = [round(32 + wave(x, [(10, 3, 2.1), (4, 7, 0.9), (2, 13, 2.6)])) for x in range(W)]
+    far = [round(70 + wave(x, [(9, 2, 0.4), (5, 5, 1.7), (2, 11, 0.2)])) for x in range(W)]
+    near = [round(90 + wave(x, [(10, 3, 2.1), (4, 7, 0.9), (2, 13, 2.6)])) for x in range(W)]
     for x in range(W):
         for y in range(far[x], AH):
             c.put(x, y, MOUNT_FAR[1] if y == far[x] else MOUNT_FAR[0])
@@ -105,7 +106,7 @@ def city():
     c = Canvas(1599, 498, 0, 0)
     AH = 166
     rng = random.Random(5)
-    ground = 48                 # 실루엣 바닥 (그 아래는 칠해 메움)
+    ground = 90                 # 실루엣 바닥 (그 아래는 칠해 메움), 하늘이 넓게 보이도록 낮춤
     wrect(c, 0, ground, W - 1, AH - 1, CITY[1])
     x = 0
     while x < W:
@@ -226,7 +227,7 @@ def town():
     for i, px in enumerate(poles):
         nx = poles[(i + 1) % len(poles)] + (W if i == len(poles) - 1 else 0)
         for line in range(2):
-            y0 = 8 + line * 4
+            y0 = 45 + line * 4
             for x in range(px, nx + 1):
                 t = (x - px) / (nx - px)
                 wput(c, x, round(y0 + 14 * 4 * t * (1 - t)), POLE[1])
@@ -241,7 +242,7 @@ def town():
             wput(c, x, y, col)
     # 뒤쪽 아파트 몇 채
     for ax in (60, 230, 470):
-        apartment(c, ax, base, rng.randint(26, 34), rng.randint(62, 74))
+        apartment(c, ax, base, rng.randint(26, 34), rng.randint(40, 50))
     # 나무와 집을 번갈아 (담장 위로 지붕·위층·나무가 보임)
     x = 0
     while x < W - 10:
@@ -255,10 +256,10 @@ def town():
             x += bw + rng.randint(6, 12)
     # 전봇대 (집 앞)
     for px in poles:
-        wrect(c, px - 1, 3, px + 1, base, POLE[0])
-        wrect(c, px - 1, 3, px - 1, base, POLE[1])
-        wrect(c, px - 6, 7, px + 6, 8, POLE[0])
-        wrect(c, px - 4, 12, px + 4, 12, POLE[0])
+        wrect(c, px - 1, 40, px + 1, base, POLE[0])      # 전봇대도 낮춤 (꼭대기 도로 위 약 330px)
+        wrect(c, px - 1, 40, px - 1, base, POLE[1])
+        wrect(c, px - 6, 44, px + 6, 45, POLE[0])
+        wrect(c, px - 4, 49, px + 4, 49, POLE[0])
     # 앞쪽 담장 (구간마다 재료·높이가 다름, 이음새에 기둥)
     x = 0
     seg = 0
