@@ -8,7 +8,9 @@ import config
 import day
 import game_framework
 import game_world
+import boss as boss_mod
 import hazard
+from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
 from dummy import Dummy
 from guard import Guard
@@ -20,6 +22,8 @@ from scenery import Scenery, Sky
 from tape import TapeItem
 
 pit_stunned = False     # 데모 맵: 틈 추락으로 기절했는지 (그 뒤 경비원이 빨라짐)
+boss = None             # 보스 무대의 환경미화원
+boss_ui = []            # 보스 체력바·+4시간 글자 (LAYER_UI, 다시 시작할 때 지움)
 
 # 디버그: 지금 x에서 이 높이로 옮겨 떨어뜨림
 DROP_KEYS = {SDLK_1: config.ROAD_Y, SDLK_2: config.LEDGE_Y, SDLK_3: config.ROOF_Y}
@@ -33,11 +37,46 @@ def apply_zone():
 
 
 def toggle_zone():
-    # 디버그: 추격 중이면 보스 무대로, 보스 구간이면 낮 맵 처음부터 (낮 끝 중에는 무시)
+    # 디버그: 추격 중이면 보스 무대로, 보스 구간이면 낮 맵 처음부터 (낮 끝·보스 쓰러짐 중에는 무시)
     if day.phase == 'chase':
         to_boss()
     elif day.phase == 'boss':
         restart('day')
+
+
+def spawn_boss():
+    # 환경미화원 + 체력바
+    global boss
+    boss = Boss(box)
+    game_world.add_object(boss, game_world.LAYER_ITEM)
+    game_world.add_collision_pair('box:boss', None, boss)
+    add_boss_ui(BossHpBar(boss))
+
+
+def add_boss_ui(obj):
+    boss_ui.append(obj)
+    game_world.add_object(obj, game_world.LAYER_UI)
+
+
+def clear_boss():
+    global boss
+    boss = None
+    for obj in boss_ui:
+        if obj in game_world.objects[game_world.LAYER_UI]:
+            game_world.remove_object(obj)
+    boss_ui.clear()
+
+
+def toggle_dummy():
+    # 디버그(U): 보스 구간에서 허수아비 소환/제거 (몸통박치기 시험)
+    if not day.at_boss:
+        return
+    dummies = [o for o in game_world.objects[game_world.LAYER_ITEM] if isinstance(o, Dummy)]
+    if dummies:
+        for dummy in dummies:
+            game_world.remove_object(dummy)
+    else:
+        spawn_dummy()
 
 
 def spawn_tapes():
@@ -112,10 +151,12 @@ def new_map(kind, same_seed=False):
     return names, chunks, rng, None
 
 
-def restart(kind=None, same_seed=False):
-    # 처음부터 (맵 종류는 그대로, 보스 무대에서는 낮 맵·데모 맵): 박스·경비원·생명·테이프·허수아비·점수·해, 구간은 추격
+def restart(kind=None, same_seed=False, keep=False):
+    # 처음부터 (맵 종류는 그대로, 보스 무대에서는 낮 맵·데모 맵): 박스·경비원·생명·테이프·보스·점수·해, 구간은 추격
+    # keep: 보스를 이기고 다음 날 (생명·지난 날 점수·날짜 유지, 새 시드)
     if kind is None:
         kind = 'day' if level.names == BOSS_ARENA and map_kind != 'demo' else map_kind
+    clear_boss()
     game_world.remove_layer(game_world.LAYER_ITEM)
     game_world.remove_layer(game_world.LAYER_FX)
     level.load(*new_map(kind, same_seed))
@@ -124,9 +165,10 @@ def restart(kind=None, same_seed=False):
     spawn_hazards()
     reset_guard()
     game_world.add_object(guard, game_world.LAYER_ITEM)
-    hud.reset_lives()
+    if not keep:
+        hud.reset_lives()
     box.reset()
-    day.reset()
+    day.reset(keep)
     apply_zone()
 
 
@@ -156,11 +198,13 @@ def to_boss():
     # 낮 끝 -> 보스 구간 (한 화면 공원 무대, 카메라 고정), 생명은 그대로 이어짐
     # 날아가는 중인 테이프 연출은 생명 칸에 들어가야 하므로 FX 레이어는 지우지 않음
     day.phase = 'boss'
+    day.at_boss = True
     apply_zone()
     level.load(BOSS_ARENA, [], None)     # 공원은 조각·난수를 쓰지 않음
     camera.init(level.right)
     game_world.remove_layer(game_world.LAYER_ITEM)     # 바닥 테이프·경비원·방해 요소
-    spawn_dummy()
+    clear_boss()
+    spawn_boss()
     box.reset(config.BOSS_BOX_X)
 
 
@@ -183,6 +227,8 @@ def init():
     game_world.add_collision_pair('box:puddle', box, None)
     game_world.add_collision_pair('box:window', box, None)
     game_world.add_collision_pair('box:pigeon', box, None)
+    game_world.add_collision_pair('box:boss', box, None)
+    game_world.add_collision_pair('box:attack', box, None)
     spawn_tapes()
     spawn_hazards()
     # 경비원은 한 번 만들고 리셋 때 처음 위치로
@@ -200,6 +246,7 @@ def update():
     game_world.update()
     game_world.handle_collisions()
     camera.follow(box.x)
+    camera.update_shake(game_framework.frame_time)
     day.update(box.x, level)
     update_chase()
 
@@ -221,6 +268,30 @@ def update_chase():
         day.timer += game_framework.frame_time
         if day.timer >= config.DAY_END_TIME:
             to_boss()
+    elif day.phase == 'boss':
+        update_boss()
+    elif day.phase == 'boss_win':
+        # 쓰러짐 -> +4시간 -> 다음 날 낮 맵 (생명·점수 이어짐)
+        day.timer += game_framework.frame_time
+        if day.timer >= config.BOSS_DOWN_TIME and not any(isinstance(o, WinText) for o in boss_ui):
+            add_boss_ui(WinText())
+        if day.timer >= config.BOSS_DOWN_TIME + config.WIN_TEXT_TIME:
+            day.next_day()
+            restart('day', keep=True)
+
+
+def update_boss():
+    # 보스 체력 0 -> 승리 연출 (박스 무적), 테이프 0 -> 잡힘과 같이 멈춘 뒤 처음부터
+    if boss is None:
+        return
+    if boss.state == 'down':
+        day.phase = 'boss_win'
+        day.timer = 0.0
+        box.zone = 'boss_win'       # 보스 공격·몸통박치기 없음
+    elif hud.lives <= 0:
+        day.phase = 'caught'
+        day.timer = 0.0
+        boss.wait()
 
 
 def warp(x):
@@ -257,6 +328,13 @@ def handle_events():
             box.handle_event(event)     # 잡힘 중에는 나머지 디버그 키를 받지 않음
         elif event.type == SDL_KEYDOWN and event.key == SDLK_b:
             toggle_zone()
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_k:
+            if boss is not None and day.phase == 'boss' and boss.state not in ('intro', 'down'):
+                boss.damage()       # 디버그: 몸통박치기 없이 체력 -1
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_p:
+            boss_mod.cycle_forced()     # 디버그: 다음 패턴 고정 순환 (자동 -> 쓸기 -> 쓰레받기 -> 내려찍기)
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_u:
+            toggle_dummy()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_n:
             next_left = level.next_tile_left(box.x)
             if next_left is not None:

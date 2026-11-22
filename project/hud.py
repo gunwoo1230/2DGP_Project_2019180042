@@ -8,8 +8,9 @@ import config
 import day
 import font_data
 import game_framework
+import game_world
 from guard import CELL_W, HAT_H, HAT_W
-from sprite_data import art, draw_item
+from sprite_data import ITEM_RECT, art, draw_item
 
 # 구간별 지금 칸 낱말
 NOW_WORDS = {'chase': ('낮', '주택가'), 'boss': ('저녁', '공원')}
@@ -43,7 +44,7 @@ class Sun:
         pass
 
     def draw(self):
-        if day.phase == 'boss':
+        if day.at_boss:
             return
         x = config.SUN_LEFT_X + (config.SUN_RIGHT_X - config.SUN_LEFT_X) * day.sun_p
         s = config.SUN_SCALE
@@ -84,7 +85,7 @@ class GuardMarker:
         return 1 - (1 - config.MARKER_MIN_SCALE) * t
 
     def draw(self):
-        if not self.guard.enabled or day.phase in ('boss', 'day_end'):
+        if not self.guard.enabled or day.at_boss or day.phase == 'day_end':
             return
         off = self.offscreen()
         if off <= 0:
@@ -165,6 +166,14 @@ class Hud:
         self.reserved += 1
         return slot
 
+    def lose_life(self):
+        # 보스 공격에 맞음: 마지막 칸 테이프가 튀어 올라 돌며 떨어짐
+        if self.lives <= 0:
+            return
+        self.lives -= 1
+        game_world.add_object(TapeLoseFx(self.items, config.UI_LIFE_X + config.UI_LIFE_GAP * self.lives),
+                              game_world.LAYER_UI)
+
     def add_life(self):
         self.lives = min(self.lives + 1, config.TAPE_MAX)
         self.reserved = max(self.reserved - 1, 0)
@@ -189,7 +198,7 @@ class Hud:
     def draw_time(self):
         # 도망친 지 N일 N시간 N분
         m = day.minutes()
-        for n, x in ((m // 1440, config.UI_DAY_X), (m // 60 % 24, config.UI_HOUR_X), (m % 60, config.UI_MIN_X)):
+        for n, x in ((day.day_count, config.UI_DAY_X), (m // 60 % 24, config.UI_HOUR_X), (m % 60, config.UI_MIN_X)):
             font_data.draw_number(self.font, n, x, config.UI_HEADER_Y)
 
     def draw_tip(self):
@@ -207,3 +216,34 @@ class Hud:
             draw_item(self.items, 'tape_ui', 0, config.UI_LIFE_X + config.UI_LIFE_GAP * i, config.UI_LIFE_Y, scale=1)
         # 같은 시트의 다른 그림이 흐려지지 않도록 복구
         self.items.opacify(1)
+
+
+class TapeLoseFx:
+    # 생명 칸에서 떨어져 나가는 테이프: 위로 튀었다가 돌며 떨어지고 흐려짐 (화면 좌표)
+    def __init__(self, items, x):
+        self.items = items
+        self.x, self.y = x, config.UI_LIFE_Y
+        self.vx, self.vy = config.TAPE_LOSE_VX, config.TAPE_LOSE_VY
+        self.time = 0.0
+
+    def update(self):
+        dt = game_framework.frame_time
+        self.time += dt
+        self.x += self.vx * dt
+        self.y += self.vy * dt - 0.5 * config.GRAVITY * dt * dt
+        self.vy -= config.GRAVITY * dt
+        if self.time >= config.TAPE_LOSE_TIME:
+            game_world.remove_object(self)
+
+    def draw(self):
+        l, b, w, h = ITEM_RECT['tape_ui'][0]
+        alpha = max(1 - self.time / config.TAPE_LOSE_TIME, 0)
+        self.items.opacify(alpha)
+        self.items.clip_composite_draw(l, b, w, h, -self.time * config.TAPE_LOSE_SPIN, '', self.x, self.y, w, h)
+        self.items.opacify(1)
+
+    def get_bb(self):
+        pass
+
+    def handle_collision(self, group, other):
+        pass

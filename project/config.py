@@ -134,6 +134,50 @@ BOSS_STAGE_RIGHT = 1580                 # 보스 무대 오른쪽 끝 (= 플레�
 BOSS_BOX_X = 300                        # 보스 무대에서 박스 시작 x
 PARK_TINT = 0.12                        # 공원 저녁빛 판 불투명도 (하늘·배경 겹 위, 바닥·인물 아래)
 
+# 보스 환경미화원 (그림 크기는 resource/pixel/parts/boss.json, (1페이즈, 2페이즈) 짝은 phase로 골라 씀)
+BOSS_HP, BOSS_PHASE2_HP = 8, 4          # 체력, 이 이하가 되면 지금 패턴이 끝난 뒤 화남 -> 2페이즈
+BOSS_START_X = 1250                     # 등장해서 멈추는 x
+BOSS_ARENA_MIN_X, BOSS_ARENA_MAX_X = 140, 1460  # 보스가 움직이는 범위
+BOSS_BB_W, BOSS_BB_H = 90, 200          # 몸 충돌 박스 (발 기준, 닿아도 피해 없음)
+BOSS_HEAD_H = 228                       # 발에서 모자 꼭대기까지 (느낌표·화남 효과 자리)
+BOSS_INTRO_TIME = 1.5                   # 오른쪽 밖에서 걸어 들어오는 시간 (초), 체력바도 이 동안 차오름
+BOSS_WALK_SPEED = (90, 120)             # px/s
+BOSS_WALK_TIME, BOSS_WALK_STOP = 1.5, 300   # 걷기 최대 시간, 이 거리 안이면 멈추고 쓸기
+BOSS_IDLE_TIME = (0.8, 0.5)             # 패턴 사이 숨 고르기 (초)
+BOSS_NEAR = 380                         # 박스와 가로 거리가 이 이하면 가까움
+PATTERN_WEIGHTS = {'near': {'sweep': 50, 'slam': 35, 'dustpan': 15},
+                   'far': {'sweep': 15, 'slam': 40, 'dustpan': 45}}    # 멀 때 쓸기는 걸어가서
+BOSS_ANGRY_TIME = 1.0                   # 2페이즈로 넘어갈 때 화남 (무적)
+BOSS_HIT_INVINCIBLE = 0.4               # 몸통박치기에 맞은 뒤 무적 (하얗게 깜빡임)
+BOSS_FLASH_STEP = 0.08                  # 하얗게 깜빡이는 간격 (초)
+BOSS_STAGGER_TIME, BOSS_STAGGER_PUSH = 0.25, 30     # 빈틈·숨 고르기에 맞으면 휘청 시간, 뒤로 밀리는 거리
+BOSS_HIT_SHAKE = (0.1, 2)               # 맞을 때 화면 흔들림 (초, px)
+BOSS_DOWN_TIME = 1.8                    # 쓰러짐 (휘청 0.3 -> 주저앉음 0.5 -> 누움) 뒤 +4시간까지
+BOSS_DOWN_STEPS = (0.3, 0.8)            # 쓰러짐 그림이 바뀌는 시간 (휘청 -> 주저앉음 -> 누움)
+BOSS_DAY_SPEEDUP = 1.0                  # 날마다 빨라지는 배율 (다음 주, 지금은 1.0)
+# 패턴 시간: ((예고, 공격, 빈틈) 1페이즈, 2페이즈)
+SWEEP_TIMES = ((0.6, 0.25, 1.0), (0.45, 0.25, 0.7))
+SWEEP_RANGE, SWEEP_H = 360, 70          # 쓸기 판정: 몸 앞 끝부터 거리, 바닥에서 높이
+DUSTPAN_TIMES = ((0.8, 1.6, 1.2), (0.6, 1.8, 0.9))
+DUSTPAN_OFFSET, DUSTPAN_W, DUSTPAN_H = 120, 60, 40  # 쓰레받기: 보스 앞 거리, 판정 크기
+PULL_SPEED = (220, 260)                 # 박스를 쓰레받기 쪽으로 끄는 속도 (박스 걷기 310보다 느리게)
+SLAM_BOSS_TIMES = ((0.7, 0.15, 1.0), (0.55, 0.15, 0.8))
+SLAM_BOSS_OFFSET, SLAM_BOSS_HIT_R = 110, 60     # 찍는 자리 (보스 앞), 그 자리 좌우 판정
+SLAM_HIT_TIME = 0.1                     # 찍은 자리 판정이 켜져 있는 시간
+SLAM_BOSS_REPEAT_GAP = 0.5              # 2페이즈 두 번째 찍기까지
+SLAM_BOSS_SHAKE = (0.2, 4)              # 찍을 때 화면 흔들림 (초, px)
+WAVE_W, WAVE_H, WAVE_SPEED = 60, 40, 500    # 충격파 크기, 속도 (px/s)
+BOSS_KNOCK_VX, PAN_KNOCK_VX, BOSS_KNOCK_VY = 260, 520, 300  # 박스가 맞아 튕기는 속도 (쓰레받기는 크게)
+BOSS_HIT_STUN = 0.3                     # 박스가 맞고 착지한 뒤 멈춤 (초)
+BOSS_HIT_INVINCIBLE_BOX = 1.0           # 박스가 맞은 순간부터 무적 (초)
+TAPE_LOSE_TIME = 0.6                    # 떨어져 나가는 테이프 연출 시간 (초)
+TAPE_LOSE_VX, TAPE_LOSE_VY, TAPE_LOSE_SPIN = 120, 380, 9    # 튀어 오르는 속도 (px/s), 도는 속도 (rad/s)
+WIN_TEXT_TIME, WIN_FADE_TIME = 1.5, 0.2  # +4시간 글자 보이는 시간, 끝에 흐려지는 시간
+WIN_BONUS_MINUTES = 240                 # 이기면 +4시간
+BOSS_HP_X, BOSS_HP_Y = 1340, 770        # 체력바 가운데 (화면 좌표, 플레이 칸 오른쪽 위)
+BOSS_HP_CELL_X0, BOSS_HP_CELL_GAP = -138, 45    # 첫 칸 가운데 (체력바 가운데에서), 칸 간격 (px)
+BOSS_HP_FLASH, BOSS_HP_BLINK = 0.15, 0.5    # 줄어든 칸이 하얗게 남는 시간, 2페이즈 틀 깜빡임 간격 (초)
+
 # 허수아비
 DUMMY_X, DUMMY_W, DUMMY_H = 1200, 84, 144
 DUMMY_HIT_TIME, DUMMY_SHAKE = 0.15, 4   # 초, px

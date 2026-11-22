@@ -83,9 +83,9 @@ class Scenery:
     def draw(self):
         for cloud in self.clouds:
             cloud.draw()
-        for image, speed in (self.boss_strips if day.phase == 'boss' else self.strips):
+        for image, speed in (self.boss_strips if day.at_boss else self.strips):
             self.draw_strip(image, speed)
-        if day.phase == 'boss':
+        if day.at_boss:
             # 저녁빛: 그림 칸을 덮는 옅은 주황 (바닥·보스·박스는 이 뒤에 그려져 안 덮임)
             self.tint.opacify(config.PARK_TINT)
             self.tint.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2,

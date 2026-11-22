@@ -1,5 +1,6 @@
 # 플레이어 박스
 import math
+import os
 
 from pico2d import load_image, SDL_KEYDOWN, SDL_KEYUP, SDLK_LEFT, SDLK_RIGHT, SDLK_SPACE, SDLK_LSHIFT, SDLK_RSHIFT
 
@@ -270,6 +271,8 @@ class Recover:
         box.stun_time = (box.takeoff_y - box.y) / config.STUN_PX_PER_SEC    # 떨어진 높이만큼 멈춤
         if box.from_hit:
             box.stun_time *= box.hit_stun_scale     # 피격 종류별 배율 (비둘기는 짧게)
+        if box.fixed_stun is not None:
+            box.stun_time = box.fixed_stun          # 보스 공격: 떨어진 높이와 상관없이 짧게
         game_world.add_object(DizzyFx(box), game_world.LAYER_FX)
 
     @staticmethod
@@ -277,7 +280,8 @@ class Recover:
         # 피격으로 기절했으면 끝난 뒤 잠깐 무적
         if box.from_hit:
             box.from_hit = False
-            box.invincible = config.HIT_INVINCIBLE
+            box.invincible = max(box.invincible, config.HIT_INVINCIBLE)
+        box.fixed_stun = None
 
     @staticmethod
     def do(box):
@@ -385,8 +389,12 @@ class Hit:
         box.hit_time = 0.0
         box.takeoff_y = box.y       # 맞은 높이에서 떨어진 만큼 기절
         box.from_hit = True         # 기절이 끝나면 무적
-        box.vx = -box.face_dir * config.HIT_KNOCK_VX
-        box.vy = config.HIT_KNOCK_VY
+        if box.knock is not None:       # 보스 공격: 보스 반대쪽으로 튕김
+            box.vx, box.vy = box.knock
+            box.knock = None
+        else:
+            box.vx = -box.face_dir * config.HIT_KNOCK_VX
+            box.vy = config.HIT_KNOCK_VY
         box.ground = None
         box.on_accel_ground = False
         box.clear_input()
@@ -456,6 +464,9 @@ class Box:
         self.from_hit = False   # 지금 기절이 피격에서 온 것인지
         self.hit_stun_scale = 1.0   # 피격 기절 시간 배율
         self.ripples = None     # 웅덩이 안에서 발밑 물결 이펙트 (반복)
+        self.knock = None       # 보스 공격에 맞아 튕길 속도 (vx, vy), Hit.enter가 씀
+        self.fixed_stun = None  # 보스 공격에 맞은 뒤 멈춤 시간 (None이면 떨어진 높이로)
+        self.pull_vx = 0.0      # 쓰레받기 끌어당김 (보스가 매 프레임 정함, update에서 쓰고 지움)
         self.clear_puddle()
         self.clear_input()
         self.state_machine = StateMachine(self, Idle, {
@@ -490,6 +501,9 @@ class Box:
         self.invincible = 0.0
         self.from_hit = False
         self.hit_stun_scale = 1.0
+        self.knock = None
+        self.fixed_stun = None
+        self.pull_vx = 0.0
 
     def clear_puddle(self):
         self.puddle_touch = False   # 충돌 처리에서 발이 웅덩이에 닿았는지 (다음 update에서 씀)
@@ -546,6 +560,24 @@ class Box:
         self.state_machine.reset(Hit)
         return True
 
+    def boss_hit(self, from_x, knock_vx):
+        # 보스 공격에 맞음 (보스 구간, 무적·피격·기절·잡힘 중이 아닐 때): 테이프 -1, from_x 반대쪽으로 튕김, 맞은 순간부터 무적
+        # 마지막 테이프였으면 튕기지 않고 그 자리에 멈춤 (패배는 play_mode가 생명 0을 보고 처리), 정말 맞았으면 True
+        if self.zone != 'boss' or self.invincible > 0 or self.state_machine.cur in (Hit, Recover, Caught):
+            return False
+        self.hud.lose_life()
+        if self.hud.lives <= 0:
+            self.catch()
+            return True
+        direction = 1 if self.x >= from_x else -1
+        self.knock = (direction * knock_vx, config.BOSS_KNOCK_VY)
+        self.fixed_stun = config.BOSS_HIT_STUN
+        self.from_hit = True
+        self.invincible = config.BOSS_HIT_INVINCIBLE_BOX
+        self.state_machine.reset(Hit)
+        self.spawn_fx('window-hit', self.x, self.y)
+        return True
+
     def drop_to(self, y):
         # 디버그: 그 높이 + 1px에서 공중으로 시작
         self.y = y + 1
@@ -557,6 +589,7 @@ class Box:
         self.invincible = max(self.invincible - game_framework.frame_time, 0)
         self.update_puddle()
         self.state_machine.update()
+        self.apply_pull()
         if self.state_machine.cur in GROUND_STATES:
             self.check_ground()
         self.update_ripples()
@@ -566,6 +599,13 @@ class Box:
         self.shift_buffer = max(self.shift_buffer - game_framework.frame_time, 0)
         # 미리 누른 Shift를 처리할 때까지 직전 충돌 결과를 씀, 다음 충돌 처리에서 다시 기록됨
         self.near_tape = None
+
+    def apply_pull(self):
+        # 쓰레받기 끌어당김: 땅·공중 모두, 맞음·기절·잡힘 중에는 안 끌림 (보스가 매 프레임 다시 정함)
+        if self.pull_vx and self.state_machine.cur not in (Hit, Recover, Caught):
+            self.x += self.pull_vx * game_framework.frame_time
+            self.clamp_x()
+        self.pull_vx = 0.0
 
     def check_full(self):
         # 생명 칸이 꽉 찬 채 테이프 위에서 Shift: 줍지 못하고 "가득 참!" (박스는 멈추지 않음, 테이프는 남음)
@@ -615,7 +655,7 @@ class Box:
     def spawn_fx(self, name, x, y, scale=None, layer=game_world.LAYER_FX):
         # pixelfx 이펙트 한 번 (월드 좌표, (x, y) = 이펙트 원점), config.EFFECTS로 모두 끔
         # layer: 기본은 박스 위, LAYER_ITEM이면 박스 밑 (물웅덩이보다는 위)
-        if config.EFFECTS:
+        if config.EFFECTS and os.path.exists(f'resource/fx/{name}.json'):
             fx = FxPlayer(name, x, y, config.FX_SCALE if scale is None else scale, flip=self.face_dir < 0)
             game_world.add_object(fx, layer)
             return fx
@@ -760,3 +800,12 @@ class Box:
             if self.state_machine.cur is Slam and not self.slam_returning:
                 other.on_hit()
                 Slam.start_return(self)
+        elif group == 'box:boss':
+            # 돌진 중에 보스 몸에 닿으면 체력 -1 (무적이면 튕겨 나오기만), 몸에 그냥 닿는 것은 피해 없음
+            if self.state_machine.cur is Slam and not self.slam_returning:
+                if other.take_hit():
+                    self.spawn_fx('boss-hit', (self.x + other.x) / 2, self.y + config.BOX_BB_H / 2)
+                Slam.start_return(self)
+        elif group == 'box:attack':
+            if other.armed and self.boss_hit(other.from_x, other.knock_vx):
+                other.on_hit_box()

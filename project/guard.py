@@ -46,7 +46,7 @@ class Guard:
             self.frame = (self.frame + run_dt / config.GUARD_RUN_FRAME_TIME) % RUN_FRAMES
 
     def draw(self):
-        if day.phase == 'boss' or not camera.visible(self.x):
+        if day.at_boss or not camera.visible(self.x):
             return
         left = int(self.frame) * CELL_W
         # 아랫변 = 도로, 가로 가운데 = x

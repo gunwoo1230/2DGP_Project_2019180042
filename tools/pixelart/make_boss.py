@@ -244,6 +244,20 @@ def idle(f):
                    'back_elbow': (59, 50 + b), 'back_hand': (63, 58 + b)})
 
 
+def dustpan_ground():
+    # 바닥에 놓인 쓰레받기 (옆모습, 입구가 오른쪽): 20 x 14칸 (화면 60 x 42), 아랫변 = 바닥
+    c = Canvas(60, 42, 0, 0)
+    poly(c, [(1, 4), (6, 4), (6, 12), (19, 12), (19, 13), (1, 13)], PAN[1])      # 등판 + 바닥판
+    c.rect(1, 4, 1, 12, PAN[2])
+    c.rect(2, 12, 18, 12, PAN[2])
+    c.rect(2, 13, 19, 13, PAN[0])
+    poly(c, [(2, 5), (6, 5), (17, 11), (6, 11)], PAN[0])                           # 안쪽 그늘
+    c.rect(3, 0, 4, 4, PAN[1])                                                    # 손잡이
+    c.rect(3, 0, 3, 4, PAN[3])
+    c.outline()
+    c.save('dustpan')
+
+
 # 동작: (이름, 그리는 함수, 장수, fps)
 ANIMS = [('idle', idle, 2, 2)]
 
@@ -273,3 +287,4 @@ def main():
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     main()
+    dustpan_ground()
