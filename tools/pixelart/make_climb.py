@@ -127,12 +127,14 @@ def pole():
 
 
 def rope():
-    # 빨랫줄 한 칸 (3 x 6px: 위 밝음, 아래 어두움), tiles.draw_rope가 3px 계단으로 이어 그림
+    # 빨랫줄 한 칸 (3 x 9px: 외곽선 / 밝은 끈 / 외곽선), tiles.draw_rope가 3px 계단으로 이어 그림
+    # 윗면(외곽선 위) = 발판 선, 다른 그림과 같은 어두운 외곽선으로 벽돌 위에서도 잘 보이게
     out = os.path.join(os.path.dirname(OUT), 'placeholder')
     os.makedirs(out, exist_ok=True)
-    c = Canvas(3, 6, 0, 0)
-    c.put(0, 0, hexc('e3d2ad'))
-    c.put(0, 1, hexc('8f7654'))
+    c = Canvas(3, 9, 0, 0)
+    c.put(0, 0, INK)
+    c.put(0, 1, hexc('ecdcb8'))
+    c.put(0, 2, INK)
     c.save('ph_rope', out)
 
 

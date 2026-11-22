@@ -76,6 +76,20 @@ from fx_sheet import FxPlayer
 game_world.add_object(FxPlayer('heavy-landing', box.x, box.y, scale=config.LANDING_FX_SCALE), game_world.LAYER_FX)
 ```
 
+- In the box, use `box.spawn_fx(name, x, y)` (scale `config.FX_SCALE` = 3, faces the box, off when `config.EFFECTS` is False).
+  Effects in the game now (`resource/fx/`, source and options in each JSON's `meta.pixelfx.source`):
+
+  | name | from | when (`project/box.py`) |
+  |---|---|---|
+  | `jump-puff` | custom `impacts/jump-puff` | `Jump.enter` on a real jump (in a puddle: `puddle-splash`) |
+  | `land-puff` | custom `impacts/land-puff` | `landing_fx`: landing faster than `LAND_FX_MIN_VY` |
+  | `heavy-landing` | `impacts/heavy-landing`, shrink 2 | `landing_fx`: faster than `LANDING_FX_VY` |
+  | `puddle-splash` | `water/splash`, shrink 2, blue, `stone: false` | landing on / jumping out of a puddle |
+  | `puddle-ripples` | `water/ripples`, shrink 2, blue (loop) | `update_ripples`: follows the box while `in_puddle`, drawn under the box (`layer=LAYER_ITEM`) |
+  | `feather-burst` | `holy/feather-burst`, shrink 2, pigeon greys | dashing pigeon hits (`hit()` returned True) |
+  | `window-hit` | `impacts/blunt-hit`, shrink 2 | open window hits |
+
+  Custom effects live in `tools/pixelfx/custom/` (authored at game size: 1 px = 3 screen px, no shrink).
 - One-shots remove themselves from `game_world` when done; loops play until you `game_world.remove_object` them.
 - Pixel scale: play at 3 so effect pixels match the art (box is 107x81 on screen); use `--shrink 2` at bake time for
   effects that would be too big. Keep the scale in `config.py` with the other numbers, as every tunable in this project lives there.

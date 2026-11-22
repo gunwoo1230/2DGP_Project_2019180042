@@ -36,6 +36,7 @@ def get_sheet(name):
 class FxPlayer:
     def __init__(self, name, x, y, scale=1.0, flip=False, world=True):
         # (x, y) = 이펙트 원점(pivot)이 놓일 곳, world=True면 x는 월드 좌표 (카메라 따라 그림)
+        self.name = name
         self.sheet = get_sheet(name)
         self.x, self.y = x, y
         self.scale = scale

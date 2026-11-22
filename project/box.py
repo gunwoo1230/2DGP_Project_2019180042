@@ -142,6 +142,8 @@ class Jump:
         if event and event[0] in ('KEY', 'BUFFER'):
             # Space: 높이 고정 점프, 시작 가로 속도 = 그때의 걷기 속도 (가속 지붕·빨랫줄이면 가속 속도)
             box.space_buffer = 0.0      # 누른 Space를 처리함
+            # 발판에서 차고 오름: 웅덩이 안이면 물보라, 아니면 먼지
+            box.spawn_fx('puddle-splash' if box.in_puddle else 'jump-puff', box.x, box.y)
             box.vy = math.sqrt(2 * config.GRAVITY * config.JUMP_H)
             box.vx = box.dir * box.walk_speed()
         else:
@@ -453,6 +455,7 @@ class Box:
         self.invincible = 0.0   # 남은 무적 시간 (피격 기절 뒤)
         self.from_hit = False   # 지금 기절이 피격에서 온 것인지
         self.hit_stun_scale = 1.0   # 피격 기절 시간 배율
+        self.ripples = None     # 웅덩이 안에서 발밑 물결 이펙트 (반복)
         self.clear_puddle()
         self.clear_input()
         self.state_machine = StateMachine(self, Idle, {
@@ -492,6 +495,7 @@ class Box:
         self.puddle_touch = False   # 충돌 처리에서 발이 웅덩이에 닿았는지 (다음 update에서 씀)
         self.in_puddle = False      # 지금 웅덩이 안
         self.puddle_after = 0.0     # 남은 느림 시간 (웅덩이 안에서는 계속 PUDDLE_AFTER)
+        self.update_ripples()       # 물결도 지움
 
     def update_puddle(self):
         # 직전 충돌 결과로 웅덩이 안인지 정함, 나온 뒤에도 잠깐 느림
@@ -533,12 +537,14 @@ class Box:
 
     def hit(self, stun_scale=1.0):
         # 방해 요소에 맞음 (방해 요소가 켜진 추격 구간에서, 이미 맞았거나 기절·잡힘·무적 중이 아니고, 도로에 서 있지 않을 때)
+        # 정말 맞았으면 True (이펙트를 띄울지 정함)
         if not hazard.enabled or self.zone != 'chase' or self.invincible > 0                 or self.state_machine.cur in (Hit, Recover, Caught):
-            return
+            return False
         if self.state_machine.cur in GROUND_STATES and self.ground and self.ground.kind == 'road':
-            return
+            return False
         self.hit_stun_scale = stun_scale
         self.state_machine.reset(Hit)
+        return True
 
     def drop_to(self, y):
         # 디버그: 그 높이 + 1px에서 공중으로 시작
@@ -553,6 +559,7 @@ class Box:
         self.state_machine.update()
         if self.state_machine.cur in GROUND_STATES:
             self.check_ground()
+        self.update_ripples()
         self.check_full()
         self.use_buffer()
         self.space_buffer = max(self.space_buffer - game_framework.frame_time, 0)
@@ -600,12 +607,51 @@ class Box:
         platform = self.level.find_landing(prev_x, prev_y, self.x, self.y, kinds) if self.vy <= 0 else None
         if platform:
             self.y = platform.surface_y(self.x)
-            if config.LANDING_FX and -self.vy >= config.LANDING_FX_VY:
-                game_world.add_object(FxPlayer('heavy-landing', self.x, self.y, config.LANDING_FX_SCALE),
-                                      game_world.LAYER_FX)
+            self.landing_fx(platform, -self.vy)
             self.vy = 0
             self.ground = platform
         return platform is not None
+
+    def spawn_fx(self, name, x, y, scale=None, layer=game_world.LAYER_FX):
+        # pixelfx 이펙트 한 번 (월드 좌표, (x, y) = 이펙트 원점), config.EFFECTS로 모두 끔
+        # layer: 기본은 박스 위, LAYER_ITEM이면 박스 밑 (물웅덩이보다는 위)
+        if config.EFFECTS:
+            fx = FxPlayer(name, x, y, config.FX_SCALE if scale is None else scale, flip=self.face_dir < 0)
+            game_world.add_object(fx, layer)
+            return fx
+        return None
+
+    def puddle_under(self):
+        # 발밑 도로의 물웅덩이 (충돌 처리 전 착지 순간에도 알 수 있게 직접 찾음)
+        for obj in game_world.objects[game_world.LAYER_ITEM]:
+            if isinstance(obj, hazard.Puddle):
+                left, _, right, _ = obj.get_bb()
+                if self.x + config.FOOT_HALF >= left and self.x - config.FOOT_HALF <= right:
+                    return obj
+        return None
+
+    def landing_fx(self, platform, fall_vy):
+        # 착지: 도로 웅덩이 위면 물보라, 높이 떨어지면 큰 먼지, 보통이면 작은 먼지, 아주 낮으면 없음
+        if fall_vy < config.LAND_FX_MIN_VY:
+            return
+        if platform.kind == 'road' and hazard.enabled and self.puddle_under():
+            self.spawn_fx('puddle-splash', self.x, self.y)
+        elif config.LANDING_FX and fall_vy >= config.LANDING_FX_VY:
+            self.spawn_fx('heavy-landing', self.x, self.y, config.LANDING_FX_SCALE)
+        else:
+            self.spawn_fx('land-puff', self.x, self.y)
+
+    def update_ripples(self):
+        # 웅덩이 안에 있는 동안 발밑 물결 (반복, 박스 밑에 그림), 나오면 지움
+        layer = game_world.objects[game_world.LAYER_ITEM]
+        if self.in_puddle and config.EFFECTS:
+            if self.ripples is None or self.ripples not in layer:
+                self.ripples = self.spawn_fx('puddle-ripples', self.x, self.y, layer=game_world.LAYER_ITEM)
+            self.ripples.x, self.ripples.y = self.x, self.y
+        elif self.ripples is not None:
+            if self.ripples in layer:
+                game_world.remove_object(self.ripples)
+            self.ripples = None
 
     def check_ground(self):
         # 발밑에 발판이 있으면 붙고 (경사면을 걸으면 y가 따라감), 없으면 공중에 뜸
@@ -705,11 +751,11 @@ class Box:
             if self.state_machine.cur in GROUND_STATES and self.ground and self.ground.kind == 'road'                     and self.x + config.FOOT_HALF >= left and self.x - config.FOOT_HALF <= right:
                 self.puddle_touch = True
         elif group == 'box:window':
-            if other.state == 'open':       # 열린 창문
-                self.hit()
+            if other.state == 'open' and self.hit():    # 열린 창문: 몸통에서 "퍽"
+                self.spawn_fx('window-hit', self.x, self.y)
         elif group == 'box:pigeon':
-            if other.state == 'dash':       # 돌진하는 비둘기: 기절을 짧게
-                self.hit(config.PIGEON_STUN_SCALE)
+            if other.state == 'dash' and self.hit(config.PIGEON_STUN_SCALE):   # 돌진하는 비둘기: 기절을 짧게, 깃털
+                self.spawn_fx('feather-burst', (self.x + other.x) / 2, other.y)
         elif group == 'box:dummy':
             if self.state_machine.cur is Slam and not self.slam_returning:
                 other.on_hit()

@@ -103,7 +103,10 @@ TAPE_BOB_H, TAPE_BOB_TIME = 4, 1        # 둥실 진폭(px), 주기(초)
 FX_RISE_TIME, FX_SPARKLE_TIME, FX_FLY_TIME = 0.25, 0.25, 0.35   # 초
 FX_RISE_H, FX_SPARKLE_FPS = 60, 8       # 머리 위 높이(px), 반짝임 속도
 FX_END_SCALE = 0.37                     # 생명 칸에 도착할 때 배율
-LANDING_FX = True                       # 높이 떨어져 착지하면 pixelfx 먼지 (resource/fx/heavy-landing)
+EFFECTS = True                          # pixelfx 이펙트 전체 (점프·착지 먼지, 물보라·물결, 깃털, 창문 충돌), resource/fx/
+FX_SCALE = 3                            # 이펙트 그리기 배율 (픽셀 1칸 = 화면 3px)
+LAND_FX_MIN_VY = 300                    # 이 속도(px/s) 이상으로 내려앉을 때만 착지 먼지 (턱을 내려서는 정도는 없음)
+LANDING_FX = True                       # 높이 떨어져 착지하면 큰 먼지 (resource/fx/heavy-landing), 아니면 작은 먼지
 LANDING_FX_VY = 900                     # 이 속도(px/s) 이상으로 떨어질 때만 (보통 점프 착지 약 727, 한 층 약 930)
 LANDING_FX_SCALE = 3                    # 그리기 배율 (시트를 1/2로 줄여 구웠으므로 3배 = 원래 1.5배 크기, 픽셀 1칸 = 화면 3px)
 
