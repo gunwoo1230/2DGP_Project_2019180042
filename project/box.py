@@ -8,7 +8,8 @@ import config
 import game_framework
 import game_world
 import hazard
-from sprite_data import BOX_ANIM, draw_box, draw_item
+from fx_sheet import FxPlayer
+from sprite_data import BOX_ANIM, art, draw_box, draw_item
 from state_machine import StateMachine
 from tape import TapePickupFx
 
@@ -207,7 +208,7 @@ class DizzyFx:
 
     def __init__(self, box):
         if DizzyFx.image is None:
-            DizzyFx.image = load_image('resource/item_sheet.png')
+            DizzyFx.image = load_image(art('resource/item_sheet.png'))
         self.box = box
         self.time = 0.0
 
@@ -234,7 +235,7 @@ class FullFx:
 
     def __init__(self, box):
         if FullFx.image is None:
-            FullFx.image = load_image('resource/ui_full.png')
+            FullFx.image = load_image(art('resource/ui_full.png'))
         self.box = box
         self.time = 0.0
 
@@ -433,7 +434,7 @@ GROUND_STATES = (Idle, Walk, Get)   # 발밑 검사를 하는 상태 (Slam은 �
 
 class Box:
     def __init__(self, hud, level):
-        self.sheet = load_image('resource/box_sheet.png')
+        self.sheet = load_image(art('resource/box_sheet.png'))
         self.hud = hud
         self.level = level
         self.zone = 'chase'
@@ -599,6 +600,9 @@ class Box:
         platform = self.level.find_landing(prev_x, prev_y, self.x, self.y, kinds) if self.vy <= 0 else None
         if platform:
             self.y = platform.surface_y(self.x)
+            if config.LANDING_FX and -self.vy >= config.LANDING_FX_VY:
+                game_world.add_object(FxPlayer('heavy-landing', self.x, self.y, config.LANDING_FX_SCALE),
+                                      game_world.LAYER_FX)
             self.vy = 0
             self.ground = platform
         return platform is not None

@@ -6,6 +6,7 @@ PLAY_LEFT, PLAY_RIGHT = 20, 1580        # 플레이 칸 좌우
 PLAY_BOTTOM, PLAY_TOP = 110, 810        # 플레이 칸 아래·위
 ROAD_Y, LEDGE_Y, ROOF_Y = 210, 390, 570 # 층 높이: 도로, 창틀, 지붕
 SPRITE_SCALE = 0.6                      # 스프라이트 그리기 배율
+ART_STYLE = 'pixel'                     # 'pixel': resource/pixel/에 같은 이름 그림이 있으면 그걸 씀 / 'crayon': 원래 그림 (지금은 상자만 있음)
 
 # 맵·카메라
 TILE_W = 600                            # 타일 폭
@@ -102,6 +103,9 @@ TAPE_BOB_H, TAPE_BOB_TIME = 4, 1        # 둥실 진폭(px), 주기(초)
 FX_RISE_TIME, FX_SPARKLE_TIME, FX_FLY_TIME = 0.25, 0.25, 0.35   # 초
 FX_RISE_H, FX_SPARKLE_FPS = 60, 8       # 머리 위 높이(px), 반짝임 속도
 FX_END_SCALE = 0.37                     # 생명 칸에 도착할 때 배율
+LANDING_FX = True                       # 높이 떨어져 착지하면 pixelfx 먼지 (resource/fx/heavy-landing)
+LANDING_FX_VY = 900                     # 이 속도(px/s) 이상으로 떨어질 때만 (보통 점프 착지 약 727, 한 층 약 930)
+LANDING_FX_SCALE = 1.5                  # 그리기 배율 (픽셀 이펙트 1px = 화면 1.5px)
 
 # 경비원 (그림 크기는 resource/parts/guard.json)
 GUARD_RUN_FRAME_TIME = 0.1              # 달리기 한 장 시간 (초), 달리는 속도에 맞춰 조정

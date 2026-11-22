@@ -5,6 +5,7 @@ import json
 from pico2d import load_image
 
 import config
+from sprite_data import art
 
 PARTS_DIR = 'resource/parts/'
 
@@ -23,7 +24,7 @@ def size(name):
 def image(name):
     # 처음 쓸 때 한 번만 불러옴
     if name not in images:
-        images[name] = load_image(PARTS_DIR + name + '.png')
+        images[name] = load_image(art(PARTS_DIR + name + '.png'))   # ART_STYLE 'pixel'이면 resource/pixel/parts/
     return images[name]
 
 

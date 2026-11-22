@@ -7,6 +7,7 @@ import camera
 import config
 import day
 import game_framework
+from sprite_data import art
 
 # 시트 정보 (한 장 크기·장 수), 게임 크기 그대로 그림
 with open('resource/parts/guard.json', encoding='utf-8') as f:
@@ -21,7 +22,7 @@ class Guard:
 
     def __init__(self):
         if Guard.image is None:
-            Guard.image = load_image('resource/parts/guard_run.png')
+            Guard.image = load_image(art('resource/parts/guard_run.png'))
         self.enabled = True     # 디버그로 끌 수 있음
         self.reset()
 

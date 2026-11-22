@@ -1,4 +1,6 @@
 # 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지, 원고지 팁, 테이프 생명 칸(맨 위)
+import os
+
 from pico2d import load_image
 
 import camera
@@ -7,7 +9,7 @@ import day
 import font_data
 import game_framework
 from guard import CELL_W, HAT_H, HAT_W
-from sprite_data import draw_item
+from sprite_data import art, draw_item
 
 # 구간별 지금 칸 낱말
 NOW_WORDS = {'chase': ('낮', '주택가'), 'boss': ('저녁', '공원')}
@@ -35,7 +37,7 @@ class Background:
 class Sun:
     # 하늘의 해: 진행률에 따라 플레이 칸 맨 위를 왼쪽 -> 오른쪽 일직선으로 (화면 좌표)
     def __init__(self):
-        self.image = load_image('resource/placeholder/ph_sun.png')
+        self.image = load_image(art('resource/placeholder/ph_sun.png'))
 
     def update(self):
         pass
@@ -57,8 +59,11 @@ class Sun:
 class GuardMarker:
     # 화면 왼쪽 밖 경비원 표시 (모자 그림): 가까울수록 크게, 아주 가까우면 깜빡임
     def __init__(self, guard):
-        self.image = load_image('resource/parts/guard_hat.png')
+        self.image = load_image(art('resource/parts/guard_hat.png'))
         self.font = load_image('resource/font_sheet.png')
+        # 픽셀 그림체에는 화살표 그림이 따로 있음 (없으면 일기장 글씨의 ←)
+        arrow = art('resource/ui_arrow.png')
+        self.arrow = load_image(arrow) if os.path.exists(arrow) else None
         self.guard = guard
         self.blink_time = 0.0   # 깜빡임 거리 안에 들어온 뒤 지난 시간
 
@@ -91,6 +96,10 @@ class GuardMarker:
         w = HAT_W * s
         self.image.draw(config.MARKER_X, config.MARKER_Y, w, HAT_H * s)
         # 모자 왼쪽에 붙는 ← (크기는 그대로)
+        if self.arrow:
+            aw = self.arrow.w
+            self.arrow.draw(config.MARKER_X - w / 2 - config.MARKER_ARROW_GAP - aw / 2, config.MARKER_Y)
+            return
         l, b, aw, ah = font_data.CELL_RECT['←']
         a = config.MARKER_ARROW_SCALE
         arrow_x = config.MARKER_X - w / 2 - config.MARKER_ARROW_GAP - aw * a / 2
@@ -107,7 +116,7 @@ class Hud:
     def __init__(self):
         self.frame = load_image('resource/diary_frame.png')
         self.font = load_image('resource/font_sheet.png')
-        self.items = load_image('resource/item_sheet.png')
+        self.items = load_image(art('resource/item_sheet.png'))
         self.lives = config.TAPE_START
         self.reserved = 0       # 날아오는 중인 테이프 수
         self.zone = 'chase'

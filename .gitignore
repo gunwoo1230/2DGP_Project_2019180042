@@ -6,3 +6,6 @@ __pycache__/
 .idea/
 Thumbs.db
 .DS_Store
+
+# 외부 도구 (python tools/pixelfx/fx.py setup 으로 받음)
+.tools/

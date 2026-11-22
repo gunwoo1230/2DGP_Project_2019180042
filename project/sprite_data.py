@@ -3,10 +3,19 @@
 # 시트는 크게(2배 기준) 그려져 있음 -> 게임에서는 SCALE=0.6으로 그림 (박스 약 107 x 81)
 
 import math
+import os
 
-from config import SPRITE_SCALE
+from config import ART_STYLE, SPRITE_SCALE
 
 SCALE = SPRITE_SCALE
+
+
+def art(path):
+    # ART_STYLE이 'pixel'이고 resource/pixel/에 같은 이름 그림이 있으면 그 경로 (배치·기준점은 원래 그림과 같음)
+    # 예: art('resource/box_sheet.png') -> 'resource/pixel/box_sheet.png'
+    pixel = path.replace('resource/', 'resource/pixel/', 1)
+    return pixel if ART_STYLE == 'pixel' and os.path.exists(pixel) else path
+
 
 # ---------- box_sheet.png (940 x 1224) ----------
 # 한 행 = 한 애니메이션, 한 칸 = 235 x 204, 모든 칸의 기준점이 같은 자리

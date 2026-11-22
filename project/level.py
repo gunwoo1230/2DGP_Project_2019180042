@@ -6,7 +6,7 @@ from pico2d import draw_line
 import camera
 import config
 from map_data import difficulty
-from tiles import Platform, build_tile, climb_x, draw_slope, draw_tile, images, load_images, make_platforms
+from tiles import Platform, build_tile, climb_x, draw_rope, draw_tile, load_images, make_platforms
 
 
 class Level:
@@ -183,7 +183,7 @@ class Level:
             x0, x1 = camera.to_screen(line.x0), camera.to_screen(line.x1)
             if x1 < -config.DRAW_MARGIN or x0 > config.SCREEN_W + config.DRAW_MARGIN:
                 continue
-            draw_slope(images['line'], x0, line.y0, x1, line.y1, config.LINE_THICK)
+            draw_rope(x0, line.y0, x1, line.y1)
 
     def draw_debug(self):
         # F1: 발판 윗면 선 (빨강, 가속 지붕·빨랫줄은 주황)

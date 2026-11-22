@@ -1,0 +1,10 @@
+{
+  "pixelfx": {
+    "repo": "https://github.com/patch-gg/pixelfx",
+    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "version": "0.3.1"
+  },
+  "node": {
+    "version": "22.12.0"
+  }
+}

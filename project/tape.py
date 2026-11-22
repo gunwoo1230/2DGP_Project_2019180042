@@ -7,7 +7,7 @@ import camera
 import config
 import game_framework
 import game_world
-from sprite_data import ITEM_RECT, SCALE, draw_item
+from sprite_data import ITEM_RECT, SCALE, art, draw_item
 
 TAPE_W = ITEM_RECT['tape'][0][2] * SCALE    # 화면에 그려지는 크기
 TAPE_H = ITEM_RECT['tape'][0][3] * SCALE
@@ -19,7 +19,7 @@ class TapeItem:
     def __init__(self, x, y):
         # (x, y) = 놓인 발판 윗면
         if TapeItem.image is None:
-            TapeItem.image = load_image('resource/item_sheet.png')
+            TapeItem.image = load_image(art('resource/item_sheet.png'))
         self.x = x
         self.y = y + TAPE_H / 2   # 그림의 가운데
         self.bob_time = 0.0
@@ -49,7 +49,7 @@ class TapePickupFx:
 
     def __init__(self, start_x, start_y, box, hud):
         if TapePickupFx.image is None:
-            TapePickupFx.image = load_image('resource/item_sheet.png')
+            TapePickupFx.image = load_image(art('resource/item_sheet.png'))
         # 도착하는 생명 칸이 화면 좌표라서 연출 전체를 화면 좌표로 계산
         self.start_x, self.start_y = camera.to_screen(start_x), start_y
         self.x, self.y = self.start_x, self.start_y
