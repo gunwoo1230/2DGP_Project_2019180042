@@ -12,9 +12,11 @@ SCALE = SPRITE_SCALE
 
 def art(path):
     # ART_STYLE이 'pixel'이고 resource/pixel/에 같은 이름 그림이 있으면 그 경로 (배치·기준점은 원래 그림과 같음)
+    # 크레용 그림이 없는 새 그림(보스·공원 등)은 그림체와 상관없이 픽셀 그림
     # 예: art('resource/box_sheet.png') -> 'resource/pixel/box_sheet.png'
     pixel = path.replace('resource/', 'resource/pixel/', 1)
-    return pixel if ART_STYLE == 'pixel' and os.path.exists(pixel) else path
+    use_pixel = ART_STYLE == 'pixel' or not os.path.exists(path)
+    return pixel if use_pixel and os.path.exists(pixel) else path
 
 
 # ---------- box_sheet.png (940 x 1224) ----------

@@ -1,4 +1,5 @@
 # 그림 칸 배경 여러 겹: 하늘(고정) → (해) → 구름 → 먼 산 → 먼 동네 → 가까운 동네, 멀수록 카메라를 천천히 따라감
+# 보스 구간(공원, 카메라 고정): 하늘 → 구름 → 먼 산 → 공원 먼 숲 → 공원 가까운 겹 → 저녁빛 판
 # 그림은 resource/parts/bg_*.png, 크기·속도는 bg.json, 모두 게임 크기 그대로 그림
 import json
 
@@ -13,9 +14,9 @@ from sprite_data import art
 with open('resource/parts/bg.json', encoding='utf-8') as f:
     INFO = json.load(f)
 
-# 좌우가 이어지는 띠 (먼 것부터), 보스 무대에서는 산만
+# 좌우가 이어지는 띠 (먼 것부터), 보스 무대는 산 + 공원 두 겹 (공원 겹은 카메라가 고정이라 속도 0)
 STRIPS = ('bg_mountain', 'bg_city', 'bg_town')
-BOSS_STRIPS = ('bg_mountain',)
+BOSS_STRIPS = ('bg_park_far', 'bg_park_near')
 # 구름 (이름, 윗변 y)
 CLOUDS = (('bg_cloud_1', 790), ('bg_cloud_2', 780), ('bg_cloud_3', 770))
 
@@ -63,7 +64,8 @@ class Scenery:
     # 구름과 먼 산·동네 띠 (해 다음, 건물·도로 전에 그림)
     def __init__(self):
         self.strips = [(load(name), INFO[name]['speed']) for name in STRIPS]
-        self.boss_strips = self.strips[:len(BOSS_STRIPS)]
+        self.boss_strips = self.strips[:1] + [(load(name), 0) for name in BOSS_STRIPS]
+        self.tint = load('park_tint')
         # 구름 처음 x는 그림 칸 안에 고르게
         play_w = config.PLAY_RIGHT - config.PLAY_LEFT
         self.clouds = [Cloud(name, top, config.PLAY_LEFT + play_w * (i + 0.3) / len(CLOUDS))
@@ -83,6 +85,12 @@ class Scenery:
             cloud.draw()
         for image, speed in (self.boss_strips if day.phase == 'boss' else self.strips):
             self.draw_strip(image, speed)
+        if day.phase == 'boss':
+            # 저녁빛: 그림 칸을 덮는 옅은 주황 (바닥·보스·박스는 이 뒤에 그려져 안 덮임)
+            self.tint.opacify(config.PARK_TINT)
+            self.tint.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2,
+                           config.PLAY_RIGHT - config.PLAY_LEFT, config.PLAY_TOP - config.PLAY_BOTTOM)
+            self.tint.opacify(1)
 
     @staticmethod
     def draw_strip(image, speed):
