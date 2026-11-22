@@ -38,6 +38,8 @@ TILES = {
     # 'zone': 창문 구역 x 범위, 'windows': 창문 수,
     # 'pipe': 왼쪽 벽 배수관, 'pole': 왼쪽 빈터 전봇대 (타일 안 좌표)
     'start': {'walls': [], 'styles': (), 'roof': None, 'zone': None, 'windows': 0},
+    # 보스 무대 공원 공터: 도로 발판만, 바닥 그림은 도로 대신 공원 흙길
+    'park':  {'walls': [], 'styles': (), 'roof': None, 'zone': None, 'windows': 0, 'ground': 'park_ground'},
     'basic': {'walls': [(40, 560)], 'styles': WIDE_STYLES, 'roof': ('roof', 40, ROOF_Y, 560, ROOF_Y),
               'zone': (60, 540), 'windows': 3},
     'pipe':  {'walls': [(40, 560)], 'styles': WIDE_STYLES, 'roof': ('roof', 40, ROOF_Y, 560, ROOF_Y),
@@ -104,6 +106,7 @@ def build_tile(name, rng):
     # 타일 하나를 만듦: 그릴 것과 발판 (타일 안 좌표), 난수는 양식·창문에 씀
     tile_def = TILES[name]
     tile = {'name': name, 'style': None, 'roof': tile_def['roof'],
+            'ground': tile_def.get('ground', 'road'),     # 바닥 그림 (도로 높이 그대로)
             'walls': list(tile_def['walls']),
             'windows': [],      # 창문 (왼쪽 끝 x, 창틀 y)
             'pegs': [],         # 받침·못 (x0, y, x1, 그림, 좌우 뒤집기)
@@ -195,8 +198,8 @@ def climb_x(name):
 def draw_tile(tile, left):
     # 순서: 도로 → 건물 → 배수관·전봇대 → 받침·못 → 창문 → 창틀 (빨랫줄은 Level이 타일 다음에)
     screen_left = camera.to_screen(left)
-    # 도로 그림 한 장 (600 × 100, 게임 크기 그대로): 왼쪽 끝 = 타일 왼쪽, 윗변 = 도로
-    road = parts.image('road')
+    # 도로(공원은 흙길) 그림 한 장 (600 × 100, 게임 크기 그대로): 왼쪽 끝 = 타일 왼쪽, 윗변 = 도로
+    road = parts.image(tile['ground'] if parts.exists(tile['ground']) else 'road')
     road.draw(screen_left + road.w / 2, ROAD_Y - road.h / 2)
     if tile['walls']:
         # 건물 그림 한 장: 가로는 벽 x 범위에 맞춤 (그림 폭과 다르면 가로만 늘림, pole 360 <- 320)

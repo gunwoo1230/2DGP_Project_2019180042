@@ -5,7 +5,7 @@ from pico2d import draw_line
 
 import camera
 import config
-from map_data import difficulty
+from map_data import BOSS_ARENA, difficulty
 from tiles import Platform, build_tile, climb_x, draw_rope, draw_tile, load_images, make_platforms
 
 
@@ -26,6 +26,8 @@ class Level:
         self.tiles = [(build_tile(name, random.Random(i) if i in extra else rng), config.MAP_LEFT + config.TILE_W * i)
                       for i, name in enumerate(tile_names)]
         self.right = config.MAP_LEFT + config.TILE_W * len(tile_names)
+        if tile_names == BOSS_ARENA:
+            self.right = config.BOSS_STAGE_RIGHT    # 보스 무대는 한 화면 (카메라 고정)
         # 빨랫줄 발판 (두 타일에 걸침), 모든 타일을 만든 뒤 같은 난수로 정함
         self.lines = self.make_lines(rng)
         # 타일의 발판을 왼쪽 끝만큼 옮겨 월드 좌표로

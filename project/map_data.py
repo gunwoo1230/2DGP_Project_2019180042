@@ -2,7 +2,7 @@
 import config
 
 TEST_MAP = ['start', 'basic', 'pipe', 'basic', 'accel', 'gap', 'pole', 'basic', 'accel', 'gap', 'basic']
-BOSS_ARENA = ['start', 'start', 'start']        # 임시 보스 무대 (빈터)
+BOSS_ARENA = ['park', 'park', 'park']           # 보스 무대 (공원 공터, 오른쪽 끝은 BOSS_STAGE_RIGHT로 잘라 한 화면)
 
 # 발표 녹화용 데모 맵 (D 키): 항상 같은 맵·같은 배치, 대본 순서
 # 도로 달리기 → 웅덩이 걸림 → 배수관 → 창틀 테이프 → 창문 열림 피하기 → 빨랫줄 가속 → 전봇대 → 가속 지붕 → 틈 건너기

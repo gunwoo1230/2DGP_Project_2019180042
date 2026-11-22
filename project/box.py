@@ -472,9 +472,9 @@ class Box:
             Hit: [(landed, Recover)],
         })
 
-    def reset(self):
-        # 위치·상태를 처음으로 (키 눌림 상태와 구간은 유지)
-        self.x, self.y = config.BOX_START_X, config.ROAD_Y
+    def reset(self, x=config.BOX_START_X):
+        # 위치·상태를 처음으로 (키 눌림 상태와 구간은 유지), x = 시작 x (보스 무대는 BOSS_BOX_X)
+        self.x, self.y = x, config.ROAD_Y
         self.vx, self.vy = 0.0, 0.0
         self.ground = None
         self.on_accel_ground = False

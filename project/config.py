@@ -129,6 +129,10 @@ SLAM_DIST, SLAM_TIME, SLAM_COOLDOWN = 130, 0.22, 0.5    # px, 초, 초
 SLAM_RETURN_TIME, SLAM_BOUNCE_H = 0.25, 16              # 돌아오는 시간(초), 튕김 높이(px, 그림만)
 SLAM_SX, SLAM_SY, SLAM_ROT = 1.2, 0.85, 0.15            # 임시 그림 배율, 기울기(rad)
 
+# 보스 무대 (한 화면 공원, 카메라 고정)
+BOSS_STAGE_RIGHT = 1580                 # 보스 무대 오른쪽 끝 (= 플레이 칸 오른쪽, 카메라 max_x = 0)
+BOSS_BOX_X = 300                        # 보스 무대에서 박스 시작 x
+
 # 허수아비
 DUMMY_X, DUMMY_W, DUMMY_H = 1200, 84, 144
 DUMMY_HIT_TIME, DUMMY_SHAKE = 0.15, 4   # 초, px

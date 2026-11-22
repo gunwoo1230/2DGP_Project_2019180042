@@ -1,6 +1,7 @@
 # 진짜 그림 (resource/parts): parts.json의 크기·기준점과 이미지
 # 그림은 게임 화면 크기(1배) 그대로 그림, 기준점의 "~_row"는 그림 위에서 잰 픽셀 줄, "~_x"·"plank_~"는 왼쪽에서 잰 픽셀
 import json
+import os
 
 from pico2d import load_image
 
@@ -19,6 +20,11 @@ images = {}
 def size(name):
     # (가로, 세로)
     return tuple(INFO[name]['size'])
+
+
+def exists(name):
+    # 그림 파일이 있는지 (새 그림이 아직 없으면 원래 그림으로 대신 그릴 때)
+    return os.path.exists(art(PARTS_DIR + name + '.png'))
 
 
 def image(name):

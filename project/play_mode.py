@@ -30,28 +30,14 @@ def apply_zone():
     zone = 'boss' if day.phase == 'boss' else 'chase'
     hud.set_zone(zone)
     box.zone = zone
-    sync_dummy(zone)
-
-
-def sync_dummy(zone):
-    # 몸통박치기 시험용 허수아비는 보스 구간에만 (점프맵에는 없음)
-    dummies = [o for o in game_world.objects[game_world.LAYER_ITEM] if isinstance(o, Dummy)]
-    if zone == 'boss' and not dummies:
-        spawn_dummy()
-    elif zone != 'boss':
-        for dummy in dummies:
-            game_world.remove_object(dummy)
 
 
 def toggle_zone():
-    # 디버그 구간 전환 (레벨은 그대로), 낮 끝 중에는 무시
-    if day.phase == 'day_end':
-        return
-    if day.phase == 'boss' and level.names == BOSS_ARENA:
-        restart('day')  # 보스 무대에는 추격할 맵이 없으므로 낮 맵 처음부터
-        return
-    day.phase = 'chase' if day.phase == 'boss' else 'boss'
-    apply_zone()
+    # 디버그: 추격 중이면 보스 무대로, 보스 구간이면 낮 맵 처음부터 (낮 끝 중에는 무시)
+    if day.phase == 'chase':
+        to_boss()
+    elif day.phase == 'boss':
+        restart('day')
 
 
 def spawn_tapes():
@@ -167,15 +153,15 @@ def update_demo_guard():
 
 
 def to_boss():
-    # 낮 끝 -> 보스 구간 (임시 빈터 무대), 생명은 그대로 이어짐
+    # 낮 끝 -> 보스 구간 (한 화면 공원 무대, 카메라 고정), 생명은 그대로 이어짐
     # 날아가는 중인 테이프 연출은 생명 칸에 들어가야 하므로 FX 레이어는 지우지 않음
     day.phase = 'boss'
     apply_zone()
-    level.load(BOSS_ARENA, [], None)     # 빈터는 조각·난수를 쓰지 않음
+    level.load(BOSS_ARENA, [], None)     # 공원은 조각·난수를 쓰지 않음
     camera.init(level.right)
-    game_world.remove_layer(game_world.LAYER_ITEM)     # 바닥 테이프·경비원
+    game_world.remove_layer(game_world.LAYER_ITEM)     # 바닥 테이프·경비원·방해 요소
     spawn_dummy()
-    box.reset()
+    box.reset(config.BOSS_BOX_X)
 
 
 def init():
