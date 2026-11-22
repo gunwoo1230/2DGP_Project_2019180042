@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_city import INK, ROOT, Canvas, hexc, write_png  # noqa: E402
+from make_items import ellipse  # noqa: E402
 
 PIXEL = os.path.join(ROOT, 'resource', 'pixel')
 SUN = [hexc('e8862a'), hexc('f7b733'), hexc('ffd84a'), hexc('fff1a8')]
@@ -74,6 +75,34 @@ GLYPHS = {
            ".#..#..",
            ".####.."],
     '!': ["#", "#", "#", "#", "#", ".", "#"],
+    '+': [".......",
+          "...#...",
+          "...#...",
+          ".#####.",
+          "...#...",
+          "...#...",
+          "......."],
+    '4': ["...##..",
+          "..#.#..",
+          ".#..#..",
+          "#...#..",
+          "######.",
+          "....#..",
+          "....#.."],
+    '시': ["..#..#.",
+          "..#..#.",
+          ".#.#.#.",
+          ".#.#.#.",
+          "#...##.",
+          "#....#.",
+          ".....#."],
+    '간': ["####.#.",
+          "...#.##",
+          "...#.#.",
+          ".....#.",
+          "#......",
+          "#......",
+          "######."],
 }
 
 
@@ -113,7 +142,62 @@ def arrow():
     save_scaled(c, os.path.join(PIXEL, 'ui_arrow.png'), 21, 15, 21, 15)
 
 
+def plus4h():
+    # 보스를 이겼을 때 화면 가운데 "+4시간" (1배로 그림, 글꼴 한 칸 = 3 x 3칸 = 화면 9px)
+    text = ('+', '4', '시', '간')
+    c = Canvas(300, 72, 0, 0)
+    x, top = 2, 2
+    for ch in text:
+        g = GLYPHS[ch]
+        for gy, line in enumerate(g):
+            for gx, v in enumerate(line):
+                if v != '#':
+                    continue
+                for dx in range(3):
+                    for dy in range(3):
+                        yy = top + gy * 3 + dy
+                        c.put(x + gx * 3 + dx, yy, TEXT[2] if yy < top + 5 else TEXT[1] if yy < top + 14 else TEXT[0])
+        x += len(g[0]) * 3 + 2
+    c.outline()
+    save_scaled(c, os.path.join(PIXEL, 'ui_plus4h.png'), 300, 72, 300, 72)
+
+
+HP = [hexc('3a3038'), hexc('524650'), hexc('6b5e68')]
+CELL = [hexc('9e2420'), hexc('d93a2c'), hexc('ff6a4c'), hexc('ffb39a')]
+
+
+def boss_hp_frame():
+    # 보스 체력바 틀 420 x 42 (140 x 14칸): 왼쪽 보스 얼굴 아이콘 + 칸 8개 자리 (칸은 x 17 + 15i, 14 x 8칸)
+    c = Canvas(420, 42, 0, 0)
+    c.rect(15, 1, 138, 12, HP[1])
+    c.rect(16, 2, 137, 11, HP[0])
+    c.rect(15, 1, 138, 1, HP[2])
+    for i in range(8):
+        c.rect(17 + 15 * i, 3, 30 + 15 * i, 10, hexc('241e24'))
+    # 얼굴 아이콘 (옆모습, 왼쪽을 봄): 올리브 모자 + 얼굴 + 흰 뒷머리
+    ellipse(c, 7, 8, 5, 5.2, hexc('d99c78'))
+    c.rect(9, 6, 11, 11, hexc('d2d2cf'))
+    c.rect(1, 3, 13, 4, hexc('939670'))
+    ellipse(c, 7.5, 1.5, 4.5, 2.2, hexc('737655'))
+    c.rect(3, 8, 4, 8, INK)
+    c.rect(3, 6, 5, 6, hexc('f0f0ec'))
+    c.outline()
+    save_scaled(c, os.path.join(PIXEL, 'parts', 'boss_hp_frame.png'), 420, 42, 420, 42)
+
+
+def boss_hp_cell():
+    c = Canvas(42, 24, 0, 0)
+    c.rect(0, 0, 13, 7, CELL[1])
+    c.rect(0, 0, 13, 1, CELL[2])
+    c.rect(1, 0, 4, 0, CELL[3])
+    c.rect(0, 6, 13, 7, CELL[0])
+    save_scaled(c, os.path.join(PIXEL, 'parts', 'boss_hp_cell.png'), 42, 24, 42, 24)
+
+
 if __name__ == '__main__':
     sun()
     full_text()
     arrow()
+    plus4h()
+    boss_hp_frame()
+    boss_hp_cell()
