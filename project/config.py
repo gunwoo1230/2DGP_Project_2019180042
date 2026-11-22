@@ -105,7 +105,7 @@ FX_RISE_H, FX_SPARKLE_FPS = 60, 8       # 머리 위 높이(px), 반짝임 속�
 FX_END_SCALE = 0.37                     # 생명 칸에 도착할 때 배율
 LANDING_FX = True                       # 높이 떨어져 착지하면 pixelfx 먼지 (resource/fx/heavy-landing)
 LANDING_FX_VY = 900                     # 이 속도(px/s) 이상으로 떨어질 때만 (보통 점프 착지 약 727, 한 층 약 930)
-LANDING_FX_SCALE = 1.5                  # 그리기 배율 (픽셀 이펙트 1px = 화면 1.5px)
+LANDING_FX_SCALE = 3                    # 그리기 배율 (시트를 1/2로 줄여 구웠으므로 3배 = 원래 1.5배 크기, 픽셀 1칸 = 화면 3px)
 
 # 경비원 (그림 크기는 resource/parts/guard.json)
 GUARD_RUN_FRAME_TIME = 0.1              # 달리기 한 장 시간 (초), 달리는 속도에 맞춰 조정

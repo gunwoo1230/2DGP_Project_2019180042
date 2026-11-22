@@ -205,12 +205,22 @@ def apartment(c, x, base, bw, bh):
         wput(c, x + bw, y, LINE)
 
 
+def bush(c, x0, x1, top, rng):
+    # 담장 위로 넘어온 덤불 (울퉁불퉁한 윗변)
+    for x in range(x0, x1 + 1):
+        h = 3 + round(2 * math.sin((x - x0) * 0.9) + rng.random())
+        for y in range(top - h, top + 2):
+            col = TREE[2] if y < top - h + 2 else TREE[1] if y < top else TREE[0]
+            wput(c, x, y, col)
+        wput(c, x, top - h - 1, TREE[0])
+
+
 def town():
     c = Canvas(1599, 450, 0, 0)
     AH = 150
     rng = random.Random(11)
-    base = 86                   # 집 바닥 (담장 뒤로 숨음)
-    wall_top = 82
+    base = 118                  # 집·나무 바닥 (담장 뒤로 숨음)
+    wall_top = 114              # 담장 윗변 (사람 키 정도, 화면 약 100px), 구간마다 조금씩 다름
     poles = [20, 153, 286, 419]
     # 전깃줄 (전봇대 사이 처짐) — 집보다 먼저, 집·나무가 가림
     for i, px in enumerate(poles):
@@ -220,19 +230,28 @@ def town():
             for x in range(px, nx + 1):
                 t = (x - px) / (nx - px)
                 wput(c, x, round(y0 + 14 * 4 * t * (1 - t)), POLE[1])
+    # 맨 뒤 이어진 나무 줄 (집 사이 빈틈으로 도시 실루엣 면이 보이지 않게, 흐린 초록)
+    far = [hexc('a9bf98'), hexc('b9cca8'), hexc('c8d8b8')]
+    for x in range(W):
+        top = round(86 + wave(x, [(3, 17, 0.5), (2, 41, 1.9), (1.5, 89, 0.3)]))
+        for y in range(top, base + 1):
+            col = far[2] if y == top else far[1] if y < top + 4 else far[0]
+            if (x * 7 + y * 3) % 23 == 0 and y > top + 1:
+                col = far[1]
+            wput(c, x, y, col)
     # 뒤쪽 아파트 몇 채
     for ax in (60, 230, 470):
-        apartment(c, ax, base, rng.randint(26, 34), rng.randint(40, 50))
-    # 나무와 집을 번갈아
+        apartment(c, ax, base, rng.randint(26, 34), rng.randint(62, 74))
+    # 나무와 집을 번갈아 (담장 위로 지붕·위층·나무가 보임)
     x = 0
     while x < W - 10:
-        if rng.random() < 0.45:
-            r = rng.randint(7, 11)
+        if rng.random() < 0.4:
+            r = rng.randint(9, 13)
             tree(c, x + r, base - 2, r)
             x += 2 * r + rng.randint(0, 4)
         else:
             bw = rng.randint(28, 44)
-            house(c, x + 3, base, bw, rng.randint(16, 24), rng)
+            house(c, x + 3, base, bw, rng.randint(30, 40), rng)
             x += bw + rng.randint(6, 12)
     # 전봇대 (집 앞)
     for px in poles:
@@ -240,7 +259,7 @@ def town():
         wrect(c, px - 1, 3, px - 1, base, POLE[1])
         wrect(c, px - 6, 7, px + 6, 8, POLE[0])
         wrect(c, px - 4, 12, px + 4, 12, POLE[0])
-    # 앞쪽 담장 (구간마다 재료가 다름)
+    # 앞쪽 담장 (구간마다 재료·높이가 다름, 이음새에 기둥)
     x = 0
     seg = 0
     while x < W:
@@ -248,23 +267,44 @@ def town():
         if W - x - sw < 30:
             sw = W - x
         dark, light = WALLS[seg % len(WALLS)]
-        top = wall_top - rng.randint(0, 6)
+        top = wall_top - rng.randint(0, 5)
         wrect(c, x, top, x + sw - 1, AH - 1, dark)
         wrect(c, x, top, x + sw - 1, top + 1, light)        # 갓돌
         if seg % len(WALLS) == 3:       # 골함석: 세로 줄
             for gx in range(x + 1, x + sw - 1, 3):
                 wrect(c, gx, top + 2, gx, AH - 1, light)
         else:                           # 블록 줄눈
-            for gy in range(top + 6, AH, 10):
+            for gy in range(top + 6, AH, 8):
                 wrect(c, x, gy, x + sw - 1, gy, light)
-                off = 0 if (gy // 10) % 2 else 10
-                for gx in range(x + off, x + sw, 20):
-                    wrect(c, gx, gy - 9, gx, gy, light)
+                off = 0 if (gy // 8) % 2 else 8
+                for gx in range(x + off, x + sw, 16):
+                    wrect(c, gx, gy - 7, gx, gy, light)
         wrect(c, x, top - 1, x + sw - 1, top - 1, LINE)
-        for y in range(top - 1, AH):
-            wput(c, x, y, LINE)
+        # 대문 (가끔): 어두운 철문 + 문틀
+        if rng.random() < 0.45 and sw > 40:
+            gx = x + rng.randint(10, sw - 24)
+            wrect(c, gx - 1, top + 4, gx + 12, AH - 1, LINE)
+            wrect(c, gx, top + 5, gx + 11, AH - 1, hexc('7a5a4a'))
+            for bx in range(gx + 1, gx + 11, 2):
+                wrect(c, bx, top + 6, bx, AH - 2, hexc('94705c'))
+            wput(c, gx + 9, top + 20, hexc('e0c060'))
+        # 담장 위 덤불 (가끔)
+        if rng.random() < 0.5:
+            bx = x + rng.randint(3, max(4, sw - 25))
+            bush(c, bx, bx + rng.randint(12, 22), top - 1, rng)
+        # 이음새 기둥 (조금 높고 갓돌)
+        wrect(c, x, top - 3, x + 2, AH - 1, dark)
+        wrect(c, x - 1, top - 4, x + 3, top - 3, light)
+        wrect(c, x - 1, top - 5, x + 3, top - 5, LINE)
+        for y in range(top - 5, AH):
+            wput(c, x - 1, y, LINE)
+            wput(c, x + 3, y, LINE)
         x += sw
         seg += 1
+    # 땅에 닿는 그림자 (맨 아래 두 줄)
+    for x in range(W):
+        for y in (AH - 2, AH - 1):
+            wput(c, x, y, LINE if y == AH - 1 else hexc('a89890'))
     c.save('bg_town')
 
 

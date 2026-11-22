@@ -58,12 +58,13 @@ existing effect with different options (`--opts` JSON):
 
 **This game is bright daytime pixel art** (`config.ART_STYLE = 'pixel'`: art in `resource/pixel/`, 1 art pixel = 3 screen
 px, made by `tools/pixelart/make_*.py`; blue sky, red brick buildings, grey asphalt road `#7a7580`; the crayon art is kept
-only for the picture-diary intro). The art grid is 3 screen px, but the landing dust plays at `LANDING_FX_SCALE` 1.5, so
-its pixels are finer than the art's; for a matching grid play at scale 3 (and pick or shrink effects so they still fit). pixelfx
-defaults are tuned for dark scenes and glow is baked as color with alpha, so on this background: prefer mid-to-light ramps
-(`dust`, `stone`, `smoke`, `gold`, `holy`, `heal`), lower `light`, and avoid near-black ramp steps that read as dirt.
-Example (the landing dust in the game, tuned for the old dirt road; rebake greyer for the asphalt):
-`--opts '{"palette":["#1c1610","#33281c","#4f3f2c","#6e5a40","#927a58","#b89f78","#dcc8a2"],"stone":"#6e5a40"}'`.
+only for the picture-diary intro). **Match the 3px grid**: play effects at scale 3. If that makes an effect too big, bake
+it with `--shrink 2` (halves the sheet, keeping the most opaque pixel of each 2x2 so thin rings survive) and play at 3 —
+same on-screen size as scale 1.5, but pixels on the art's grid. pixelfx defaults are tuned for dark scenes and glow is
+baked as color with alpha, so on this background: prefer mid-to-light ramps (`stone`, `smoke`, `gold`, `holy`, `heal`, or
+greys matched to the road), lower `light`, and avoid near-black ramp steps that read as dirt.
+The landing dust in the game (`config.LANDING_FX_SCALE = 3`):
+`fx.py bake impacts/heavy-landing --shrink 2 --opts '{"palette":["#3a3740","#4f4b55","#65616c","#7a7580","#938e98","#b3aeb6","#d6d2d8"],"stone":"#5f5a64"}'`.
 
 ## 2. Put it in the game (pico2d)
 
@@ -76,8 +77,8 @@ game_world.add_object(FxPlayer('heavy-landing', box.x, box.y, scale=config.LANDI
 ```
 
 - One-shots remove themselves from `game_world` when done; loops play until you `game_world.remove_object` them.
-- Pixel scale: effects are authored at 1 px per art pixel; this game's art is drawn large, so ~1.5x fits the box (107x81 on
-  screen). Keep the scale in `config.py` with the other numbers, as every tunable in this project lives there.
+- Pixel scale: play at 3 so effect pixels match the art (box is 107x81 on screen); use `--shrink 2` at bake time for
+  effects that would be too big. Keep the scale in `config.py` with the other numbers, as every tunable in this project lives there.
 - `flip=True` mirrors directional effects (they face right).
 - Sheets are cached per name (`fx_sheet.get_sheet`), loaded on first use.
 - Hits with a body: an effect with an `act` has `meta.pixelfx.act` in its JSON (`windup`, `hits` with `t` and `freeze`).

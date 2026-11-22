@@ -4,7 +4,7 @@
 #   python tools/pixelfx/fx.py list frost               이펙트 찾기 (id, 이름, 태그, 설명)
 #   python tools/pixelfx/fx.py preview fire/torch       미리보기 contact.png 만들기 (.tools/pixelfx-out/)
 #   python tools/pixelfx/fx.py bake impacts/dust-puff   resource/fx/dust-puff.png + .json 만들기
-#       --name 이름   --opts '{"palette":["#102","#fff"]}'   --seed 3   --fps 12
+#       --name 이름   --opts '{"palette":["#102","#fff"]}'   --seed 3   --fps 12   --shrink 2
 #   python tools/pixelfx/fx.py new impacts/my-hit [--loop]   새 이펙트 초안 -> tools/pixelfx/custom/impacts/my-hit.js
 #   python tools/pixelfx/fx.py tool check.mjs impacts/my-hit  pixelfx node 도구 그대로 실행 (act.mjs 등)
 #   python tools/pixelfx/fx.py baked                    resource/fx에 구워 둔 이펙트 목록
@@ -15,11 +15,13 @@ import json
 import os
 import platform
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
 import urllib.request
 import zipfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]      # 저장소 루트
@@ -183,8 +185,78 @@ def cmd_preview(fx_id, opts=None, seed=None, fps=None):
     print(f'미리보기: {OUT / fx_id / "contact.png"}')
 
 
-def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None):
-    # 렌더 -> 시트(PNG+JSON) -> resource/fx/<name>.png/.json
+def read_png(path):
+    # RGBA 8bit PNG 읽기 (pixelfx 시트용, 필터 복원 포함) -> (w, h, [bytearray 줄])
+    data = Path(path).read_bytes()
+    w, h = struct.unpack('>II', data[16:24])
+    if data[24] != 8 or data[25] != 6:
+        sys.exit(f'RGBA 8bit PNG만 읽음: {path}')
+    i, idat = 8, b''
+    while i < len(data):
+        n = struct.unpack('>I', data[i:i + 4])[0]
+        if data[i + 4:i + 8] == b'IDAT':
+            idat += data[i + 8:i + 8 + n]
+        i += 12 + n
+    raw = zlib.decompress(idat)
+    stride = w * 4
+    rows, prev = [], bytearray(stride)
+    for y in range(h):
+        f = raw[y * (stride + 1)]
+        line = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for x in range(stride):
+            a = line[x - 4] if x >= 4 else 0
+            b = prev[x]
+            c = prev[x - 4] if x >= 4 else 0
+            if f == 1:
+                line[x] = (line[x] + a) & 255
+            elif f == 2:
+                line[x] = (line[x] + b) & 255
+            elif f == 3:
+                line[x] = (line[x] + (a + b) // 2) & 255
+            elif f == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(line)
+        prev = line
+    return w, h, rows
+
+
+def write_png(path, w, h, rows):
+    raw = b''.join(b'\x00' + bytes(r) for r in rows)
+
+    def chunk(t, d):
+        return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+    png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0))
+    Path(path).write_bytes(png + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+
+
+def shrink_sheet(png_path, data, n):
+    # 시트를 1/n로 줄임: n x n 칸마다 가장 진한(알파 큰) 픽셀을 남김 (얇은 선·점이 사라지지 않게)
+    # 게임에서 n배 크게 그리면 원래 크기 그대로, 픽셀은 굵어짐 (다른 그림의 픽셀 크기에 맞출 때)
+    w, h, rows = read_png(png_path)
+    W, H = w // n, h // n
+    out = []
+    for Y in range(H):
+        line = bytearray(W * 4)
+        for X in range(W):
+            best = max(((rows[Y * n + dy][(X * n + dx) * 4:(X * n + dx) * 4 + 4])
+                        for dy in range(n) for dx in range(n)), key=lambda p: p[3])
+            line[X * 4:X * 4 + 4] = best
+        out.append(line)
+    write_png(png_path, W, H, out)
+    for f in data['frames']:
+        for key in ('frame', 'spriteSourceSize', 'sourceSize'):
+            for k in f[key]:
+                f[key][k] //= n
+    data['meta']['size'] = {'w': W, 'h': H}
+    px = data['meta']['pixelfx']
+    px['frameSize'] = [v // n for v in px['frameSize']]
+    px['pivot'] = [v // n for v in px['pivot']]
+
+
+def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1):
+    # 렌더 -> 시트(PNG+JSON) -> resource/fx/<name>.png/.json, shrink > 1이면 1/shrink로 줄임
     if '/' not in fx_id:
         sys.exit('이펙트 id는 <분류>/<이름> (예: impacts/dust-puff)')
     node_tool('render.mjs', *render_args(fx_id, opts, seed, fps), '--sheet')
@@ -195,9 +267,11 @@ def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None):
     shutil.copyfile(src / f'{src_name}.png', FX_DIR / f'{name}.png')
     data = json.loads((src / f'{src_name}.json').read_text(encoding='utf-8'))
     data['meta']['image'] = f'{name}.png'
+    if shrink > 1:
+        shrink_sheet(FX_DIR / f'{name}.png', data, shrink)
     # 다시 구울 때 같은 결과가 나오도록 출처를 적어 둠
     data['meta']['pixelfx']['source'] = {'commit': COMMIT, 'opts': json.loads(opts) if opts else None,
-                                         'seed': seed, 'fps': fps}
+                                         'seed': seed, 'fps': fps, 'shrink': shrink}
     (FX_DIR / f'{name}.json').write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding='utf-8')
     px = data['meta']['pixelfx']
     print(f'{FX_DIR / name}.png/.json  ({px["frames"]}프레임, {px["frameSize"][0]}x{px["frameSize"][1]}, '
@@ -268,6 +342,7 @@ def main():
         s.add_argument('--fps', type=int)
         if name == 'bake':
             s.add_argument('--name')
+            s.add_argument('--shrink', type=int, default=1, help='시트를 1/N로 줄임 (게임에서 N배로 그려 픽셀 크기 맞춤)')
     s = sub.add_parser('new')
     s.add_argument('id')
     s.add_argument('--loop', action='store_true')
@@ -286,7 +361,7 @@ def main():
     elif a.cmd == 'preview':
         cmd_preview(a.id, a.opts, a.seed, a.fps)
     elif a.cmd == 'bake':
-        cmd_bake(a.id, a.name, a.opts, a.seed, a.fps)
+        cmd_bake(a.id, a.name, a.opts, a.seed, a.fps, a.shrink)
     elif a.cmd == 'new':
         cmd_new(a.id, a.loop)
     elif a.cmd == 'tool':

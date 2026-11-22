@@ -121,7 +121,7 @@ def box_3q(cell, w=28, h=22, d=7, lift=0, lean=0, eyes='open', look=(0, 0), flap
             for t in range(3):
                 cell.put(fx0 + i + 1, top + t - i // 3, TAPE[0] if t == 2 else TAPE[1])
     else:               # 위로 솟음
-        for i in range(7):
+        for i in range(6):
             for t in range(3):
                 cell.put(fx0 + t + i // 3, top - d - i + 2, TAPE[2] if t == 0 else TAPE[1])
 
@@ -188,15 +188,21 @@ ROWS = [
     [dict(look=(0, 0)), dict(h=21, w=29, look=(1, 0)), dict(look=(1, 0))],
     # hit 1: 질끈, 뒤로 기움
     [dict(eyes='shut', lean=-2, h=21, w=29)],
-    # jump 4: 쪼그림 -> 늘어남 -> 정점 -> 정점
-    [dict(h=19, w=30, look=(1, 0)), dict(h=25, w=26, lift=2, flap=1, look=(1, -1)),
-     dict(h=23, w=27, lift=3, flap=2, look=(1, -1)), dict(h=22, lift=3, flap=1, look=(1, 0))],
+    # jump 4: 쪼그림 -> 늘어남 -> 정점 -> 정점 (뜨는 건 게임이 옮김, 그림 안에서 띄우면 칸 위가 잘림)
+    [dict(h=19, w=30, look=(1, 0)), dict(h=23, w=26, flap=1, look=(1, -1)),
+     dict(h=22, w=27, flap=2, look=(1, -1)), dict(h=22, flap=1, look=(1, 0))],
     # fall 4: 눈 크게, 테이프 위로
     [dict(eyes='wide', flap=2, look=(0, 1)), dict(eyes='wide', flap=2, h=23, w=27, look=(0, 1)),
      dict(eyes='wide', flap=2, look=(0, -1)), dict(eyes='wide', flap=1, look=(0, 1))],
     # recover 3: 빙글 눈, 흔들
     [dict(eyes='spiral', lean=-1), dict(eyes='spiral', lean=1), dict(eyes='spiral', lean=0, h=21)],
 ]
+
+
+def check_headroom(cell, name):
+    # 칸 맨 윗줄(시트에서 위 1px이 잘리는 줄)에 그림이 닿으면 잘려 보이므로 바로 알림
+    if any(cell.px[0]):
+        sys.exit(f'{name}: 그림이 칸 위쪽 경계에 닿음 (잘림) - 높이·테이프·눈 위치를 줄일 것')
 
 
 def build():
@@ -207,6 +213,7 @@ def build():
             c = Cell()
             box_3q(c, **kw)
             c.outline()
+            check_headroom(c, f'{len(rows)}행 {len(cells)}번째')
             cells.append(c)
         rows.append(cells)
     front = []
@@ -214,6 +221,7 @@ def build():
         c = Cell()
         box_front(c, eyes_look=look, bob=bob)
         c.outline()
+        check_headroom(c, f'정면 {len(front)}번째')
         front.append(c)
     rows.append(front)
     return rows

@@ -5,108 +5,108 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 1",
    "frame": {
-    "x": 176,
+    "x": 88,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 2",
    "frame": {
-    "x": 352,
+    "x": 176,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 3",
    "frame": {
-    "x": 528,
+    "x": 264,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 4",
    "frame": {
-    "x": 704,
+    "x": 352,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -114,109 +114,109 @@
    "filename": "heavy-landing 5",
    "frame": {
     "x": 0,
-    "y": 80,
-    "w": 176,
-    "h": 80
+    "y": 40,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 6",
    "frame": {
-    "x": 176,
-    "y": 80,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 40,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 7",
    "frame": {
-    "x": 352,
-    "y": 80,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 40,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 8",
    "frame": {
-    "x": 528,
-    "y": 80,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 40,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 9",
    "frame": {
-    "x": 704,
-    "y": 80,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 40,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -224,109 +224,109 @@
    "filename": "heavy-landing 10",
    "frame": {
     "x": 0,
-    "y": 160,
-    "w": 176,
-    "h": 80
+    "y": 80,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 11",
    "frame": {
-    "x": 176,
-    "y": 160,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 80,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 12",
    "frame": {
-    "x": 352,
-    "y": 160,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 80,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 13",
    "frame": {
-    "x": 528,
-    "y": 160,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 80,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 14",
    "frame": {
-    "x": 704,
-    "y": 160,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 80,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -334,109 +334,109 @@
    "filename": "heavy-landing 15",
    "frame": {
     "x": 0,
-    "y": 240,
-    "w": 176,
-    "h": 80
+    "y": 120,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 16",
    "frame": {
-    "x": 176,
-    "y": 240,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 120,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 17",
    "frame": {
-    "x": 352,
-    "y": 240,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 120,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 18",
    "frame": {
-    "x": 528,
-    "y": 240,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 120,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 19",
    "frame": {
-    "x": 704,
-    "y": 240,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 120,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -444,109 +444,109 @@
    "filename": "heavy-landing 20",
    "frame": {
     "x": 0,
-    "y": 320,
-    "w": 176,
-    "h": 80
+    "y": 160,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 21",
    "frame": {
-    "x": 176,
-    "y": 320,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 160,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 22",
    "frame": {
-    "x": 352,
-    "y": 320,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 160,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 23",
    "frame": {
-    "x": 528,
-    "y": 320,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 160,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 24",
    "frame": {
-    "x": 704,
-    "y": 320,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 160,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -554,109 +554,109 @@
    "filename": "heavy-landing 25",
    "frame": {
     "x": 0,
-    "y": 400,
-    "w": 176,
-    "h": 80
+    "y": 200,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 26",
    "frame": {
-    "x": 176,
-    "y": 400,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 200,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 27",
    "frame": {
-    "x": 352,
-    "y": 400,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 200,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 28",
    "frame": {
-    "x": 528,
-    "y": 400,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 200,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 29",
    "frame": {
-    "x": 704,
-    "y": 400,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 200,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -664,109 +664,109 @@
    "filename": "heavy-landing 30",
    "frame": {
     "x": 0,
-    "y": 480,
-    "w": 176,
-    "h": 80
+    "y": 240,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 31",
    "frame": {
-    "x": 176,
-    "y": 480,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 240,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 32",
    "frame": {
-    "x": 352,
-    "y": 480,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 240,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 33",
    "frame": {
-    "x": 528,
-    "y": 480,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 240,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 34",
    "frame": {
-    "x": 704,
-    "y": 480,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 240,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -774,109 +774,109 @@
    "filename": "heavy-landing 35",
    "frame": {
     "x": 0,
-    "y": 560,
-    "w": 176,
-    "h": 80
+    "y": 280,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 36",
    "frame": {
-    "x": 176,
-    "y": 560,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 280,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 37",
    "frame": {
-    "x": 352,
-    "y": 560,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 280,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 38",
    "frame": {
-    "x": 528,
-    "y": 560,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 280,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 39",
    "frame": {
-    "x": 704,
-    "y": 560,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 280,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -884,109 +884,109 @@
    "filename": "heavy-landing 40",
    "frame": {
     "x": 0,
-    "y": 640,
-    "w": 176,
-    "h": 80
+    "y": 320,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 41",
    "frame": {
-    "x": 176,
-    "y": 640,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 320,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 42",
    "frame": {
-    "x": 352,
-    "y": 640,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 320,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 43",
    "frame": {
-    "x": 528,
-    "y": 640,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 320,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 44",
    "frame": {
-    "x": 704,
-    "y": 640,
-    "w": 176,
-    "h": 80
+    "x": 352,
+    "y": 320,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
@@ -994,87 +994,87 @@
    "filename": "heavy-landing 45",
    "frame": {
     "x": 0,
-    "y": 720,
-    "w": 176,
-    "h": 80
+    "y": 360,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 46",
    "frame": {
-    "x": 176,
-    "y": 720,
-    "w": 176,
-    "h": 80
+    "x": 88,
+    "y": 360,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 47",
    "frame": {
-    "x": 352,
-    "y": 720,
-    "w": 176,
-    "h": 80
+    "x": 176,
+    "y": 360,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   },
   {
    "filename": "heavy-landing 48",
    "frame": {
-    "x": 528,
-    "y": 720,
-    "w": 176,
-    "h": 80
+    "x": 264,
+    "y": 360,
+    "w": 88,
+    "h": 40
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "sourceSize": {
-    "w": 176,
-    "h": 80
+    "w": 88,
+    "h": 40
    },
    "duration": 33
   }
@@ -1085,8 +1085,8 @@
   "image": "heavy-landing.png",
   "format": "RGBA8888",
   "size": {
-   "w": 880,
-   "h": 800
+   "w": 440,
+   "h": 400
   },
   "scale": "1",
   "frameTags": [
@@ -1104,12 +1104,12 @@
    "loop": false,
    "frames": 49,
    "frameSize": [
-    176,
-    80
+    88,
+    40
    ],
    "pivot": [
-    88,
-    60
+    44,
+    30
    ],
    "columns": 5,
    "act": {
@@ -1244,18 +1244,19 @@
     "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
     "opts": {
      "palette": [
-      "#1c1610",
-      "#33281c",
-      "#4f3f2c",
-      "#6e5a40",
-      "#927a58",
-      "#b89f78",
-      "#dcc8a2"
+      "#3a3740",
+      "#4f4b55",
+      "#65616c",
+      "#7a7580",
+      "#938e98",
+      "#b3aeb6",
+      "#d6d2d8"
      ],
-     "stone": "#6e5a40"
+     "stone": "#5f5a64"
     },
     "seed": null,
-    "fps": null
+    "fps": null,
+    "shrink": 2
    }
   }
  }
