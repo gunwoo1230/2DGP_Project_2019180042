@@ -13,6 +13,41 @@
    "row": 0,
    "frames": 2,
    "fps": 2
+  },
+  "walk": {
+   "row": 1,
+   "frames": 4,
+   "fps": 8
+  },
+  "sweep": {
+   "row": 2,
+   "frames": 4,
+   "fps": 0
+  },
+  "dustpan": {
+   "row": 3,
+   "frames": 4,
+   "fps": 6
+  },
+  "slam": {
+   "row": 4,
+   "frames": 3,
+   "fps": 0
+  },
+  "hit": {
+   "row": 5,
+   "frames": 1,
+   "fps": 0
+  },
+  "angry": {
+   "row": 6,
+   "frames": 2,
+   "fps": 8
+  },
+  "down": {
+   "row": 7,
+   "frames": 3,
+   "fps": 0
   }
  }
 }

@@ -203,7 +203,10 @@ BASE = {
     'front_elbow': (55, 50), 'front_hand': (42, 52),
     'back_elbow': (59, 50), 'back_hand': (63, 58),
     'broom': ((41, 52), -0.03, 22, 17),
-    'pan': 'hand',
+    'pan': 'hand',          # 'hand' 뒤 손에 듦, 'none' 없음 (바닥에 놓음)
+    'drop': 0,              # 윗몸이 내려간 칸 (주저앉음)
+    'hip': (57, 53),        # 엉덩이 x (뒤, 앞)
+    'steam': -1,            # 0·1이면 머리 위 김 (화남, 장마다 모양이 다름)
 }
 
 
@@ -212,19 +215,21 @@ def figure(pose):
     p = dict(BASE)
     p.update(pose)
     c = Canvas(CELL_W, CELL_H, 0, 0)
-    b, L = p['bob'], p['lean']
-    hip_y = 62
-    leg(c, (57, hip_y), *p['back_leg'], back=True)
-    sx, sy = 57 - L, 40 + b                                    # 어깨 (몸통 가운데 위)
+    b, L, d = p['bob'], p['lean'], p['drop']
+    hip_y = 62 + d
+    leg(c, (p['hip'][0], hip_y), *p['back_leg'], back=True)
+    sx, sy = 57 - L, 40 + b + d                                # 어깨 (몸통 가운데 위)
     if p['pan'] == 'hand':
         hx, hy = p['back_hand']
         dustpan(c, hx, hy + 1)
     arm(c, (sx + 1, sy), p['back_elbow'], p['back_hand'], back=True)
     glove(c, *p['back_hand'], 2.3)
-    leg(c, (53, hip_y), *p['front_leg'], back=False)
-    torso(c, 38 + b, 62, L)
-    head(c, 54 - L, 29 + b, p['mood'])
-    hat(c, 54 - L, 29 + b, p['hat_tilt'])
+    leg(c, (p['hip'][1], hip_y), *p['front_leg'], back=False)
+    torso(c, 38 + b + d, 62 + d, L)
+    head(c, 54 - L, 29 + b + d, p['mood'])
+    hat(c, 54 - L, 29 + b + d, p['hat_tilt'])
+    if p['steam'] >= 0:
+        steam(c, 54 - L, 29 + b + d - 16, p['steam'])
     if p['broom'] is not None:
         grip, angle, up, down = p['broom']
         broom(c, grip, angle, up=up, down=down)
@@ -258,8 +263,124 @@ def dustpan_ground():
     c.save('dustpan')
 
 
-# 동작: (이름, 그리는 함수, 장수, fps)
-ANIMS = [('idle', idle, 2, 2)]
+def steam(c, x, y, f):
+    # 화남: 모자 위로 오르는 김 두 줄기 (장마다 높이가 다름)
+    for i, (ox, oy) in enumerate(((-4, 0), (4, -2))):
+        k = (f + i) % 2
+        ellipse(c, x + ox, y + oy - 2 * k, 2.2, 1.6, hexc('ffffff'))
+        ellipse(c, x + ox + 1, y + oy - 4 - 2 * k, 1.6, 1.2, hexc('e8eef2'))
+
+
+def lying(src):
+    # 서 있는 그림을 뒤로 넘어지게 90도 돌림: 발은 왼쪽, 머리는 오른쪽, 등이 바닥
+    c = Canvas(CELL_W, CELL_H, 0, 0)
+    for y in range(-1, AH):
+        for x in range(-1, AW):
+            col = src.get(x, y)
+            if col:
+                c.put(30 + (FOOT - y), FOOT - 64 + x, col)
+    return c
+
+
+def walk(f):
+    # 4장: 보폭 큼 -> 모음 -> 보폭 큼(다리 바뀜) -> 모음, 빗자루는 살짝 기울여 들고 쓰레받기는 흔들림
+    stride = f % 2 == 0
+    b = -1 if stride else 0
+    if stride:
+        fwd = ((48, 73), (44, FOOT - 3))
+        rear = ((59, 74), (64, FOOT - 3))
+        front_leg, back_leg = (rear, fwd) if f == 2 else (fwd, rear)
+    else:
+        front_leg, back_leg = ((52, 74), (52, FOOT - 3)), ((56, 74), (57, FOOT - 3))
+    sw = 0 if not stride else (1 if f == 2 else -1)
+    return figure({'bob': b, 'front_leg': front_leg, 'back_leg': back_leg,
+                   'front_elbow': (55, 50 + b), 'front_hand': (43, 53 + b),
+                   'broom': ((42, 53 + b), -0.18, 22, 15),
+                   'back_elbow': (60 + sw, 50 + b), 'back_hand': (63 + 2 * sw, 58 + b)})
+
+
+def sweep(f):
+    # 0 예고: 빗자루를 뒤로 크게 젖힘 / 1·2 공격: 앞쪽 바닥을 쓸고 지나감 / 3 빈틈: 끝이 바닥에 닿은 채 멈춤
+    poses = [
+        {'lean': -2, 'front_elbow': (61, 49), 'front_hand': (62, 55), 'broom': ((62, 55), 0.95, 16, 14),
+         'back_elbow': (61, 50), 'back_hand': (64, 57)},
+        {'lean': 2, 'front_elbow': (52, 50), 'front_hand': (46, 58), 'broom': ((46, 58), -0.45, 16, 12),
+         'front_leg': ((49, 74), (46, FOOT - 3))},
+        {'lean': 4, 'front_elbow': (50, 50), 'front_hand': (40, 58), 'broom': ((40, 58), -1.05, 16, 12),
+         'front_leg': ((48, 74), (44, FOOT - 3))},
+        {'lean': 3, 'bob': 1, 'front_elbow': (51, 51), 'front_hand': (41, 62), 'broom': ((41, 62), -0.95, 16, 12),
+         'front_leg': ((49, 74), (46, FOOT - 3))},
+    ]
+    return figure(poses[f])
+
+
+def dustpan_anim(f):
+    # 0 예고: 허리를 굽혀 쓰레받기를 내려놓음 / 1·2 공격: 쓰레받기 쪽으로 쓸어 담음 / 3 빈틈: 집어 들고 허리 폄
+    poses = [
+        {'lean': 5, 'bob': 2, 'pan': 'none', 'back_elbow': (54, 52), 'back_hand': (46, 63),
+         'front_elbow': (52, 50), 'front_hand': (44, 54), 'broom': ((43, 54), -0.25, 20, 15)},
+        {'lean': 4, 'bob': 1, 'pan': 'none', 'back_elbow': (57, 50), 'back_hand': (52, 56),
+         'front_elbow': (52, 51), 'front_hand': (44, 60), 'broom': ((44, 60), -0.55, 18, 12),
+         'front_leg': ((49, 74), (46, FOOT - 3))},
+        {'lean': 4, 'bob': 1, 'pan': 'none', 'back_elbow': (57, 50), 'back_hand': (52, 58),
+         'front_elbow': (51, 51), 'front_hand': (40, 60), 'broom': ((40, 60), -0.85, 18, 12),
+         'front_leg': ((49, 74), (46, FOOT - 3))},
+        {'lean': 2, 'bob': 1, 'back_elbow': (56, 52), 'back_hand': (54, 60),
+         'front_elbow': (55, 50), 'front_hand': (43, 53), 'broom': ((42, 53), -0.05, 22, 17)},
+    ]
+    return figure(poses[f])
+
+
+def slam(f):
+    # 0 예고: 빗자루를 두 손으로 머리 위로 높이 듦 / 1 공격: 앞쪽 바닥을 내리찍음 / 2 빈틈: 박힌 빗자루를 뽑음
+    poses = [
+        {'lean': -2, 'pan': 'none', 'front_elbow': (52, 32), 'front_hand': (55, 25),
+         'back_elbow': (58, 33), 'back_hand': (58, 26), 'broom': ((56, 26), 2.3, 12, 6)},
+        {'lean': 5, 'bob': 2, 'pan': 'none', 'front_elbow': (48, 50), 'front_hand': (39, 60),
+         'back_elbow': (52, 51), 'back_hand': (43, 59), 'broom': ((39, 60), -0.95, 12, 14),
+         'front_leg': ((48, 74), (44, FOOT - 3))},
+        {'lean': 3, 'bob': 1, 'pan': 'none', 'hat_tilt': 1, 'front_elbow': (51, 50), 'front_hand': (43, 58),
+         'back_elbow': (55, 50), 'back_hand': (47, 57), 'broom': ((41, 59), -0.85, 12, 14)},
+    ]
+    return figure(poses[f])
+
+
+def hit(f):
+    # 휘청: 뒤로 젖혀지고 모자가 들썩, 눈을 질끈
+    return figure({'lean': -3, 'mood': 'hurt', 'hat_tilt': 2,
+                   'front_elbow': (56, 49), 'front_hand': (46, 50), 'broom': ((45, 50), 0.2, 22, 17)})
+
+
+def angry(f):
+    # 2장: 빗자루를 땅에 짚고 부르르 (얼굴 빨개짐 + 김)
+    return figure({'mood': 'angry', 'bob': f % 2, 'hat_tilt': f % 2, 'steam': f,
+                   'front_elbow': (55, 49), 'front_hand': (42, 48), 'broom': ((41, 48), 0.0, 18, 21)})
+
+
+def down(f):
+    # 0 휘청 / 1 주저앉음 (다리를 앞으로 뻗음) / 2 누움 (빗자루가 옆에 떨어짐)
+    if f == 0:
+        return figure({'lean': -4, 'mood': 'hurt', 'hat_tilt': 3, 'pan': 'none',
+                       'front_elbow': (57, 49), 'front_hand': (50, 46), 'broom': ((40, 52), 0.55, 18, 17),
+                       'back_elbow': (62, 47), 'back_hand': (66, 52)})
+    if f == 1:
+        c = figure({'drop': 20, 'mood': 'hurt', 'hat_tilt': 1, 'pan': 'none', 'broom': None, 'lean': -1,
+                    'hip': (58, 55), 'front_leg': ((44, 80), (31, FOOT - 3)), 'back_leg': ((46, 82), (35, FOOT - 3)),
+                    'front_elbow': (60, 69), 'front_hand': (64, 79), 'back_elbow': (62, 69), 'back_hand': (67, 80)})
+        broom(c, (70, 87), 1.56, 0, 4)
+        c.outline()
+        return c
+    body = figure({'mood': 'down', 'pan': 'none', 'broom': None,
+                   'front_elbow': (52, 50), 'front_hand': (50, 58), 'back_elbow': (60, 50), 'back_hand': (61, 58)})
+    c = lying(body)
+    broom(c, (24, 87), -1.56, 10, 2)
+    c.outline()
+    return c
+
+
+# 동작: (이름, 그리는 함수, 장수, fps) — 장 번호는 boss.py의 Boss.pose가 고름 (fps는 반복 동작만)
+ANIMS = [('idle', idle, 2, 2), ('walk', walk, 4, 8), ('sweep', sweep, 4, 0), ('dustpan', dustpan_anim, 4, 6),
+         ('slam', slam, 3, 0), ('hit', hit, 1, 0), ('angry', angry, 2, 8), ('down', down, 3, 0)]
 
 
 def main():
