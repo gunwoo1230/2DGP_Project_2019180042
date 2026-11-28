@@ -27,6 +27,11 @@ SUN_LEFT_X, SUN_RIGHT_X, SUN_Y = 80, 1520, 770     # 해 일직선 길 (화면 �
 SUN_SCALE = 0.7                         # 해 그리기 배율
 CLOUD_DRIFT = 10                        # 구름이 스스로 왼쪽으로 흐르는 속도 (px/s)
 SUN_SPEED = 0.05                        # 그리는 해의 진행률이 따라가는 속도 (초당)
+# 시간대 (해 진행률 0 -> 1을 고르게 나눔, 공원 보스전 = 마지막 저녁): 하늘 그림 resource/parts/bg_sky_<이름>.png
+SKY_TIMES = ('dawn', 'morning', 'day', 'afternoon', 'evening')     # 새벽 -> 아침 -> 낮 -> 오후 -> 저녁(노을)
+BG_TINTS = ((120, 118, 170), (222, 222, 240), (255, 255, 255), (255, 236, 212), (255, 184, 156))    # 산·동네·공원 배경 겹 색 곱 (건물·도로·인물은 그대로)
+CLOUD_TINTS = ((150, 140, 196), (255, 240, 236), (255, 255, 255), (255, 240, 220), (255, 186, 170))
+SUN_TINTS = ((255, 190, 150), (255, 240, 210), (255, 255, 255), (255, 236, 200), (255, 160, 110))
 DAY_END_TIME = 2                        # 낮 끝에 경비원 지침을 보여 주는 시간 (초)
 WINDOW_W, WINDOW_GAP_MIN = 90, 50       # 창틀 발판 길이(= 창문 폭), 창틀 사이 최소 간격
 WINDOW_YS = (380, 385, 390, 395, 400, 405)  # 창틀 높이 후보 (창문마다 따로 고름)
@@ -131,7 +136,6 @@ SLAM_WINDUP, SLAM_IMPACT = 0.25, 0.8                    # 돌진 시간 중 준�
 # 보스 무대 (한 화면 공원, 카메라 고정)
 BOSS_STAGE_RIGHT = 1580                 # 보스 무대 오른쪽 끝 (= 플레이 칸 오른쪽, 카메라 max_x = 0)
 BOSS_BOX_X = 300                        # 보스 무대에서 박스 시작 x
-PARK_TINT = 0.12                        # 공원 저녁빛 판 불투명도 (하늘·배경 겹 위, 바닥·인물 아래)
 
 # 보스 환경미화원 (그림 크기는 resource/parts/boss.json, (1페이즈, 2페이즈) 짝은 phase로 골라 씀)
 BOSS_HP, BOSS_PHASE2_HP = 8, 4          # 체력, 이 이하가 되면 지금 패턴이 끝난 뒤 화남 -> 2페이즈
@@ -197,6 +201,9 @@ UI_LIFE_X, UI_LIFE_GAP, UI_LIFE_Y = 688, 56, 160       # 생명 칸 (바닥 띠 
 UI_LIFE_EMPTY_ALPHA = 0.25              # 빈 생명 칸 불투명도
 UI_HEADER_Y, UI_NOW_X = 856, 868                        # 위쪽 칸 글자 높이, 지금 칸 가운데
 UI_DAY_X, UI_HOUR_X, UI_MIN_X = 1218, 1328, 1474        # 도망친 지 칸 숫자 가운데
+SCORE_POP_X, SCORE_POP_Y = 1474, 756     # 점수가 오를 때 "+10분"(ui_plus10m.png)이 나타나는 가운데 (분 숫자 아래, 그림 칸 위쪽)
+SCORE_POP_RISE, SCORE_POP_TIME = 22, 1.0    # 떠오르는 높이(px), 보이는 시간(초, 뒤 절반에 흐려짐)
+SCORE_BUMP_H, SCORE_BUMP_TIME = 6, 0.25     # 그때 도망친 지 숫자가 통 튀는 높이(px), 시간(초)
 TIP_INTERVAL, TIP_CHAR_TIME = 6, 0.05   # 팁 바뀌는 간격, 한 글자 써지는 시간 (초)
 UI_TIP_X, UI_TIP_Y = 52.5, 54           # 원고지 첫 칸 가운데
 MARKER_X, MARKER_Y = 70, 360            # 화면 밖 경비원 표시 가운데 (왼쪽 가운데)

@@ -41,10 +41,10 @@
  "bg_sky": {
   "size": [
    1560,
-   700
+   702
   ],
   "speed": 0,
-  "note": "그림 칸 전체(20~1580, 110~810)에 고정"
+  "note": "그림 칸 전체(20~1580, 110~810)에 고정. 시간대별 5장 bg_sky_{dawn,morning,day,afternoon,evening}.png (tools/pixelart/make_sky.py)"
  },
  "bg_cloud_1": {
   "size": [

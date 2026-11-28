@@ -1,9 +1,12 @@
 # 그림 칸 배경 여러 겹: 하늘(고정) → (해) → 구름 → 먼 산 → 먼 동네 → 가까운 동네, 멀수록 카메라를 천천히 따라감
-# 보스 구간(공원, 카메라 고정): 하늘 → 구름 → 먼 산 → 공원 먼 숲 → 공원 가까운 겹 → 저녁빛 판
+# 보스 구간(공원, 카메라 고정): 하늘 → 구름 → 먼 산 → 공원 먼 숲 → 공원 가까운 겹
 # 그림은 resource/parts/bg_*.png, 크기·속도는 bg.json, 모두 게임 크기 그대로 그림
+# 시간대: 해 진행률로 새벽 -> 아침 -> 낮 -> 오후 -> 저녁 (공원 = 저녁), 하늘은 이웃한 두 장을 겹쳐 그리고
+#         구름·산·동네는 색을 곱함 (config.SKY_TIMES, BG_TINTS, CLOUD_TINTS)
 import json
 
 from pico2d import load_image
+from sdl2 import SDL_SetTextureColorMod
 
 import camera
 import config
@@ -25,16 +28,43 @@ def load(name):
     return load_image('resource/parts/' + name + '.png')
 
 
+def time_of_day():
+    # 지금 시간대: (앞 시간대 번호, 다음 시간대로 넘어간 비율 0 ~ 1), 공원은 마지막(저녁)에 고정
+    last = len(config.SKY_TIMES) - 1
+    f = last if day.at_boss else day.sun_p * last
+    i = min(int(f), last - 1)
+    return i, f - i
+
+
+def tint(colors):
+    # 시간대 색 (이웃한 두 시간대 색을 비율로 섞음)
+    i, t = time_of_day()
+    a, b = colors[i], colors[i + 1]
+    return tuple(round(a[k] + (b[k] - a[k]) * t) for k in range(3))
+
+
+def set_tint(image, color):
+    SDL_SetTextureColorMod(image.texture, *color)
+
+
 class Sky:
     # 그림 칸 전체를 덮는 하늘 (고정), 일기장 틀 바로 위에 그림
+    # 앞 시간대 하늘을 그리고 그 위에 다음 시간대 하늘을 넘어간 비율만큼 겹침
     def __init__(self):
-        self.image = load('bg_sky')
+        self.images = [load('bg_sky_' + name) for name in config.SKY_TIMES]
 
     def update(self):
         pass
 
     def draw(self):
-        self.image.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2)
+        i, t = time_of_day()
+        x, y = (config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2
+        self.images[i].draw(x, y)
+        if t > 0:
+            nxt = self.images[i + 1]
+            nxt.opacify(t)
+            nxt.draw(x, y)
+            nxt.opacify(1)
 
     def get_bb(self):
         pass
@@ -64,7 +94,6 @@ class Scenery:
     def __init__(self):
         self.strips = [(load(name), INFO[name]['speed']) for name in STRIPS]
         self.boss_strips = self.strips[:1] + [(load(name), 0) for name in BOSS_STRIPS]
-        self.tint = load('park_tint')
         # 구름 처음 x는 그림 칸 안에 고르게
         play_w = config.PLAY_RIGHT - config.PLAY_LEFT
         self.clouds = [Cloud(name, top, config.PLAY_LEFT + play_w * (i + 0.3) / len(CLOUDS))
@@ -80,16 +109,14 @@ class Scenery:
             cloud.move(dx)
 
     def draw(self):
+        cloud_color = tint(config.CLOUD_TINTS)
         for cloud in self.clouds:
+            set_tint(cloud.image, cloud_color)
             cloud.draw()
+        bg_color = tint(config.BG_TINTS)
         for image, speed in (self.boss_strips if day.at_boss else self.strips):
+            set_tint(image, bg_color)
             self.draw_strip(image, speed)
-        if day.at_boss:
-            # 저녁빛: 그림 칸을 덮는 옅은 주황 (바닥·보스·박스는 이 뒤에 그려져 안 덮임)
-            self.tint.opacify(config.PARK_TINT)
-            self.tint.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2,
-                           config.PLAY_RIGHT - config.PLAY_LEFT, config.PLAY_TOP - config.PLAY_BOTTOM)
-            self.tint.opacify(1)
 
     @staticmethod
     def draw_strip(image, speed):

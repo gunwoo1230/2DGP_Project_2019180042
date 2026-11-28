@@ -1,6 +1,8 @@
-# 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지, 원고지 팁, 테이프 생명 칸(맨 위)
+# 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지(+ 점수 오를 때 "+10분"), 원고지 팁, 테이프 생명 칸(맨 위)
+import math
 
 from pico2d import load_image
+from sdl2 import SDL_SetTextureColorMod
 
 import camera
 import config
@@ -9,6 +11,7 @@ import font_data
 import game_framework
 import game_world
 from fx_sheet import FxPlayer
+import scenery
 from guard import CELL_W, HAT_H, HAT_W
 
 # 구간별 지금 칸 낱말
@@ -47,6 +50,7 @@ class Sun:
             return
         x = config.SUN_LEFT_X + (config.SUN_RIGHT_X - config.SUN_LEFT_X) * day.sun_p
         s = config.SUN_SCALE
+        SDL_SetTextureColorMod(self.image.texture, *scenery.tint(config.SUN_TINTS))    # 새벽·저녁엔 붉은 해
         self.image.draw(x, config.SUN_Y, self.image.w * s, self.image.h * s)
 
     def get_bb(self):
@@ -114,9 +118,17 @@ class Hud:
         self.tip_index = 0
         self.tip_time = 0.0
         self.full_time = 0.0    # 생명 칸 깜빡임 남은 시간 (꽉 찼을 때 Shift)
+        self.plus = load_image('resource/ui_plus10m.png')   # 점수가 오를 때 "+10분"
+        self.last_tile = day.best_tile      # 점수(최고 도달 타일)가 오른 걸 알아채려고 기억
+        self.pop_time = config.SCORE_POP_TIME     # "+10분" 나타난 뒤 지난 시간 (다 지나면 안 그림)
 
     def update(self):
         self.full_time = max(self.full_time - game_framework.frame_time, 0)
+        self.pop_time += game_framework.frame_time
+        # 점수가 오름: "+10분"을 처음부터 다시 띄움 (줄어드는 건 새 날·다시 시작이라 기억만 맞춤)
+        if day.best_tile > self.last_tile:
+            self.pop_time = 0.0
+        self.last_tile = day.best_tile
         self.tip_time += game_framework.frame_time
         if self.tip_time >= config.TIP_INTERVAL:
             self.tip_time -= config.TIP_INTERVAL
@@ -126,6 +138,7 @@ class Hud:
         self.draw_frame_strips()
         self.draw_now()
         self.draw_time()
+        self.draw_score_pop()
         self.draw_tip()
         self.draw_lives()
 
@@ -189,9 +202,23 @@ class Hud:
 
     def draw_time(self):
         # 도망친 지 N일 N시간 N분
+        # 점수가 오른 순간 숫자들이 통 튀어 오름
         m = day.minutes()
+        y = config.UI_HEADER_Y
+        if self.pop_time < config.SCORE_BUMP_TIME:
+            y += config.SCORE_BUMP_H * math.sin(math.pi * self.pop_time / config.SCORE_BUMP_TIME)
         for n, x in ((day.day_count, config.UI_DAY_X), (m // 60 % 24, config.UI_HOUR_X), (m % 60, config.UI_MIN_X)):
-            font_data.draw_number(self.font, n, x, config.UI_HEADER_Y)
+            font_data.draw_number(self.font, n, x, y)
+
+    def draw_score_pop(self):
+        # "+10분": 분 숫자 아래에서 떠오르며 뒤 절반에 흐려짐
+        p = self.pop_time / config.SCORE_POP_TIME
+        if p >= 1:
+            return
+        rise = config.SCORE_POP_RISE * (1 - (1 - p) ** 2)
+        self.plus.opacify(min(1, 2 * (1 - p)))
+        self.plus.draw(config.SCORE_POP_X, config.SCORE_POP_Y + rise)
+        self.plus.opacify(1)
 
     def draw_tip(self):
         tip_key = TIP_LISTS[self.zone][self.tip_index]
