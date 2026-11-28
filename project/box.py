@@ -492,6 +492,11 @@ class Box:
         self.knock = None       # 보스 공격에 맞아 튕길 속도 (vx, vy), Hit.enter가 씀
         self.fixed_stun = None  # 보스 공격에 맞은 뒤 멈춤 시간 (None이면 떨어진 높이로)
         self.pull_vx = 0.0      # 쓰레받기 끌어당김 (보스가 매 프레임 정함, update에서 쓰고 지움)
+        self.auto_walking = False   # 낮 끝 연출로 저절로 걷는 중 (맵 오른쪽 끝을 지나갈 수 있음)
+        self.land_pose = 0.0    # 점프 착지 뒤 '땅바닥' 그림 남은 시간
+        self.jump_time = 0.0    # 지금 점프가 이어진 시간 (준비 그림)
+        self.jump_vy = 0.0      # 점프 시작 속도
+        self.exiting = False    # 낮 끝 연출로 화면 밖으로 나가는 중 (다시 시작·보스 구간에서 풀림)
         self.down_held = False  # ↓ 눌림
         self.frozen = False     # 밤 패배: 그 자리·그 그림에서 멈춤 (update·입력 없음)
         self.drop_ignore = None     # 아래 점프로 뚫고 내려가는 중인 발판 (착지·발밑 검사에서 뺌)
@@ -515,6 +520,10 @@ class Box:
         # 위치·상태를 처음으로 (키 눌림 상태와 구간은 유지), x = 시작 x (보스 무대는 BOSS_BOX_X)
         self.x, self.y = x, config.ROAD_Y
         self.vx, self.vy = 0.0, 0.0
+        self.auto_walking = self.exiting = False     # 낮 끝 연출 끝
+        self.land_pose = 0.0    # 점프 착지 뒤 '땅바닥' 그림 남은 시간
+        self.jump_time = 0.0    # 지금 점프가 이어진 시간 (준비 그림)
+        self.jump_vy = 0.0
         self.ground = None
         self.on_accel_ground = False
         self.face_dir = self.dir if self.dir != 0 else 1
@@ -562,6 +571,9 @@ class Box:
 
     def auto_walk(self, walking):
         # 낮 끝 연출: 오른쪽 키를 누른 것처럼 걷기 / 멈춤 (연출 동안 play_mode가 진짜 키는 넘기지 않음)
+        # 걷는 동안은 맵 오른쪽 끝 벽을 지나 화면 밖으로 나갈 수 있음
+        self.auto_walking = walking
+        self.exiting = self.exiting or walking
         self.left_down = False
         self.handle_event(AutoKey(SDL_KEYDOWN if walking else SDL_KEYUP, SDLK_RIGHT))
 
@@ -766,6 +778,9 @@ class Box:
         # 무적 중에는 HIT_BLINK마다 숨김
         if self.invincible > 0 and int(self.invincible / config.HIT_BLINK) % 2 == 1:
             return
+        # 낮 끝 연출로 맵 끝을 지나 바닥 없이 떨어지기 시작하면 안 그림 (도로 위에선 플레이 칸 오른쪽 테두리에 가려짐)
+        if self.exiting and self.y < config.ROAD_Y - 1:
+            return
         self.state_machine.draw()
 
     def standing_kind(self):
@@ -823,7 +838,8 @@ class Box:
     def clamp_x(self):
         # 맵 양쪽 끝에 보이지 않는 벽
         half = config.BOX_BB_W / 2
-        self.x = max(config.MAP_LEFT + half, min(self.x, self.level.right - half))
+        right = self.level.right + (config.SCREEN_W if self.auto_walking else 0) - half    # 낮 끝 연출 중엔 화면 밖까지
+        self.x = max(config.MAP_LEFT + half, min(self.x, right))
 
     def update_dir(self, event):
         # 왼쪽·오른쪽 눌림 기록

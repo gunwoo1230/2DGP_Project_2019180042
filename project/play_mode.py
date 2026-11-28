@@ -1,4 +1,5 @@
 # 플레이 모드
+import math
 import random
 
 from pico2d import *
@@ -276,27 +277,30 @@ def update_chase():
 def update_ending():
     # 낮 끝 연출
     # walk : 박스가 오른쪽으로 걸어 마지막 건물 가운데까지 (카메라는 박스를 따라감)
-    # pan  : 카메라가 경비원 쪽(왼쪽)으로, 박스는 계속 걸어 화면 밖으로
-    #        경비원이 화면 왼쪽 바로 밖에 오고 박스가 화면 오른쪽 밖으로 나가면 멈춤
+    # pan  : 카메라가 END_PAN_TIME 동안 경비원 쪽(왼쪽)으로 (속도 = 거리 / 시간), 박스는 계속 걸어 화면 밖으로
+    #        경비원이 그 시간 안에 스스로 화면에 들어올 거리면 카메라를 옮기지 않고 바로 enter
     # enter: 경비원이 달려 들어와 END_GUARD_STOP_X에서 멈춤
     # tired: 지친 모습 -> 공원
-    global ending, end_center
+    global ending, end_center, end_pan
     if ending is None:
         ending = 'walk'
         tile, left = level.tiles[level.tile_index(box.x)]
         x0, x1 = tile['walls'][0] if tile['walls'] else (0, config.TILE_W)
         end_center = left + (x0 + x1) / 2
         box.auto_walk(True)
+    if ending != 'walk' and box.auto_walking and camera.to_screen(box.x) > config.SCREEN_W + config.END_BOX_OUT:
+        box.auto_walk(False)        # 화면 밖으로 나감
     if ending == 'walk':
         if box.x >= end_center:
-            ending = 'pan'
+            start_pan()
     elif ending == 'pan':
-        camera.x = max(camera.x - config.END_PAN_SPEED * game_framework.frame_time, 0.0)
-        box_out = camera.to_screen(box.x) > config.SCREEN_W + config.END_BOX_OUT
-        guard_near = camera.x <= guard.x + config.END_GUARD_ENTER_GAP
-        if (box_out and guard_near) or camera.x <= 0:
+        x0, x1, t = end_pan
+        t += game_framework.frame_time
+        end_pan = (x0, x1, t)
+        k = min(t / config.END_PAN_TIME, 1)
+        camera.x = x0 + (x1 - x0) * (0.5 - 0.5 * math.cos(math.pi * k))    # 부드럽게 출발·도착
+        if k >= 1:
             ending = 'enter'
-            box.auto_walk(False)    # 화면 밖, 맵 끝까지 걸어가지 않게
     elif ending == 'enter':
         if not guard.enabled:
             to_boss()
@@ -306,6 +310,20 @@ def update_ending():
     elif ending == 'tired':
         if guard.tired_done():
             to_boss()
+
+
+def start_pan():
+    # 경비원이 화면 왼쪽 끝(밖 END_GUARD_ENTER_GAP)까지 오는 데 걸릴 시간이 END_PAN_TIME 이내면 카메라는 그대로
+    # 아니면 END_PAN_TIME 뒤 경비원이 그 자리에 오도록 카메라를 옮김
+    global ending, end_pan
+    T = config.END_PAN_TIME
+    gap = camera.to_screen(guard.x) + config.END_GUARD_ENTER_GAP    # 음수면 그만큼 더 와야 보이기 시작
+    if not guard.enabled or -gap <= guard.speed * T:
+        ending = 'enter'
+        return
+    target = max(guard.x + guard.speed * T + config.END_GUARD_ENTER_GAP, 0.0)
+    end_pan = (camera.x, target, 0.0)
+    ending = 'pan'
 
 
 def update_boss():
