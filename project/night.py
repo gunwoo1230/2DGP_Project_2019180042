@@ -7,6 +7,7 @@ import game_framework
 import game_world
 import hazard
 import parts
+from box import floor_of
 from tiles import Platform
 
 FLOORS = {'drunk': 0, 'cat': 1, 'drone': 2}     # 방해물이 맡은 층 (box.floor_of 번호)
@@ -126,7 +127,9 @@ class Cat:
         return self.x - config.CAT_RANGE, config.LEDGE_FLOOR_Y, self.x + config.CAT_RANGE, config.ROOF_Y - 1
 
     def handle_collision(self, group, other):
-        pass
+        # 박스 가까운 쪽 끝이 범위 안이고 발이 2층 높이 (창틀·빨랫줄·390·480 받침, 창틀에서 점프 중 포함)
+        if judging() and floor_of(other.y) == 1:
+            lose(self, other)
 
 
 class Drone:
