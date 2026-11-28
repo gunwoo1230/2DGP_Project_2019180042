@@ -136,8 +136,9 @@ PARK_TINT = 0.12                        # 공원 저녁빛 판 불투명도 (하
 BOSS_HP, BOSS_PHASE2_HP = 8, 4          # 체력, 이 이하가 되면 지금 패턴이 끝난 뒤 화남 -> 2페이즈
 BOSS_START_X = 1250                     # 등장해서 멈추는 x
 BOSS_ARENA_MIN_X, BOSS_ARENA_MAX_X = 140, 1460  # 보스가 움직이는 범위
-BOSS_BB_W, BOSS_BB_H = 90, 200          # 몸 충돌 박스 (발 기준, 닿아도 피해 없음)
-BOSS_HEAD_H = 228                       # 발에서 모자 꼭대기까지 (느낌표·화남 효과 자리)
+BOSS_DRAW_DY = BOX_DRAW_DY               # 보스 그림·효과만 내려 그림 (박스와 같은 높이 느낌, 판정은 그대로)
+BOSS_BB_W, BOSS_BB_H = 90, 190          # 몸 충돌 박스 (발 기준, 닿아도 피해 없음)
+BOSS_HEAD_H = 192                       # 발에서 모자 꼭대기까지 = 키 (PixelLab 그림 96칸 x 2, 경비원과 같음), 느낌표 자리
 BOSS_INTRO_TIME = 1.5                   # 오른쪽 밖에서 걸어 들어오는 시간 (초), 체력바도 이 동안 차오름
 BOSS_WALK_SPEED = (90, 120)             # px/s
 BOSS_WALK_TIME, BOSS_WALK_STOP = 1.5, 300   # 걷기 최대 시간, 이 거리 안이면 멈추고 쓸기
@@ -146,21 +147,29 @@ BOSS_NEAR = 380                         # 박스와 가로 거리가 이 이하�
 PATTERN_WEIGHTS = {'near': {'sweep': 50, 'slam': 35, 'dustpan': 15},
                    'far': {'sweep': 15, 'slam': 40, 'dustpan': 45}}    # 멀 때 쓸기는 걸어가서
 BOSS_ANGRY_TIME = 1.0                   # 2페이즈로 넘어갈 때 화남 (무적)
+BOSS_ANGRY_FPS, BOSS_ANGRY_SHAKE = 10, 2    # 화남 그림이 없을 때: 숨 고르기 2장을 빠르게 + 좌우 떨림 (px)
+BOSS_TELE_SHAKE = (1, 2)                # 예고(힘 모으기) 중 좌우 떨림 px: 앞 절반, 뒤 절반
+BOSS_TELE_GLOW = (0.25, 0.75)           # 예고 중 테두리 빛 세기: 시작 -> 공격 직전
+BOSS_TELE_GLOW_PX, BOSS_TELE_TWINKLE = 2, 22    # 테두리 빛 두께(px, 1도트), 반짝이는 빠르기(rad/s)
+BOSS_TELE_GLOW_COLOR = (255, 214, 110)  # 테두리 빛 색 (따뜻한 노랑)
+BOSS_ANGRY_FX_DY = 80                   # 화남 효과(boss-angry) 원점: 발에서 위로, 화남 표시가 모자 아래 관자놀이에 오게
 BOSS_HIT_INVINCIBLE = 0.4               # 몸통박치기에 맞은 뒤 무적 (하얗게 깜빡임)
 BOSS_FLASH_STEP = 0.08                  # 하얗게 깜빡이는 간격 (초)
-BOSS_STAGGER_TIME, BOSS_STAGGER_PUSH = 0.25, 30     # 빈틈·숨 고르기에 맞으면 휘청 시간, 뒤로 밀리는 거리
+BOSS_STAGGER_TIME, BOSS_STAGGER_PUSH = 0.4, 30      # 빈틈·숨 고르기에 맞으면 휘청 시간(맞음 그림 4장 한 번), 뒤로 밀리는 거리
 BOSS_HIT_SHAKE = (0.1, 2)               # 맞을 때 화면 흔들림 (초, px)
 BOSS_DOWN_TIME = 1.8                    # 쓰러짐 (휘청 0.3 -> 주저앉음 0.5 -> 누움) 뒤 +4시간까지
 BOSS_DOWN_STEPS = (0.3, 0.8)            # 쓰러짐 그림이 바뀌는 시간 (휘청 -> 주저앉음 -> 누움)
 BOSS_DAY_SPEEDUP = 1.0                  # 날마다 빨라지는 배율 (다음 주, 지금은 1.0)
 # 패턴 시간: ((예고, 공격, 빈틈) 1페이즈, 2페이즈)
-SWEEP_TIMES = ((0.6, 0.25, 1.0), (0.45, 0.25, 0.7))
-SWEEP_RANGE, SWEEP_H = 360, 70          # 쓸기 판정: 몸 앞 끝부터 거리, 바닥에서 높이
+SWEEP_TIMES = ((1.0, 0.25, 1.0), (0.8, 0.25, 0.7))       # 11/28 예고 0.6/0.45 -> 1.0/0.8 (뒤로 물러날 시간)
+SWEEP_RANGE, SWEEP_H = 360, 192         # 쓸기 판정: 몸 앞 끝부터 거리, 높이 = 보스 키 전체 (빗자루가 머리 높이까지 -> 점프로 못 넘고 뒤로 물러나 피함)
 SWEEP_FX_DX = 150                       # 쓸기 먼지 효과 원점 (보스 앞, 효과가 몸 뒤에서 앞으로 크게 휩씀)
 DUSTPAN_TIMES = ((0.8, 1.6, 1.2), (0.6, 1.8, 0.9))
-DUSTPAN_OFFSET, DUSTPAN_W, DUSTPAN_H = 120, 60, 40  # 쓰레받기: 보스 앞 거리, 판정 크기
+DUSTPAN_OFFSET, DUSTPAN_W, DUSTPAN_H = 58, 60, 40   # 쓰레받기 판정: 보스 앞 거리(보스 그림이 쓰레받기를 놓는 자리), 크기
+PULL_FX_DX = 30                         # 끌어당김 먼지 효과: 쓰레받기 입구 끝에서 앞쪽 거리
+DUSTPAN_SHAKE = 1                       # 쓸어 담는 동안 보스 그림 좌우 떨림 (px)
 PULL_SPEED = (220, 260)                 # 박스를 쓰레받기 쪽으로 끄는 속도 (박스 걷기 310보다 느리게)
-SLAM_BOSS_TIMES = ((0.7, 0.15, 1.0), (0.55, 0.15, 0.8))
+SLAM_BOSS_TIMES = ((0.9, 0.15, 1.0), (0.75, 0.15, 0.8))   # 11/28 예고 0.7/0.55 -> 0.9/0.75
 SLAM_BOSS_OFFSET, SLAM_BOSS_HIT_R = 110, 60     # 찍는 자리 (보스 앞), 그 자리 좌우 판정
 SLAM_HIT_TIME = 0.1                     # 찍은 자리 판정이 켜져 있는 시간
 SLAM_BOSS_REPEAT_GAP = 0.5              # 2페이즈 두 번째 찍기까지

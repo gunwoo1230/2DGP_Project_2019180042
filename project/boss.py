@@ -1,5 +1,5 @@
 # 보스 환경미화원: 등장 -> 숨 고르기 -> (걷기) -> 패턴(예고 -> 공격 -> 빈틈) 반복, 체력 8, 4 이하에서 화남 -> 2페이즈
-# 패턴: 쓸기(점프로 넘음), 쓰레받기(끌어당김, 반대쪽으로 걸어 버팀), 내려찍기(충격파를 점프로 넘음)
+# 패턴: 쓸기(뒤로 물러나 피함, 11/27), 쓰레받기(끌어당김, 반대쪽으로 걸어 버팀), 내려찍기(충격파를 점프로 넘음)
 # 공격 판정은 AttackZone·Dustpan·Shockwave ('box:attack' 그룹), 몸은 'box:boss' (몸통박치기만 받음)
 import json
 import math
@@ -7,6 +7,7 @@ import os
 import random
 
 from pico2d import SDL_BLENDMODE_ADD, SDL_BLENDMODE_BLEND, SDL_SetTextureBlendMode, load_font, load_image
+from sdl2 import SDL_SetTextureColorMod
 
 import camera
 import config
@@ -14,7 +15,6 @@ import game_framework
 import game_world
 import parts
 from fx_sheet import FxPlayer
-from sprite_data import art
 
 PATTERNS = ('sweep', 'dustpan', 'slam')
 PATTERN_TIMES = {'sweep': 'SWEEP_TIMES', 'dustpan': 'DUSTPAN_TIMES', 'slam': 'SLAM_BOSS_TIMES'}
@@ -35,23 +35,29 @@ def by_phase(value, phase):
 
 def spawn_fx(name, x, y, flip=False, layer=game_world.LAYER_FX, scale=None):
     # pixelfx 효과 한 번 (구운 시트가 있을 때만), 월드 좌표
+    # 보스 그림을 BOSS_DRAW_DY만큼 내려 그리므로 보스 효과도 같이 내림 (판정은 그대로)
     if config.EFFECTS and os.path.exists(f'resource/fx/{name}.json'):
-        fx = FxPlayer(name, x, y, config.FX_SCALE if scale is None else scale, flip=flip)
+        fx = FxPlayer(name, x, y + config.BOSS_DRAW_DY, config.FX_SCALE if scale is None else scale, flip=flip)
         game_world.add_object(fx, layer)
         return fx
     return None
 
 
 class Sheet:
-    # boss.png + boss.json (한 줄 = 한 동작, 왼쪽을 봄), 그림이 아직 없는 동작은 idle로
+    # parts/boss.png + boss.json (tools/pixelart/make_boss_px.py가 PixelLab 그림으로 만듦)
+    # 한 줄 = 한 동작, 왼쪽을 봄, 장마다 패턴 단계(steps: telegraph / active / recover)
+    # 그림이 아직 없는 동작(angry)은 Boss.pose가 다른 동작으로 대신
     image = None
+    glow_image = None
     info = None
+    STEP_KEY = {'tele': 'telegraph', 'active': 'active', 'recover': 'recover'}
 
     @classmethod
     def load(cls):
         if cls.image is None:
-            cls.image = load_image(art('resource/parts/boss.png'))
-            with open(art('resource/parts/boss.json'), encoding='utf-8') as f:
+            cls.image = load_image('resource/parts/boss.png')
+            cls.glow_image = load_image('resource/parts/boss_glow.png')     # 같은 배치의 흰 실루엣 (예고 테두리 빛)
+            with open('resource/parts/boss.json', encoding='utf-8') as f:
                 cls.info = json.load(f)
 
     @classmethod
@@ -59,18 +65,38 @@ class Sheet:
         return anim in cls.info['anims']
 
     @classmethod
-    def draw(cls, anim, frame, x, y, flip, rot=0.0, white=0.0):
+    def frames(cls, anim):
+        return cls.info['anims'][anim]['frames']
+
+    @classmethod
+    def fps(cls, anim):
+        return cls.info['anims'][anim]['fps']
+
+    @classmethod
+    def step_frames(cls, anim, step):
+        # 그 단계에 쓰는 장 번호 목록
+        steps = cls.info['anims'][anim]['steps']
+        return [i for i, s in enumerate(steps) if s == cls.STEP_KEY[step]]
+
+    @classmethod
+    def draw(cls, anim, frame, x, y, flip, white=0.0, glow=0.0):
         # (x, y) = 발 가운데 (화면 좌표), flip이면 오른쪽을 봄, white = 하얗게 덧그리는 세기 (0 ~ 1)
-        if not cls.has(anim):
-            anim, frame = 'idle', 0
+        # glow = 테두리 빛 세기 (0 ~ 1): 흰 실루엣(boss_glow.png)을 빛 색으로 둘레에 그린 뒤 그 위에 원래 그림
         a = cls.info['anims'][anim]
         w, h = cls.info['cell']
+        ax, ay = cls.info['anchor']
         left = (int(frame) % a['frames']) * w
         bottom = cls.image.h - (a['row'] + 1) * h
-        # 기준점(발)에서 회전하도록 가운데를 돌려 놓음
-        cy = h / 2
-        cx_, cy_ = -math.sin(rot) * cy, math.cos(rot) * cy
-        args = (left, bottom, w, h, rot, 'h' if flip else '', x + cx_, y + cy_, w, h)
+        cx, cy = x + (w / 2 - ax) * (-1 if flip else 1), y + h / 2 - ay
+        args = (left, bottom, w, h, 0, 'h' if flip else '', cx, cy, w, h)
+        if glow > 0:
+            # 흰 실루엣에 빛 색을 입혀 8방향으로 BOSS_TELE_GLOW_PX 밀어 그림 -> 원래 그림 둘레에 빛 테두리
+            g, d = cls.glow_image, config.BOSS_TELE_GLOW_PX
+            SDL_SetTextureColorMod(g.texture, *config.BOSS_TELE_GLOW_COLOR)
+            g.opacify(min(glow, 1))
+            for ox, oy in ((d, 0), (-d, 0), (0, d), (0, -d), (d, d), (-d, d), (d, -d), (-d, -d)):
+                g.clip_composite_draw(left, bottom, w, h, 0, args[5], cx + ox, cy + oy, w, h)
+            g.opacify(1)
         cls.image.clip_composite_draw(*args)
         if white > 0:
             SDL_SetTextureBlendMode(cls.image.texture, SDL_BLENDMODE_ADD)
@@ -116,7 +142,7 @@ class Boss:
     def times(self):
         tele, active, recover = self.p(PATTERN_TIMES[self.state])
         if self.state == 'slam' and self.phase == 2:
-            active += config.SLAM_BOSS_REPEAT_GAP      # 2페이즈: 한 번 더 찍음
+            active += config.SLAM_BOSS_REPEAT_GAP      # 2페이즈: 한 번 더 찍음 (찍는 순간이 공격 끝보다 앞이라 판정 시간도 들어감)
         return {'tele': tele, 'active': active, 'recover': recover}
 
     def front(self, dist):
@@ -155,8 +181,8 @@ class Boss:
             self.phase2_ready = False
             self.set_state('angry')
             self.invincible = config.BOSS_ANGRY_TIME
-            # 머리 위 화남 표시·김 (효과 원점 = 발, 반복이라 화남이 끝나면 지움)
-            self.angry_fx = spawn_fx('boss-angry', self.x, config.ROAD_Y, flip=self.face < 0)
+            # 머리의 화남 표시·김·스트레스 선 (반복이라 화남이 끝나면 지움)
+            self.angry_fx = spawn_fx('boss-angry', self.x, config.ROAD_Y + config.BOSS_ANGRY_FX_DY, flip=self.face < 0)
         elif self.time >= self.p('BOSS_IDLE_TIME'):
             self.choose()
 
@@ -255,7 +281,10 @@ class Boss:
 
     def dustpan_active(self):
         self.pan.armed = True
-        self.pan.pull_fx = spawn_fx('pull-dust', self.box.x, self.box.y, layer=game_world.LAYER_ITEM)
+        # 쓰레받기 입구 앞에서 먼지가 입구 쪽으로 빨려 들어감 (그림에는 빨아들이는 느낌이 없음)
+        mouth = self.pan.x + self.pan.face * (config.DUSTPAN_W / 2 + config.PULL_FX_DX)
+        self.pan.pull_fx = spawn_fx('pull-dust', mouth, config.ROAD_Y, flip=self.pan.face > 0,
+                                    layer=game_world.LAYER_ITEM)
 
     def dustpan_active_do(self):
         # 박스가 쓰레받기 쪽으로 끌림 (박스 update가 씀), 담기면 바로 빈틈으로
@@ -263,9 +292,6 @@ class Boss:
             self.end_step()
             return
         self.box.pull_vx = math.copysign(self.p('PULL_SPEED'), self.pan.x - self.box.x)
-        if self.pan.pull_fx is not None:
-            self.pan.pull_fx.x, self.pan.pull_fx.y = self.box.x, self.box.y
-            self.pan.pull_fx.flip = self.pan.x < self.box.x
 
     def dustpan_active_end(self):
         self.pan.armed = False
@@ -275,12 +301,17 @@ class Boss:
     def dustpan_recover_end(self):
         self.drop_pan()
 
-    # 내려찍기: 찍는 순간 그 자리 판정 + 양옆 충격파, 2페이즈는 한 번 더
-    def slam_active(self):
-        self.strike()
+    # 내려찍기: 찍는 순간(공격 마지막 장) 그 자리 판정 + 양옆 충격파, 2페이즈는 REPEAT_GAP 뒤 한 번 더
+    def slam_strike_time(self):
+        # 공격 단계 안에서 처음 찍는 순간 = 공격 장 중 마지막 장이 시작될 때
+        fr = Sheet.step_frames('slam', 'active')
+        return self.p('SLAM_BOSS_TIMES')[1] * (len(fr) - 1) / len(fr)
 
     def slam_active_do(self):
-        if self.phase == 2 and self.slam_count == 1 and self.step_time >= config.SLAM_BOSS_REPEAT_GAP:
+        t1 = self.slam_strike_time()
+        if self.slam_count == 0 and self.step_time >= t1:
+            self.strike()
+        elif self.phase == 2 and self.slam_count == 1 and self.step_time >= t1 + config.SLAM_BOSS_REPEAT_GAP:
             self.strike()
 
     def strike(self):
@@ -356,42 +387,83 @@ class Boss:
         self.box.pull_vx = 0.0
 
     # ---------- 그림 ----------
+    def step_frame(self):
+        # 패턴 단계의 장: 단계 시간을 그 단계의 장 수로 나눠 차례로
+        fr = Sheet.step_frames(self.state, self.step)
+        if self.state == 'dustpan' and self.step == 'active':
+            # 끌어당기는 동안 공격 장 반복
+            return fr[int(self.step_time * Sheet.fps('dustpan')) % len(fr)]
+        if self.state == 'slam' and self.step == 'active':
+            return self.slam_frame(fr)
+        k = self.step_time / max(self.times()[self.step], 1e-6)
+        return fr[min(int(k * len(fr)), len(fr) - 1)]
+
+    def slam_frame(self, fr):
+        # 공격 장은 1페이즈 공격 시간 동안 차례로, 마지막 장(찍음)이 찍는 순간
+        # 2페이즈 두 번째 찍기: 다시 들어 올린 뒤(예고 장) 같은 장들을 한 번 더, 찍는 순간이 REPEAT_GAP 뒤
+        base = self.p('SLAM_BOSS_TIMES')[1]
+        t = self.step_time
+        if self.phase == 2:
+            again = config.SLAM_BOSS_REPEAT_GAP     # 두 번째 공격 장들이 시작하는 시각
+            if t >= again:
+                t -= again
+            elif t >= self.slam_strike_time() + config.SLAM_HIT_TIME:
+                return Sheet.step_frames('slam', 'tele')[-1]
+        return fr[min(int(t / base * len(fr)), len(fr) - 1)]
+
     def pose(self):
-        # (동작, 장수, 기울기) — 그림이 없는 동작은 Sheet가 idle로, 기울기로 단계를 구분 (임시)
+        # (동작, 장, 좌우 떨림 px)
         t = self.time
         if self.state == 'down':
             a, b = config.BOSS_DOWN_STEPS
-            return 'down', 0 if t < a else 1 if t < b else 2, 0.0
+            return 'down', 0 if t < a else 1 if t < b else 2, 0
         if self.stagger > 0:
-            return 'hit', 0, 0.12
+            # 맞음: 휘청 시간 동안 한 번 재생
+            n = Sheet.frames('hit')
+            k = (config.BOSS_STAGGER_TIME - self.stagger) / config.BOSS_STAGGER_TIME
+            return 'hit', min(int(k * n), n - 1), 0
         if self.state in ('intro', 'walk'):
-            return 'walk', t * 8, 0.0
+            return 'walk', t * Sheet.fps('walk'), 0
         if self.state == 'angry':
-            return 'angry', t * 8, 0.0
+            if Sheet.has('angry'):
+                return 'angry', t * Sheet.fps('angry'), 0
+            # 화남 그림이 아직 없음: 숨 고르기를 빠르게 + 부르르 떨림 (boss-angry 김 효과는 do_idle에서)
+            return 'idle', t * config.BOSS_ANGRY_FPS, config.BOSS_ANGRY_SHAKE * (1 if int(t * 30) % 2 else -1)
         if self.state in ('idle', 'wait'):
-            return 'idle', t * 2, 0.0
-        k = min(self.step_time / max(self.times()[self.step], 1e-6), 1)
-        lean = {'tele': 0.1, 'active': -0.12, 'recover': -0.05}[self.step]
-        if self.state == 'sweep':
-            frame = {'tele': 0, 'active': 1 + min(int(k * 2), 1), 'recover': 3}[self.step]
-        elif self.state == 'dustpan':
-            frame = {'tele': 0, 'active': 1 + int(self.step_time * 6) % 2, 'recover': 3}[self.step]
-        else:
-            frame = {'tele': 0, 'active': 1, 'recover': 2}[self.step]
-        return self.state, frame, lean
+            return 'idle', t * Sheet.fps('idle'), 0
+        shake = 0
+        if self.step == 'tele':
+            # 힘을 모음: 공격이 가까울수록 크게 부르르
+            lo, hi = config.BOSS_TELE_SHAKE
+            amp = lo if self.tele_ratio() < 0.5 else hi
+            shake = amp * (1 if int(self.step_time * 30) % 2 else -1)
+        elif self.state == 'dustpan' and self.step == 'active':
+            shake = config.DUSTPAN_SHAKE * (1 if int(self.step_time * 30) % 2 else -1)    # 쓸어 담느라 들썩임
+        return self.state, self.step_frame(), shake
+
+    def tele_ratio(self):
+        # 예고가 얼마나 지났는지 (0 ~ 1)
+        return min(self.step_time / max(self.times()['tele'], 1e-6), 1)
+
+    def tele_glow(self):
+        # 예고 중 테두리 빛: 점점 밝아지며 반짝반짝 (0이면 안 그림)
+        if self.step != 'tele':
+            return 0.0
+        lo, hi = config.BOSS_TELE_GLOW
+        base = lo + (hi - lo) * self.tele_ratio()
+        twinkle = 0.5 + 0.5 * math.sin(self.step_time * config.BOSS_TELE_TWINKLE)
+        return base * (0.6 + 0.4 * twinkle)
 
     def draw(self):
-        anim, frame, lean = self.pose()
-        if Sheet.has(anim):
-            lean = 0.0      # 진짜 그림이 있으면 기울이지 않음
-        rot = lean * self.face      # 그림이 왼쪽을 볼 때 양수 = 뒤로 젖힘
+        anim, frame, shake = self.pose()
         white = 0.0
         if self.invincible > 0 and self.state != 'angry' and int(self.invincible / config.BOSS_FLASH_STEP) % 2 == 0:
             white = 0.8
         x = camera.to_screen(self.x)
-        Sheet.draw(anim, frame, x, config.ROAD_Y, self.face > 0, rot, white)
+        ground = config.ROAD_Y + config.BOSS_DRAW_DY     # 그림만 내림 (발판·판정은 ROAD_Y)
+        Sheet.draw(anim, frame, x + shake, ground, self.face > 0, white, self.tele_glow())
         if self.step == 'tele':
-            parts.draw_bottom_center('alert', x, config.ROAD_Y + config.BOSS_HEAD_H + config.ALERT_GAP)
+            parts.draw_bottom_center('alert', x, ground + config.BOSS_HEAD_H + config.ALERT_GAP)
         if forced is not None:
             Boss.font.draw(config.PLAY_LEFT + 20, config.PLAY_TOP - 30, f'패턴 고정: {forced}', (200, 40, 40))
 
@@ -432,12 +504,9 @@ class AttackZone:
 
 
 class Dustpan:
-    # 바닥에 놓인 쓰레받기 (입구가 박스 쪽), 공격 단계(armed)에만 판정, 박스가 닿으면 담김
-    image = None
-
+    # 쓰레받기 판정 (입구가 박스 쪽), 공격 단계(armed)에만 판정, 박스가 닿으면 담김
+    # 그림은 따로 없음: 보스 그림이 발 앞에 쓰레받기를 놓음 (DUSTPAN_OFFSET = 그 자리)
     def __init__(self, x, face, boss):
-        if Dustpan.image is None:
-            Dustpan.image = load_image(art('resource/parts/dustpan.png'))
         self.x = x
         self.face = face        # 입구 방향 (보스가 보는 쪽)
         self.boss = boss
@@ -451,9 +520,7 @@ class Dustpan:
         pass
 
     def draw(self):
-        # 그림은 입구가 오른쪽 -> 보스가 왼쪽을 보면(입구가 왼쪽) 뒤집음
-        img = Dustpan.image
-        img.composite_draw(0, 'h' if self.face < 0 else '', camera.to_screen(self.x), config.ROAD_Y + img.h / 2)
+        pass
 
     def get_bb(self):
         hw = config.DUSTPAN_W / 2
@@ -515,8 +582,8 @@ class Shockwave:
 class BossHpBar:
     # 플레이 칸 오른쪽 위 체력바 (화면 좌표): 등장하는 동안 차오름, 줄어든 칸은 잠깐 하얗게, 2페이즈에 틀 깜빡임
     def __init__(self, boss):
-        self.frame = load_image(art('resource/parts/boss_hp_frame.png'))
-        self.cell = load_image(art('resource/parts/boss_hp_cell.png'))
+        self.frame = load_image('resource/parts/boss_hp_frame.png')
+        self.cell = load_image('resource/parts/boss_hp_cell.png')
         self.boss = boss
         self.shown = boss.hp        # 화면에 남아 있는 칸 (줄어든 칸은 BOSS_HP_FLASH 동안 하얗게)
         self.flash = 0.0
@@ -558,7 +625,7 @@ class BossHpBar:
 class WinText:
     # 보스를 이겼을 때 화면 가운데 "+4시간", 끝에 흐려짐
     def __init__(self):
-        self.image = load_image(art('resource/ui_plus4h.png'))
+        self.image = load_image('resource/ui_plus4h.png')
         self.time = 0.0
 
     def update(self):

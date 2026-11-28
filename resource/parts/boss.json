@@ -1,0 +1,77 @@
+{
+ "cell": [
+  356,
+  248
+ ],
+ "anchor": [
+  178,
+  0
+ ],
+ "face": "left",
+ "grid_px": 2,
+ "note": "한 줄 = 한 동작 (위에서부터), 왼쪽을 봄, anchor = 칸 왼쪽 아래에서 잰 발 가운데 (빗자루 빼고 몸 가운데). tools/pixelart/make_boss_px.py가 planning/pixellab/results/janitor/final/에서 만듦",
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "fps": 3
+  },
+  "walk": {
+   "row": 1,
+   "frames": 4,
+   "fps": 8
+  },
+  "sweep": {
+   "row": 2,
+   "frames": 8,
+   "fps": 0,
+   "steps": [
+    "telegraph",
+    "active",
+    "active",
+    "active",
+    "active",
+    "active",
+    "recover",
+    "recover"
+   ]
+  },
+  "dustpan": {
+   "row": 3,
+   "frames": 6,
+   "fps": 6,
+   "steps": [
+    "telegraph",
+    "telegraph",
+    "active",
+    "active",
+    "recover",
+    "recover"
+   ]
+  },
+  "slam": {
+   "row": 4,
+   "frames": 7,
+   "fps": 0,
+   "steps": [
+    "telegraph",
+    "active",
+    "active",
+    "active",
+    "active",
+    "recover",
+    "recover"
+   ]
+  },
+  "hit": {
+   "row": 5,
+   "frames": 4,
+   "fps": 10
+  },
+  "down": {
+   "row": 6,
+   "frames": 3,
+   "fps": 0
+  }
+ }
+}
