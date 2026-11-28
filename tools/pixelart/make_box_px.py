@@ -2,6 +2,9 @@
 # -> resource/box.png + box.json (칸 128x128, 1칸 = 화면 2px, 그리기 배율 1)
 # 저장소 루트에서: python tools/pixelart/make_box_px.py [--hit 1|2] [--slam 1|2]
 # 규칙: planning/pixellab/integration.md (발 기준 정렬, 반투명 정리, 흩어진 점 지우기)
+#   - 칸마다 발(바닥) y = FLOOR, 몸 가운데 x = BODY_CX (몸통 높이에서 빽빽한 열의 가운데, 테이프 끝·팔은 빠짐)
+#   - 옮기는 양은 도트 격자(2px)가 칸 (0,0)에서 시작하게 고름 (홀수 px로 옮겨 격자를 깨지 않음)
+#   - 그림(색·눈·테이프)은 고치지 않고 자리만 옮김
 import argparse
 import json
 import os
@@ -17,6 +20,8 @@ OUT_JSON = os.path.join(ROOT, 'resource', 'box.json')
 CELL = 128
 FLOOR = 119             # 바닥 줄 (위에서 잰 y) = 기준 그림의 박스 바닥
 ANCHOR = (64, CELL - 1 - FLOOR)     # pico2d 기준 (왼쪽 아래에서) -> (64, 8)
+BODY_CX = 64.5          # 몸 가운데 x (기준 그림 idle과 같음)
+GRID = 2                # 도트 1칸 = 2px
 SNAP = 4                # 'keep' 동작: 바닥에서 이만큼 안쪽이면 바닥에 붙임 (그보다 높으면 그림 속 점프로 보고 둠)
 DOT = 4                 # 이 픽셀 수 이하로 떨어진 점은 지움
 
@@ -30,19 +35,16 @@ ANIMS = [
     ('recover', 'box_recover.png', 'ground', True),
     ('hit', 'box_hit{hit}.png', 'ground', False),
     ('slam', 'box_slam{slam}.png', 'ground', False),
-    ('get', ['box_get.png', 'box_get_old3px.png'], 'keep', False),     # 새 그림이 없으면 예전 3px 그림
+    ('get', 'box_get.png', 'keep', False),      # 정면 5장, 테이프 줍기 멈춤 시간(TAPE_PICKUP_TIME) 동안 한 번 (예전 box_get_old3px.png는 안 씀)
     ('caught', ['box_caught.png'], 'ground', False),                    # 없으면 시트에서 빠짐 (코드가 hit로 대신)
 ]
 
 # 그림 안에 그려진 이펙트 지우기: (파일, 장 번호, (x0, y0, x1, y1)) 안의 밝은 픽셀을 주변 몸통 색으로
-ERASE = [
-    ('box_recover.png', 3, (76, 76, 90, 94)),     # 4번째 장 오른쪽 아래 반짝임
-]
+# (11/28 새 그림에는 이펙트가 없어 비움, 예: ('box_recover.png', 3, (76, 76, 90, 94)))
+ERASE = []
 # 그림에 그려진 바닥선 지우기: (파일, 장 번호, 첫 줄, 끝 줄) 줄 전체를 비움
-GROUND_LINE = [
-    ('box_land.png', 0, 114, 116),
-    ('box_land.png', 3, 118, 119),
-]
+# (11/28 새 착지 그림에는 바닥선이 없어 비움, 예전 규칙을 두면 박스 바닥 줄이 지워짐)
+GROUND_LINE = []
 
 
 def lum(p):
@@ -119,6 +121,55 @@ def shift_y(f, dy):
     return f
 
 
+def body_cx(f):
+    # 몸 가운데 x: 발에서 키의 30~65% 높이에서 70% 이상 채워진 열들의 가운데 (make_boss_px.py와 같은 방식)
+    rows = [y for y in range(CELL) if any(p[3] for p in f[y])]
+    top, bot = rows[0], rows[-1]
+    tall = bot - top
+    y0, y1 = bot - int(tall * 0.65), bot - int(tall * 0.30)
+    cols = {}
+    for y in range(y0, y1 + 1):
+        for x in range(CELL):
+            if f[y][x][3]:
+                cols[x] = cols.get(x, 0) + 1
+    dense = [x for x, n in cols.items() if n >= 0.7 * (y1 - y0 + 1)]
+    if not dense:
+        best = max(cols.values())
+        dense = [x for x, n in cols.items() if n >= 0.8 * best]
+    return (min(dense) + max(dense)) / 2
+
+
+def grid_phase(f):
+    # 2x2 한 색 덩어리가 가장 많이 맞는 시작점 (ox, oy) = 도트 격자 위상
+    best = None
+    for ox in range(GRID):
+        for oy in range(GRID):
+            good = 0
+            for y in range(oy, CELL - 1, GRID):
+                for x in range(ox, CELL - 1, GRID):
+                    a = f[y][x]
+                    if a[3] and a == f[y][x + 1] == f[y + 1][x] == f[y + 1][x + 1]:
+                        good += 1
+            if best is None or good > best[0]:
+                best = (good, ox, oy)
+    return best[1], best[2]
+
+
+def shift_x(f, dx):
+    empty = (0, 0, 0, 0)
+    if dx > 0:
+        return [[empty] * dx + row[:CELL - dx] for row in f]
+    if dx < 0:
+        return [row[-dx:] + [empty] * (-dx) for row in f]
+    return f
+
+
+def align_x(cx, ox):
+    # 몸 가운데를 BODY_CX에 가장 가깝게, 옮긴 뒤 격자 위상이 0이 되는 양 (위상 ox면 홀수만큼)
+    cands = [d for d in range(-8, 9) if (ox + d) % GRID == 0]
+    return min(cands, key=lambda d: (abs(cx + d - BODY_CX), abs(d)))
+
+
 def find(names):
     for n in names if isinstance(names, list) else [names]:
         if os.path.exists(os.path.join(RES, n)):
@@ -133,6 +184,7 @@ def main():
     args = ap.parse_args()
 
     rows = []   # (이름, 파일, 반복, 장 목록)
+    log = []    # 옮긴 장 기록
     for name, src, mode, loop in ANIMS:
         if isinstance(src, str):
             src = src.format(hit=args.hit, slam=args.slam)
@@ -150,9 +202,19 @@ def main():
                     for y in range(y0, y1 + 1):
                         f[y] = [(0, 0, 0, 0)] * CELL
             remove_dots(f)
+            ox, oy = grid_phase(f)
+            cx = body_cx(f)
+            dx = align_x(cx, ox)
+            f = shift_x(f, dx)
             b = bottom_of(f)
+            dy = 0
             if mode == 'ground' or FLOOR - b <= SNAP:
-                frames[i] = shift_y(f, FLOOR - b)
+                dy = FLOOR - b
+            elif (oy + dy) % GRID:
+                dy += 1         # 그림 속 높이는 두되 격자 위상만 맞춤
+            frames[i] = shift_y(f, dy)
+            if dx or dy:
+                log.append(f'  {fname} {i + 1}번째 장: 몸 가운데 {cx:.1f} 발 {b} 격자 ({ox},{oy}) -> x {dx:+d}px, y {dy:+d}px')
         rows.append((name, fname, loop, frames))
         print(f'{name}: {fname} {len(frames)}장')
 
@@ -179,6 +241,8 @@ def main():
     with open(OUT_JSON, 'w', encoding='utf-8') as fp:
         json.dump(info, fp, ensure_ascii=False, indent=1)
     print(f'-> {OUT_PNG} ({W}x{H}), {OUT_JSON}')
+    print('옮긴 장 (없으면 그대로):')
+    print('\n'.join(log) if log else '  없음')
 
 
 if __name__ == '__main__':
