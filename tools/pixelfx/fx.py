@@ -268,11 +268,12 @@ def tint_sheet(png_path, color, k):
     write_png(png_path, w, h, rows)
 
 
-def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1, tint=None, tint_k=0.5):
+def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1, tint=None, tint_k=0.5, no_actor=False):
     # 렌더 -> 시트(PNG+JSON) -> resource/fx/<name>.png/.json, shrink > 1이면 1/shrink로 줄임
     if '/' not in fx_id:
         sys.exit('이펙트 id는 <분류>/<이름> (예: impacts/dust-puff)')
-    node_tool('render.mjs', *render_args(fx_id, opts, seed, fps), '--sheet')
+    # no_actor: 몸에 붙는 효과(status/rage 등)가 시트에 대신 그려 넣는 사람 그림을 빼고 효과만
+    node_tool('render.mjs', *render_args(fx_id, opts, seed, fps), '--sheet', *(['--no-actor'] if no_actor else []))
     src_name = fx_id.split('/')[1]
     name = name or src_name
     src = OUT / fx_id
@@ -287,6 +288,8 @@ def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1, tint=No
     # 다시 구울 때 같은 결과가 나오도록 출처를 적어 둠
     data['meta']['pixelfx']['source'] = {'commit': COMMIT, 'opts': json.loads(opts) if opts else None,
                                          'seed': seed, 'fps': fps, 'shrink': shrink}
+    if no_actor:
+        data['meta']['pixelfx']['source']['no_actor'] = True
     if tint:
         data['meta']['pixelfx']['source']['tint'] = [tint, tint_k]
     (FX_DIR / f'{name}.json').write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding='utf-8')
@@ -362,6 +365,7 @@ def main():
             s.add_argument('--shrink', type=int, default=1, help='시트를 1/N로 줄임 (게임에서 N배로 그려 픽셀 크기 맞춤)')
             s.add_argument('--tint', help='굽고 나서 모든 색을 이 색(#rrggbb) 쪽으로 섞음 (낮 장면에서 어두운 연기 그늘 밝히기)')
             s.add_argument('--tint-k', type=float, default=0.5, help='--tint 섞는 정도 (0 ~ 1)')
+            s.add_argument('--no-actor', action='store_true', help='효과만 굽기 (대신 그려 넣는 사람 그림 빼기)')
     s = sub.add_parser('new')
     s.add_argument('id')
     s.add_argument('--loop', action='store_true')
@@ -380,7 +384,7 @@ def main():
     elif a.cmd == 'preview':
         cmd_preview(a.id, a.opts, a.seed, a.fps)
     elif a.cmd == 'bake':
-        cmd_bake(a.id, a.name, a.opts, a.seed, a.fps, a.shrink, a.tint, a.tint_k)
+        cmd_bake(a.id, a.name, a.opts, a.seed, a.fps, a.shrink, a.tint, a.tint_k, a.no_actor)
     elif a.cmd == 'new':
         cmd_new(a.id, a.loop)
     elif a.cmd == 'tool':
