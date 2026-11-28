@@ -35,6 +35,7 @@ TILES = {
     # 'walls': 벽(건물 몸통) x 범위, 'styles': 양식 후보, 'roof': 지붕 발판 선분,
     # 'zone': 창문 구역 x 범위, 'windows': 창문 수,
     # 'pipe': 왼쪽 벽 배수관, 'pole': 왼쪽 빈터 전봇대 (타일 안 좌표)
+    # 'building': 양식 대신 이 칸만 쓰는 건물 그림 (벽 폭과 같은 폭으로 그려 늘리지 않음)
     'start': {'walls': [], 'styles': (), 'roof': None, 'zone': None, 'windows': 0},
     # 보스 무대 공원 공터: 도로 발판만, 바닥 그림은 도로 대신 공원 흙길
     'park':  {'walls': [], 'styles': (), 'roof': None, 'zone': None, 'windows': 0, 'ground': 'park_ground'},
@@ -47,7 +48,7 @@ TILES = {
     'gap':   {'walls': [(240, 560)], 'styles': NARROW_STYLES, 'roof': ('roof', 240, ROOF_Y, 560, ROOF_Y),
               'zone': (260, 540), 'windows': 2},
     'pole':  {'walls': [(200, 560)], 'styles': NARROW_STYLES, 'roof': ('roof', 200, ROOF_Y, 560, ROOF_Y),
-              'zone': (220, 540), 'windows': 2, 'pole': True},
+              'zone': (220, 540), 'windows': 2, 'pole': True, 'building': 'building_narrow_pole'},
 }
 
 images = {}
@@ -186,9 +187,9 @@ def draw_tile(tile, left):
     road = parts.image(tile['ground'] if parts.exists(tile['ground']) else 'road')
     road.draw(screen_left + road.w / 2, ROAD_Y - road.h / 2)
     if tile['walls']:
-        # 건물 그림 한 장: 가로는 벽 x 범위에 맞춤 (그림 폭과 다르면 가로만 늘림, pole 360 <- 320)
+        # 건물 그림 한 장: 가로는 벽 x 범위에 맞춤 (그림 폭과 다르면 가로만 늘림, 지금은 모두 같은 폭)
         # 세로는 그대로, 지붕 줄 = 570 (아랫변 줄이 도로에 옴)
-        part = STYLE_PARTS[tile['style']]
+        part = TILES[tile['name']].get('building') or STYLE_PARTS[tile['style']]
         x0, x1 = tile['walls'][0]
         parts.draw_top_left(part, screen_left + x0, ROOF_Y + roof_top_row(part), w=x1 - x0)
     for part, x, top in tile['deco']:

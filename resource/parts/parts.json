@@ -18,6 +18,15 @@
   "base_row": 409,
   "note": "가속 지붕 왼쪽 높이 = 618 (오른쪽 570)"
  },
+ "building_narrow_pole": {
+  "size": [
+   360,
+   369
+  ],
+  "roof_top_row": 4,
+  "base_row": 364,
+  "note": "전봇대 칸 건물 (벽 x 200~560 = 360, 늘리지 않음). building_narrow_a를 문 양옆으로 10도트씩 넓힘"
+ },
  "building_narrow_a": {
   "size": [
    320,
