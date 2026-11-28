@@ -35,7 +35,11 @@ def time_of_day():
         return 0, 0.0       # 밤: 가장 어두운 새벽 하늘·색에 고정 (밤 하늘 그림은 다음 작업)
     f = last if day.at_boss else day.sun_p * last
     i = min(int(f), last - 1)
-    return i, f - i
+    # 시간대 색은 구간 대부분 그대로, 구간 가운데 SKY_BLEND 폭에서만 다음 시간대로 넘어감
+    # (파란 하늘과 주황 노을처럼 반대 색이 오래 섞이면 탁한 회보라가 되므로)
+    w = config.SKY_BLEND
+    k = min(max((f - i - (1 - w) / 2) / w, 0.0), 1.0)
+    return i, k * k * (3 - 2 * k)
 
 
 def tint(colors):
