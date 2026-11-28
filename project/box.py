@@ -2,7 +2,7 @@
 import math
 import os
 
-from pico2d import load_image, SDL_KEYDOWN, SDL_KEYUP, SDLK_LEFT, SDLK_RIGHT, SDLK_SPACE, SDLK_LSHIFT, SDLK_RSHIFT
+from pico2d import load_image, SDL_KEYDOWN, SDL_KEYUP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT, SDLK_SPACE, SDLK_LSHIFT, SDLK_RSHIFT
 
 import camera
 import config
@@ -43,6 +43,11 @@ def is_air(box, event):
 
 def is_fall(box, event):
     return event[0] == 'FALL'
+
+
+def is_drop(box, event):
+    # ↓ + Space: 밟고 있는 발판을 뚫고 내려감 (Box가 보낼 때 조건을 이미 확인함)
+    return event[0] == 'DROP'
 
 
 def stunned(box, event):
@@ -140,7 +145,11 @@ class Jump:
             box.vy = math.sqrt(2 * config.GRAVITY * config.JUMP_H)
             box.vx = box.dir * box.walk_speed()
         else:
-            box.vy = 0      # 발판에서 벗어남: 위로 뛰지 않고 가로 속도 유지
+            # 발판에서 벗어남·아래 점프: 위로 뛰지 않고 가로 속도 유지 (먼지 없음)
+            box.vy = 0
+            if event and event[0] == 'DROP':
+                box.space_buffer = 0.0
+                box.drop_ignore = box.ground    # 뚫고 내려가는 발판은 DROP_CLEAR 아래로 내려갈 때까지 무시
         box.jump_vy = box.vy    # 점프 시작 속도 (그림을 넘기는 기준)
         box.ground = None
         box.on_accel_ground = False
@@ -477,12 +486,14 @@ class Box:
         self.knock = None       # 보스 공격에 맞아 튕길 속도 (vx, vy), Hit.enter가 씀
         self.fixed_stun = None  # 보스 공격에 맞은 뒤 멈춤 시간 (None이면 떨어진 높이로)
         self.pull_vx = 0.0      # 쓰레받기 끌어당김 (보스가 매 프레임 정함, update에서 쓰고 지움)
+        self.down_held = False  # ↓ 눌림
+        self.drop_ignore = None     # 아래 점프로 뚫고 내려가는 중인 발판 (착지·발밑 검사에서 뺌)
         self.clear_puddle()
         self.clear_input()
         self.state_machine = StateMachine(self, Idle, {
-            Idle: [(is_air, Jump), (space_down, Jump), (space_ready, Jump), (can_pick_tape, Get), (can_slam, Slam),
+            Idle: [(is_air, Jump), (is_drop, Jump), (space_down, Jump), (space_ready, Jump), (can_pick_tape, Get), (can_slam, Slam),
                    (is_moving, Walk)],
-            Walk: [(is_air, Jump), (space_down, Jump), (space_ready, Jump), (can_pick_tape, Get), (can_slam, Slam),
+            Walk: [(is_air, Jump), (is_drop, Jump), (space_down, Jump), (space_ready, Jump), (can_pick_tape, Get), (can_slam, Slam),
                    (is_stopped, Idle)],
             Slam: [(done_moving, Walk), (done_stopped, Idle)],
             # 한 프레임에 시작 층 아래로 내려가며 바로 착지해도 기절은 착지 높이로 판단
@@ -502,6 +513,7 @@ class Box:
         self.face_dir = self.dir if self.dir != 0 else 1
         self.near_tape = None
         self.slam_cooldown = 0.0
+        self.drop_ignore = None
         self.clear_hit()
         self.clear_puddle()
         self.clear_input()
@@ -544,12 +556,14 @@ class Box:
         # 미리 누른 키 기억 (누른 뒤 남은 기억 시간, 처리하면 0)
         self.space_buffer = 0.0
         self.shift_buffer = 0.0
+        self.space_drop = False     # 기억한 Space를 누를 때 ↓가 눌려 있었는지 (아래 점프)
 
     def warp(self, x):
         # 디버그: 그 x의 도로 위로 옮김
         self.x, self.y = x, config.ROAD_Y
         self.vx, self.vy = 0.0, 0.0
         self.on_accel_ground = False
+        self.drop_ignore = None
         self.clear_hit()
         self.clear_puddle()
         self.state_machine.reset(Walk if self.dir != 0 else Idle)
@@ -599,6 +613,7 @@ class Box:
         self.invincible = max(self.invincible - game_framework.frame_time, 0)
         self.update_puddle()
         self.state_machine.update()
+        self.update_drop()
         self.apply_pull()
         if self.state_machine.cur in GROUND_STATES:
             self.check_ground()
@@ -609,6 +624,17 @@ class Box:
         self.shift_buffer = max(self.shift_buffer - game_framework.frame_time, 0)
         # 미리 누른 Shift를 처리할 때까지 직전 충돌 결과를 씀, 다음 충돌 처리에서 다시 기록됨
         self.near_tape = None
+
+    def can_drop(self):
+        # 아래 점프: 서 있기·걷기 중이고 밟은 발판이 도로가 아님 (도로에서는 보통 점프)
+        return self.state_machine.cur in (Idle, Walk) and self.ground is not None and self.ground.kind != 'road'
+
+    def update_drop(self):
+        # 뚫은 발판 윗면보다 DROP_CLEAR 아래로 내려가거나 공중이 아니게 되면 다시 밟힘
+        p = self.drop_ignore
+        if p is not None and (self.state_machine.cur not in (Jump, Fall)
+                              or self.y < p.surface_y(self.x) - config.DROP_CLEAR):
+            self.drop_ignore = None
 
     def apply_pull(self):
         # 쓰레받기 끌어당김: 땅·공중 모두, 맞음·기절·잡힘 중에는 안 끌림 (보스가 매 프레임 다시 정함)
@@ -633,8 +659,10 @@ class Box:
         # 땅 위에서 움직일 수 있게 되면 미리 누른 키를 처리
         if self.state_machine.cur not in (Idle, Walk):
             return
-        # 착지 직전에 누른 Space는 착지하는 순간 바로 점프
-        if self.space_buffer > 0 or self.shift_buffer > 0:
+        # 착지 직전에 누른 Space는 착지하는 순간 바로 점프 (↓와 같이 눌렀으면 아래 점프)
+        if self.space_buffer > 0 and self.space_drop and self.can_drop():
+            self.state_machine.handle_event(('DROP', None))
+        elif self.space_buffer > 0 or self.shift_buffer > 0:
             self.state_machine.handle_event(('BUFFER', None))
 
     def move_in_air(self, control=True, kinds=None):
@@ -654,7 +682,7 @@ class Box:
         self.y += self.vy * dt - 0.5 * config.GRAVITY * dt * dt
         self.vy -= config.GRAVITY * dt
         # 내려오는 중에만 밟힘 (아래에서 위로는 통과)
-        platform = self.level.find_landing(prev_x, prev_y, self.x, self.y, kinds) if self.vy <= 0 else None
+        platform = self.level.find_landing(prev_x, prev_y, self.x, self.y, kinds, self.drop_ignore)             if self.vy <= 0 else None
         if platform:
             self.y = platform.surface_y(self.x)
             self.landing_fx(platform, -self.vy)
@@ -706,7 +734,7 @@ class Box:
 
     def check_ground(self):
         # 발밑에 발판이 있으면 붙고 (경사면을 걸으면 y가 따라감), 없으면 공중에 뜸
-        platform = self.level.find_ground(self.x, self.y)
+        platform = self.level.find_ground(self.x, self.y, self.drop_ignore)
         if platform:
             self.y = platform.surface_y(self.x)
             self.ground = platform
@@ -739,7 +767,12 @@ class Box:
             return
         if event.key in (SDLK_LEFT, SDLK_RIGHT):
             self.update_dir(event)
+        elif event.key == SDLK_DOWN:
+            self.down_held = event.type == SDL_KEYDOWN
         self.remember_input(event)
+        if event.type == SDL_KEYDOWN and event.key == SDLK_SPACE and self.down_held and self.can_drop():
+            self.state_machine.handle_event(('DROP', None))     # ↓ + Space: 보통 점프 대신 아래 점프
+            return
         self.state_machine.handle_event(('KEY', event))
 
     def remember_input(self, event):
@@ -748,6 +781,7 @@ class Box:
             return
         if event.key == SDLK_SPACE:
             self.space_buffer = config.INPUT_BUFFER_TIME
+            self.space_drop = self.down_held
         elif event.key in (SDLK_LSHIFT, SDLK_RSHIFT):
             self.shift_buffer = config.INPUT_BUFFER_TIME
 

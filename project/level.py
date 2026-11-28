@@ -152,18 +152,18 @@ class Level:
         i = int((x - config.MAP_LEFT) // config.TILE_W) + 1
         return self.tiles[i][1] if i < len(self.tiles) else None
 
-    def find_landing(self, prev_x, prev_y, x, y, kinds=None):
+    def find_landing(self, prev_x, prev_y, x, y, kinds=None, ignore=None):
         # 위에서 윗면을 지나 내려온 발판 중 가장 높은 것 (경사가 있어 각 위치의 윗면과 비교)
-        # kinds가 있으면 그 종류 발판에만 착지 (피격 추락은 도로만)
+        # kinds가 있으면 그 종류 발판에만 착지 (피격 추락은 도로만), ignore = 아래 점프로 뚫고 있는 발판
         hits = [p for p in self.platforms
-                if (kinds is None or p.kind in kinds)
+                if (kinds is None or p.kind in kinds) and p is not ignore
                 and p.covers(x) and prev_y >= p.surface_y(prev_x) and p.surface_y(x) > y]
         return max(hits, key=lambda p: p.surface_y(x), default=None)
 
-    def find_ground(self, x, y):
-        # 발밑에 붙을 수 있는 발판 중 가장 높은 것
+    def find_ground(self, x, y, ignore=None):
+        # 발밑에 붙을 수 있는 발판 중 가장 높은 것 (ignore = 아래 점프로 뚫고 있는 발판)
         hits = [p for p in self.platforms
-                if p.covers(x) and abs(p.surface_y(x) - y) <= config.SNAP]
+                if p is not ignore and p.covers(x) and abs(p.surface_y(x) - y) <= config.SNAP]
         return max(hits, key=lambda p: p.surface_y(x), default=None)
 
     def get_bb(self):

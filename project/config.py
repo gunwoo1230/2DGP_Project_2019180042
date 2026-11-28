@@ -88,6 +88,7 @@ DIZZY_FX_DY = 20                        # 기절 별(dizzy-stars) 원점: 박스
 HIT_KNOCK_VX, HIT_KNOCK_VY = 120, 200   # 피격 때 뒤로 밀리는 가로 속도, 살짝 튀는 세로 속도 (px/s)
 HIT_INVINCIBLE, HIT_BLINK = 0.5, 0.1    # 피격 기절이 끝난 뒤 무적 시간, 그동안 깜빡이는 간격 (초)
 INPUT_BUFFER_TIME = 0.15                # 미리 누른 키를 기억하는 시간 (초)
+DROP_CLEAR = 8                          # 아래 점프: 뚫은 발판 윗면보다 이만큼 내려가면 다시 밟힘 (px)
 
 # 테이프
 TAPE_START, TAPE_MAX = 1, 5             # 생명
