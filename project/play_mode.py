@@ -180,6 +180,7 @@ def to_night():
     level.load(*new_map('night'))
     night.check_layout(level)
     camera.init(level.right)
+    night.spawn(level, box)
     box.reset()
     apply_zone()
 
@@ -245,6 +246,11 @@ def update_chase():
             to_boss()
     elif day.phase == 'boss':
         update_boss()
+    elif day.phase == 'night_lose':
+        # 밤 방해물에 걸림: 문구 뒤 처음부터 (1일째 낮)
+        day.timer += game_framework.frame_time
+        if day.timer >= config.NIGHT_LOSE_TIME:
+            restart('day')
     elif day.phase == 'boss_win':
         # 쓰러짐 -> +4시간 -> 다음 날 낮 맵 (생명·점수 이어짐)
         day.timer += game_framework.frame_time

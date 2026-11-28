@@ -1,7 +1,7 @@
 # 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지(+ 점수 오를 때 "+10분"), 원고지 팁, 테이프 생명 칸(맨 위)
 import math
 
-from pico2d import load_image
+from pico2d import load_font, load_image
 from sdl2 import SDL_SetTextureColorMod
 
 import camera
@@ -144,6 +144,7 @@ class Hud:
         self.plus = load_image('resource/ui_plus10m.png')   # 점수가 오를 때 "+10분"
         self.last_tile = day.best_tile      # 점수(최고 도달 타일)가 오른 걸 알아채려고 기억
         self.pop_time = config.SCORE_POP_TIME     # "+10분" 나타난 뒤 지난 시간 (다 지나면 안 그림)
+        self.text_font = None   # 밤 패배·밤 끝 문구 글꼴 (처음 쓸 때 불러옴)
 
     def update(self):
         self.full_time = max(self.full_time - game_framework.frame_time, 0)
@@ -164,6 +165,7 @@ class Hud:
         self.draw_score_pop()
         self.draw_tip()
         self.draw_lives()
+        self.draw_night_text()
 
     def get_bb(self):
         pass
@@ -247,6 +249,15 @@ class Hud:
         tip_key = TIP_LISTS[self.zone][self.tip_index]
         count = int(self.tip_time / config.TIP_CHAR_TIME)      # 지금까지 써진 글자 수
         font_data.draw_tip(self.font, font_data.TIPS[tip_key], config.UI_TIP_X, config.UI_TIP_Y, count=count)
+
+    def draw_night_text(self):
+        # 밤 패배 문구 (그림 칸 가운데, 글자만)
+        if day.phase != 'night_lose':
+            return
+        if self.text_font is None:
+            self.text_font = load_font(config.FONT_PATH, config.NIGHT_TEXT_SIZE)
+        font_data.draw_text_center(self.text_font, day.lose_text, config.SCREEN_W / 2, config.NIGHT_TEXT_Y,
+                                   config.NIGHT_TEXT_COLOR, config.NIGHT_TEXT_SHADOW, config.NIGHT_TEXT_SHADOW_DY)
 
     def draw_lives(self):
         # 밤에는 숨김 (생명 수는 이어짐), 가득 참 깜빡임 중에는 FULL_BLINK마다 5칸을 함께 숨김

@@ -2,6 +2,9 @@
 # font_sheet.png : Gaegu Bold 손글씨를 미리 그려 둔 이미지 (글자색 연필색, 배경 투명)
 # 좌표는 모두 pico2d 기준 (left, bottom, w, h) — 이미지 왼쪽 아래가 (0, 0)
 # 글자는 화면 크기 그대로(1배) 그려져 있음 → 배율 없이 그리면 됨
+import ctypes
+
+from sdl2.sdlttf import TTF_SizeUTF8
 
 TITLE_RECT = (6, 252, 686, 96)          # '박스야, 도망쳐!' (타이틀 화면용 큰 글씨)
 
@@ -67,6 +70,16 @@ TIP_LIST = {
     'day':  ['move', 'jump', 'pick'],      # 점프맵 (낮·밤)
     'boss': ['move', 'jump', 'attack'],    # 보스전
 }
+
+
+def draw_text_center(font, text, x, y, color, shadow=None, shadow_dy=0):
+    """TTF 글꼴(load_font)로 text 를 (x, y) 가운데에, shadow 색이 있으면 shadow_dy 아래에 그림자 먼저"""
+    w, h = ctypes.c_int(), ctypes.c_int()
+    TTF_SizeUTF8(font.font, text.encode('utf-8'), ctypes.byref(w), ctypes.byref(h))
+    left = x - w.value / 2
+    if shadow is not None:
+        font.draw(left, y - shadow_dy, text, shadow)
+    font.draw(left, y, text, color)
 
 
 def _draw(sheet, rect, x, y):

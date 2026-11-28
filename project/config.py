@@ -190,6 +190,7 @@ DUMMY_HIT_TIME, DUMMY_SHAKE = 0.15, 4   # 초, px
 DUMMY_FONT_SIZE, DUMMY_TEXT_GAP = 32, 24    # 맞은 횟수 글자 크기, 머리 위 간격
 
 # 그림일기 화면
+FONT_PATH = 'resource/font/Gaegu-Bold.ttf'     # 손글씨 글꼴 (TTF로 그리는 글자)
 UI_LIFE_X, UI_LIFE_GAP, UI_LIFE_Y = 688, 56, 160       # 생명 칸 (바닥 띠 가운데, 5칸 가운데 x 800)
 UI_LIFE_EMPTY_ALPHA = 0.25              # 빈 생명 칸 불투명도
 UI_HEADER_Y, UI_NOW_X = 856, 868                        # 위쪽 칸 글자 높이, 지금 칸 가운데
@@ -205,6 +206,23 @@ MARKER_ARROW_GAP = 4                    # 화살표와 모자 사이 (px)
 MARKER_BLINK_DIST, MARKER_BLINK_TIME = 200, 0.15    # 이 거리 이하면 깜빡임, 깜빡이는 간격(초)
 FRAME_STRIP_W = 27                    # 테두리 덮개 폭
 FRAME_STRIP_BOTTOM, FRAME_STRIP_TOP = 100, 820      # 테두리 덮개 위아래
+# 밤 방해물 (단색 사각형, 색 = (r, g, b, 알파 0 ~ 1)), 걸리면 바로 게임 오버
+DRUNK_SPEED, DRUNK_TURN_PAUSE = 120, 0.5    # 취객 배회 속도 (px/s, 박스 걷기 310보다 느림), 끝에서 멈추는 시간 (초)
+DRUNK_BB_W, DRUNK_BB_H = 70, 170        # 취객 몸 (발 = 도로): 머리 380 > 도로 점프 발 최고 320 -> 넘을 수 없음
+DRUNK_COLOR = (150, 80, 200, 1.0)       # 보라
+CAT_W, CAT_H = 50, 40                   # 고양이 사각형 (창틀 윗면에 앉음)
+CAT_RANGE = 140                         # 고양이 가운데에서 박스 가까운 쪽 끝까지 이 안 + 2층이면 덮침 (창틀 90 + 사이 50)
+CAT_COLOR = (240, 140, 40, 1.0)         # 주황
+DRONE_W, DRONE_H = 70, 30               # 드론 사각형
+DRONE_HEIGHT = 200                      # 드론 아랫변 = 그 자리 지붕 윗면 + 이 값 (11/28 260 -> 200: 그림 칸 위 810 안, 점프 몸 윗변 746보다 높음)
+DRONE_LIGHT_W = 200                     # 불빛 사각형 폭 (드론 아랫변 ~ 지붕)
+DRONE_COLOR = (70, 70, 78, 1.0)         # 진회색
+DRONE_LIGHT_COLOR = (255, 236, 110, 0.35)   # 반투명 노랑
+NIGHT_LOSE_TIME = 1.5                   # 패배 문구 (초) 뒤 처음부터
+NIGHT_TEXT_SIZE = 72                    # 패배·밤 끝 문구 글자 크기 (Gaegu Bold)
+NIGHT_TEXT_COLOR = (252, 248, 232)      # 문구 글자 색 (종이색), 그림자는 아래
+NIGHT_TEXT_SHADOW, NIGHT_TEXT_SHADOW_DY = (40, 40, 64), 4
+NIGHT_TEXT_Y = 460                      # 문구 가운데 높이 (그림 칸 가운데)
 # 밤 화면 (그림 없이 코드로 그리는 반투명 사각형, 색 = (r, g, b, 알파 0 ~ 1))
 NIGHT_TINT = (20, 24, 60, 0.55)         # 어두운 판: 그림 칸 전체, 배경·건물 위 / 불 켜진 창문·방해물·박스 아래
 NIGHT_SILL_TINT = (110, 110, 150)       # 밤 창틀 색 곱 (불 켜진 창문 위에 다시 그리는 창틀을 어둡게)

@@ -487,6 +487,7 @@ class Box:
         self.fixed_stun = None  # 보스 공격에 맞은 뒤 멈춤 시간 (None이면 떨어진 높이로)
         self.pull_vx = 0.0      # 쓰레받기 끌어당김 (보스가 매 프레임 정함, update에서 쓰고 지움)
         self.down_held = False  # ↓ 눌림
+        self.frozen = False     # 밤 패배: 그 자리·그 그림에서 멈춤 (update·입력 없음)
         self.drop_ignore = None     # 아래 점프로 뚫고 내려가는 중인 발판 (착지·발밑 검사에서 뺌)
         self.clear_puddle()
         self.clear_input()
@@ -514,6 +515,7 @@ class Box:
         self.near_tape = None
         self.slam_cooldown = 0.0
         self.drop_ignore = None
+        self.frozen = False
         self.clear_hit()
         self.clear_puddle()
         self.clear_input()
@@ -568,6 +570,11 @@ class Box:
         self.clear_puddle()
         self.state_machine.reset(Walk if self.dir != 0 else Idle)
 
+    def freeze(self):
+        # 밤 방해물에 걸림: 상태를 바꾸지 않고 지금 그림 그대로 멈춤 (reset까지)
+        self.frozen = True
+        self.vx, self.vy = 0.0, 0.0
+
     def catch(self):
         # 어느 상태에서든 바로 잡힘 (회복 중 도는 별은 스스로 지워짐)
         self.clear_hit()
@@ -609,6 +616,8 @@ class Box:
         self.state_machine.reset(Jump)
 
     def update(self):
+        if self.frozen:
+            return
         self.slam_cooldown = max(self.slam_cooldown - game_framework.frame_time, 0)
         self.invincible = max(self.invincible - game_framework.frame_time, 0)
         self.update_puddle()
@@ -769,6 +778,8 @@ class Box:
             self.update_dir(event)
         elif event.key == SDLK_DOWN:
             self.down_held = event.type == SDL_KEYDOWN
+        if self.frozen:
+            return      # 멈춘 동안은 눌림만 기록
         self.remember_input(event)
         if event.type == SDL_KEYDOWN and event.key == SDLK_SPACE and self.down_held and self.can_drop():
             self.state_machine.handle_event(('DROP', None))     # ↓ + Space: 보통 점프 대신 아래 점프
