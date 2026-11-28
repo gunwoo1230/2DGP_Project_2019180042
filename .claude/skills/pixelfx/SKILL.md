@@ -94,9 +94,10 @@ game_world.add_object(FxPlayer('heavy-landing', box.x, box.y, scale=config.LANDI
   | `puddle-ripples` | `water/ripples`, shrink 2, blue (loop) | `update_ripples`: follows the box while `in_puddle`, drawn under the box (`layer=LAYER_ITEM`) |
   | `feather-burst` | `holy/feather-burst`, shrink 2, pigeon greys | dashing pigeon hits (`hit()` returned True) |
   | `window-hit` | `impacts/blunt-hit`, shrink 2 | open window hits; boss attack hits the box; `hud.lose_life` (screen, scale 2) |
-  | `sweep-dust` | `melee/spear-sweep`, shrink 2, dirt palette + tint | `project/boss.py` sweep attack |
-  | `slam-impact` | `impacts/ground-slam`, shrink 2, dirt palette + tint | boss slam strike |
-  | `shockwave` | custom `impacts/dust-wave` (loop) | `Shockwave` body, moved by the game |
+  | `sweep-dust` | custom `melee/boss-sweep` (no shrink, `--tint '#d9c9ac' --tint-k 0.5`): a gust bursting up in front of the body and curling over the head to the back, covering `SWEEP_ZONES` | boss sweep attack, at the boss's feet (`flip` when facing left) |
+  | `slam-impact` | custom `impacts/boss-slam` (same tint): dust column covering `SLAM_ZONE` | boss slam strike, at the strike spot |
+  | `slam-gust` | custom `impacts/boss-gust` (same tint): low wind racing one way along the floor, `SLAM_WIND_H` high | slam strike, played twice (one flipped) from the strike spot |
+  | `slam-gust-left` / `slam-gust-right` | custom `impacts/boss-gust-wall` with `--opts '{"w":190,"h":140,"wall":-1}'` / `'{"w":40,"h":105,"wall":1}'` (same tint) | slam strike, at the left edges of `SLAM_WIND_WALLS` |
   | `pull-dust` | custom `impacts/pull-dust` (loop) | in front of the dustpan mouth while it pulls |
   | `boss-hit` | `impacts/crit-hit`, shrink 2, gold | box body slam lands on the boss (`box.py`) |
   | `boss-angry` | custom `status/boss-rage` (loop, `--no-actor`, rage without body/eyes/floor), `{"light": 0.4}` | boss `angry` at `ROAD_Y + BOSS_ANGRY_FX_DY` (removed when it ends) |

@@ -1,6 +1,9 @@
 # 보스 환경미화원: 등장 -> 숨 고르기 -> (걷기) -> 패턴(예고 -> 공격 -> 빈틈) 반복, 체력 8, 4 이하에서 화남 -> 2페이즈
-# 패턴: 쓸기(뒤로 물러나 피함, 11/27), 쓰레받기(끌어당김, 반대쪽으로 걸어 버팀), 내려찍기(충격파를 점프로 넘음)
-# 공격 판정은 AttackZone·Dustpan·Shockwave ('box:attack' 그룹), 몸은 'box:boss' (몸통박치기만 받음)
+# 패턴: 쓸기(아래에서 위로 휘둘러 바람이 머리 위로 넘어감, 앞 200px 밖으로 물러나 피함),
+#       내려찍기(찍는 순간 바람이 바닥 전체를 덮고 무대 양끝에서 솟구침, 점프로 넘고 끝에 붙지 않음),
+#       쓰레받기(11/28: 판정 없이 먼 박스를 끌어당김 -> 가까워지면 바로 쓸기·내려찍기, 빈틈 없음)
+# 공격 판정은 AttackZone 여러 개 ('box:attack' 그룹, 범위는 config SWEEP_ZONES·SLAM_*), 몸은 'box:boss' (몸통박치기만 받음)
+# 예고 동안 공격 판정이 생길 자리를 DangerZone(빨간 빗금)으로 보여 줌, 보스 테두리 빛과 같이 깜빡임
 import json
 import math
 import os
@@ -129,8 +132,9 @@ class Boss:
         self.stagger = 0.0      # 휘청 남은 시간 (그림만)
         self.history = []       # 최근 패턴 (같은 패턴 3번 연속 막기)
         self.after_walk = None  # 걷기가 끝나면 쓸 패턴
-        self.zone = None        # 지금 켜진 AttackZone
-        self.pan = None         # 놓은 쓰레받기
+        self.zones = []         # 지금 켜진 AttackZone들 (쓸기)
+        self.danger = None      # 예고 중 위험 범위 표시
+        self.pull_fx = None     # 쓰레받기 끌어당김 먼지 (반복)
         self.slam_count = 0     # 이번 내려찍기에서 찍은 횟수
         self.hit_count = 0      # 맞은 횟수 (체력바 깜빡임)
         self.angry_fx = None    # 화남 효과 (반복)
@@ -225,6 +229,8 @@ class Boss:
                 weights.pop(self.history[-1], None)
             names = list(weights)
             name = random.choices(names, weights=[weights[n] for n in names])[0]
+        if name == 'dustpan' and near:
+            name = random.choice(config.PULL_NEXT)      # 가까우면 끌어당길 필요 없음 (디버그 고정일 때)
         self.history = (self.history + [name])[-2:]
         if name == 'sweep' and not near:
             self.after_walk = name
@@ -238,6 +244,24 @@ class Boss:
         self.face_box()
         self.slam_count = 0
         self.enter_step('tele')
+        rects = self.danger_rects()
+        if rects:
+            self.danger = DangerZone(rects, self)
+            game_world.objects[game_world.LAYER_ITEM].insert(0, self.danger)    # 보스·박스보다 먼저 (뒤에) 그림
+
+    def danger_rects(self):
+        # 예고 동안 보여 줄 위험 범위 = 이번 공격이 만들 판정 전부 (월드 좌표 (왼, 아래, 오른, 위))
+        if self.state == 'sweep':
+            return self.sweep_rects()
+        if self.state == 'slam':
+            return self.slam_rects()
+        return []
+
+    def zone_rect(self, zone):
+        # (뒤쪽 x, 앞쪽 x, 아래, 위) -> 월드 좌표 사각형 (보는 쪽에 맞춰 뒤집음)
+        x0, x1, b, t = zone
+        a, c = self.front(x0), self.front(x1)
+        return min(a, c), config.ROAD_Y + b, max(a, c), config.ROAD_Y + t
 
     def enter_step(self, step):
         self.step = step
@@ -251,57 +275,78 @@ class Boss:
             self.end_step()
 
     def end_step(self):
+        if self.step == 'tele':
+            self.drop_danger()
+        state = self.state
         getattr(self, f'{self.state}_{self.step}_end', lambda: None)()
+        if self.state != state:
+            return      # 단계 끝에서 다른 패턴으로 넘어감 (쓰레받기 -> 쓸기·내려찍기)
         i = STEPS.index(self.step)
         if i + 1 < len(STEPS):
             self.enter_step(STEPS[i + 1])
         else:
             self.set_state('idle')
 
-    # 쓸기: 공격 동안 몸 앞쪽 바닥 판정
+    # 쓸기: 공격 동안 'ㄱ'자 판정 (몸 앞 높은 기둥 + 머리 위를 넘는 띠)
+    def sweep_rects(self):
+        return [self.zone_rect(z) for z in config.SWEEP_ZONES]
+
     def sweep_active(self):
-        near = self.front(config.BOSS_BB_W / 2)
-        far = self.front(config.BOSS_BB_W / 2 + config.SWEEP_RANGE)
-        self.zone = AttackZone(min(near, far), config.ROAD_Y, max(near, far), config.ROAD_Y + config.SWEEP_H,
-                               self.x, config.BOSS_KNOCK_VX)
-        game_world.add_object(self.zone, game_world.LAYER_ITEM)
-        game_world.add_collision_pair('box:attack', None, self.zone)
-        spawn_fx('sweep-dust', self.front(config.SWEEP_FX_DX), config.ROAD_Y, flip=self.face < 0)
+        for rect in self.sweep_rects():
+            zone = AttackZone(*rect, self.x, config.BOSS_KNOCK_VX)
+            self.zones.append(zone)
+            game_world.add_object(zone, game_world.LAYER_ITEM)
+            game_world.add_collision_pair('box:attack', None, zone)
+        spawn_fx('sweep-dust', self.x, config.ROAD_Y, flip=self.face < 0)     # 'ㄱ'자 판정을 덮는 바람 (custom melee/boss-sweep)
 
     def sweep_active_end(self):
         self.drop_zone()
 
-    # 쓰레받기: 예고에 놓고, 공격 동안 박스를 끌어당김, 박스가 닿으면 공격 끝
-    def dustpan_tele(self):
-        x = min(max(self.front(config.DUSTPAN_OFFSET), config.PLAY_LEFT + config.DUSTPAN_W),
-                config.BOSS_STAGE_RIGHT - config.DUSTPAN_W)
-        self.pan = Dustpan(x, self.face, self)
-        game_world.add_object(self.pan, game_world.LAYER_ITEM)
-        game_world.add_collision_pair('box:attack', None, self.pan)
-
+    # 쓰레받기: 판정 없이 박스를 끌어당기기만 함 -> 가까워지거나 시간이 다 되면 바로 쓸기·내려찍기 (빈틈 없음)
     def dustpan_active(self):
-        self.pan.armed = True
         # 쓰레받기 입구 앞에서 먼지가 입구 쪽으로 빨려 들어감 (그림에는 빨아들이는 느낌이 없음)
-        mouth = self.pan.x + self.pan.face * (config.DUSTPAN_W / 2 + config.PULL_FX_DX)
-        self.pan.pull_fx = spawn_fx('pull-dust', mouth, config.ROAD_Y, flip=self.pan.face > 0,
-                                    layer=game_world.LAYER_ITEM)
+        self.pull_fx = spawn_fx('pull-dust', self.front(config.PULL_FX_DX), config.ROAD_Y, flip=self.face > 0,
+                                layer=game_world.LAYER_ITEM)
 
     def dustpan_active_do(self):
-        # 박스가 쓰레받기 쪽으로 끌림 (박스 update가 씀), 담기면 바로 빈틈으로
-        if self.pan.caught:
+        # 박스가 쓰레받기 쪽으로 끌림 (박스 update가 씀)
+        if self.dist() <= config.PULL_STOP_DIST:
             self.end_step()
             return
-        self.box.pull_vx = math.copysign(self.p('PULL_SPEED'), self.pan.x - self.box.x)
+        target = self.front(config.DUSTPAN_OFFSET)
+        self.box.pull_vx = math.copysign(self.p('PULL_SPEED'), target - self.box.x)
 
     def dustpan_active_end(self):
-        self.pan.armed = False
-        self.pan.stop_fx()
+        self.stop_pull()
+        name = random.choice(config.PULL_NEXT)
+        self.history = (self.history + [name])[-2:]
+        if name == 'sweep' and self.dist() > config.BOSS_NEAR:
+            self.after_walk = name      # 다 끌려오지 않았으면 쓸기는 걸어가서 (choose와 같음)
+            self.set_state('walk')
+        else:
+            self.start(name)
+
+    def stop_pull(self):
+        if self.pull_fx is not None and self.pull_fx in game_world.objects[game_world.LAYER_ITEM]:
+            game_world.remove_object(self.pull_fx)
+        self.pull_fx = None
         self.box.pull_vx = 0.0
 
-    def dustpan_recover_end(self):
-        self.drop_pan()
+    # 내려찍기: 찍는 순간(공격 마지막 장) 찍은 자리 + 바닥을 덮는 바람 + 무대 양끝 솟구침, 2페이즈는 REPEAT_GAP 뒤 한 번 더
+    def slam_rects(self):
+        # 겹치지 않게 나눔: 찍은 자리, 양끝 솟구침, 그 사이 바닥 띠
+        l, b, r, t = self.zone_rect(config.SLAM_ZONE)
+        walls = [(x0, config.ROAD_Y, x1, config.ROAD_Y + h) for x0, x1, h in config.SLAM_WIND_WALLS]
+        left_end = walls[0][2]          # 왼쪽 솟구침 오른쪽 끝
+        right_start = walls[1][0]       # 오른쪽 솟구침 왼쪽 끝
+        band = config.ROAD_Y + config.SLAM_WIND_H
+        rects = [(l, b, r, t)] + walls
+        for x0, x1 in ((left_end, l), (r, right_start)):
+            x0, x1 = max(x0, left_end), min(x1, right_start)
+            if x1 > x0:
+                rects.append((x0, config.ROAD_Y, x1, band))
+        return rects
 
-    # 내려찍기: 찍는 순간(공격 마지막 장) 그 자리 판정 + 양옆 충격파, 2페이즈는 REPEAT_GAP 뒤 한 번 더
     def slam_strike_time(self):
         # 공격 단계 안에서 처음 찍는 순간 = 공격 장 중 마지막 장이 시작될 때
         fr = Sheet.step_frames('slam', 'active')
@@ -316,18 +361,20 @@ class Boss:
 
     def strike(self):
         self.slam_count += 1
-        x = self.front(config.SLAM_BOSS_OFFSET)
-        r = config.SLAM_BOSS_HIT_R
-        zone = AttackZone(x - r, config.ROAD_Y, x + r, config.ROAD_Y + config.WAVE_H * 2, self.x,
-                          config.BOSS_KNOCK_VX, life=config.SLAM_HIT_TIME)
-        game_world.add_object(zone, game_world.LAYER_ITEM)
-        game_world.add_collision_pair('box:attack', None, zone)
-        for d in (-1, 1):
-            wave = Shockwave(x, d)
-            game_world.add_object(wave, game_world.LAYER_ITEM)
-            game_world.add_collision_pair('box:attack', None, wave)
+        l, _, r, _ = self.zone_rect(config.SLAM_ZONE)
+        x = (l + r) / 2
+        for rect in self.slam_rects():
+            zone = AttackZone(*rect, self.x, config.BOSS_KNOCK_VX, life=config.SLAM_HIT_TIME)
+            game_world.add_object(zone, game_world.LAYER_ITEM)
+            game_world.add_collision_pair('box:attack', None, zone)
         camera.shake(*config.SLAM_BOSS_SHAKE)
+        # 효과도 판정 모양 그대로: 찍은 자리 먼지 기둥, 양쪽 바닥 바람, 무대 양끝 솟구침 (custom impacts/boss-*)
         spawn_fx('slam-impact', x, config.ROAD_Y)
+        spawn_fx('slam-gust', x, config.ROAD_Y)
+        spawn_fx('slam-gust', x, config.ROAD_Y, flip=True)
+        (lx, _, _), (rx, _, _) = config.SLAM_WIND_WALLS
+        spawn_fx('slam-gust-left', lx, config.ROAD_Y)
+        spawn_fx('slam-gust-right', rx, config.ROAD_Y)
 
     # ---------- 맞음·쓰러짐 ----------
     def take_hit(self):
@@ -364,27 +411,24 @@ class Boss:
         self.set_state('wait')
 
     def drop_zone(self):
-        if self.zone is not None and self.zone in game_world.objects[game_world.LAYER_ITEM]:
-            game_world.remove_object(self.zone)
-        self.zone = None
+        for zone in self.zones:
+            if zone in game_world.objects[game_world.LAYER_ITEM]:
+                game_world.remove_object(zone)
+        self.zones = []
 
-    def drop_pan(self):
-        if self.pan is not None:
-            self.pan.stop_fx()
-            if self.pan in game_world.objects[game_world.LAYER_ITEM]:
-                game_world.remove_object(self.pan)
-        self.pan = None
+    def drop_danger(self):
+        if self.danger is not None and self.danger in game_world.objects[game_world.LAYER_ITEM]:
+            game_world.remove_object(self.danger)
+        self.danger = None
 
     def clear_attacks(self):
         self.drop_angry_fx()
         self.drop_zone()
-        self.drop_pan()
+        self.drop_danger()
+        self.stop_pull()
         for obj in game_world.objects[game_world.LAYER_ITEM][:]:
-            if isinstance(obj, Shockwave):
-                obj.remove()
-            elif isinstance(obj, AttackZone):
+            if isinstance(obj, AttackZone):
                 game_world.remove_object(obj)
-        self.box.pull_vx = 0.0
 
     # ---------- 그림 ----------
     def step_frame(self):
@@ -503,76 +547,43 @@ class AttackZone:
         pass
 
 
-class Dustpan:
-    # 쓰레받기 판정 (입구가 박스 쪽), 공격 단계(armed)에만 판정, 박스가 닿으면 담김
-    # 그림은 따로 없음: 보스 그림이 발 앞에 쓰레받기를 놓음 (DUSTPAN_OFFSET = 그 자리)
-    def __init__(self, x, face, boss):
-        self.x = x
-        self.face = face        # 입구 방향 (보스가 보는 쪽)
+class DangerZone:
+    # 예고 중 위험 범위: 빨간 빗금 (resource/ui_danger_hatch.png), 보스 테두리 빛과 같이 깜빡임
+    hatch = None
+
+    def __init__(self, rects, boss):
+        if DangerZone.hatch is None:
+            DangerZone.hatch = load_image('resource/ui_danger_hatch.png')
+        self.rects = rects      # 월드 좌표 (왼, 아래, 오른, 위)
         self.boss = boss
-        self.from_x = boss.x
-        self.knock_vx = config.PAN_KNOCK_VX
-        self.armed = False
-        self.caught = False
-        self.pull_fx = None
 
     def update(self):
         pass
 
-    def draw(self):
-        pass
-
-    def get_bb(self):
-        hw = config.DUSTPAN_W / 2
-        return self.x - hw, config.ROAD_Y, self.x + hw, config.ROAD_Y + config.DUSTPAN_H
-
-    def on_hit_box(self):
-        self.caught = True
-
-    def stop_fx(self):
-        if self.pull_fx is not None and self.pull_fx in game_world.objects[game_world.LAYER_ITEM]:
-            game_world.remove_object(self.pull_fx)
-        self.pull_fx = None
-
-    def handle_collision(self, group, other):
-        pass
-
-
-class Shockwave:
-    # 찍은 자리에서 바닥을 따라 한쪽으로 가는 충격파, 무대 끝에서 사라짐
-    def __init__(self, x, direction):
-        self.x = x
-        self.dir = direction
-        self.from_x = x - direction     # 진행 방향으로 튕김
-        self.knock_vx = config.BOSS_KNOCK_VX
-        self.armed = True
-        self.fx = spawn_fx('shockwave', x, config.ROAD_Y, flip=direction < 0, layer=game_world.LAYER_ITEM)
-
-    def update(self):
-        self.x += self.dir * config.WAVE_SPEED * game_framework.frame_time
-        if self.fx is not None:
-            self.fx.x = self.x
-        if self.x < config.PLAY_LEFT - config.WAVE_W or self.x > config.BOSS_STAGE_RIGHT + config.WAVE_W:
-            self.remove()
-
-    def remove(self):
-        if self.fx is not None and self.fx in game_world.objects[game_world.LAYER_ITEM]:
-            game_world.remove_object(self.fx)
-        if self in game_world.objects[game_world.LAYER_ITEM]:
-            game_world.remove_object(self)
+    def alpha(self):
+        lo, hi = config.DANGER_ALPHA
+        return lo + (hi - lo) * min(self.boss.tele_glow() / config.BOSS_TELE_GLOW[1], 1)
 
     def draw(self):
-        if self.fx is None:     # 효과가 아직 없으면 임시 흙덩이
-            parts.image('park_tint').opacify(0.8)
-            l, b, r, t = self.get_bb()
-            parts.image('park_tint').draw(camera.to_screen(self.x), (b + t) / 2, r - l, t - b)
-            parts.image('park_tint').opacify(1)
+        # 빗금만 (테두리 없음): 타일을 화면 격자(타일 크기 간격)에 맞춰 깔아 붙어 있는 범위끼리 무늬가 이어짐
+        h = DangerZone.hatch
+        h.opacify(self.alpha())
+        for l, b, r, t in self.rects:
+            l, r = round(camera.to_screen(l)), round(camera.to_screen(r))
+            b, t = round(b), round(t)
+            gy = b - b % h.h
+            while gy < t:
+                y0, y1 = max(b, gy), min(t, gy + h.h)
+                gx = l - l % h.w
+                while gx < r:
+                    x0, x1 = max(l, gx), min(r, gx + h.w)
+                    # 타일에서 범위와 겹치는 부분만 (그림 왼쪽 아래 기준)
+                    h.clip_draw(x0 - gx, y0 - gy, x1 - x0, y1 - y0, (x0 + x1) / 2, (y0 + y1) / 2)
+                    gx += h.w
+                gy += h.h
+        h.opacify(1)
 
     def get_bb(self):
-        hw = config.WAVE_W / 2
-        return self.x - hw, config.ROAD_Y, self.x + hw, config.ROAD_Y + config.WAVE_H
-
-    def on_hit_box(self):
         pass
 
     def handle_collision(self, group, other):
