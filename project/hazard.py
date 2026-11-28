@@ -148,14 +148,13 @@ class PigeonSpawner:
 
 class Pigeon:
     # 앞쪽 지붕에 앉아 있다가 박스가 다가오면 "!" -> 왼쪽으로 낮게 돌진 (높이 고정, 박스를 따라가지 않음)
-    def __init__(self, x, seat_y, box, spawner, ready=None):
+    def __init__(self, x, seat_y, box, spawner):
         self.x = x                  # 가운데 월드 x
         self.seat_y = seat_y        # 앉은 지붕 높이 (그림 아랫변)
         self.y = seat_y + config.PIGEON_H / 2   # 충돌 박스 가운데
         self.box = box
         self.spawner = spawner
         self.state = 'sit'          # 'sit' 앉아 기다림 -> 'alert' "!" -> 'dash' 돌진 (이때만 박스를 맞춤)
-        self.ready = ready          # 있으면 거리 대신 이 조건이 참일 때 "!" (데모 맵)
         self.time = 0.0
 
     def update(self):
@@ -164,11 +163,8 @@ class Pigeon:
         if self.state == 'sit':
             # 박스가 지붕 층(3층, 발이 ROOF_Y 이상)에 있고 PIGEON_ALERT_DX 안으로 다가오면 (지나쳤어도) "!"
             # 도로·창틀 층에서는 계속 앉아 있음, "!" 뒤에는 박스가 내려가도 끝까지 돌진
-            if self.ready is not None:
-                alert = self.ready()
-            else:
-                on_roof_floor = self.box.y >= config.ROOF_Y - 1
-                alert = on_roof_floor and self.x - self.box.x <= config.PIGEON_ALERT_DX
+            on_roof_floor = self.box.y >= config.ROOF_Y - 1
+            alert = on_roof_floor and self.x - self.box.x <= config.PIGEON_ALERT_DX
             if alert:
                 self.state = 'alert'
                 self.time = 0.0
@@ -184,8 +180,7 @@ class Pigeon:
 
     def finish(self):
         game_world.remove_object(self)
-        if self.spawner is not None:    # 데모용으로 미리 앉힌 비둘기는 부른 쪽이 없음
-            self.spawner.attack_done()
+        self.spawner.attack_done()
 
     def draw(self):
         if not camera.visible(self.x):

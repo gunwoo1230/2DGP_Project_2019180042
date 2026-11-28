@@ -25,9 +25,9 @@ class Guard:
         self.enabled = True     # 디버그로 끌 수 있음
         self.reset()
 
-    def reset(self, gap=config.GUARD_START_GAP, speed=config.GUARD_SPEED):
-        self.x = config.BOX_START_X - gap   # 발 가운데, 화면 왼쪽 밖에서 시작 (데모 맵은 더 멀리)
-        self.speed = speed      # 데모 맵은 따로 (추락 기절 뒤 빨라짐)
+    def reset(self):
+        self.x = config.BOX_START_X - config.GUARD_START_GAP   # 발 가운데, 화면 왼쪽 밖에서 시작
+        self.speed = config.GUARD_SPEED
         self.wait_time = config.GUARD_START_DELAY
         self.frame = 0.0
 

@@ -22,7 +22,6 @@ CHUNK_LEVELS = (20, 40)                 # 건물 수가 이 값보다 작으면 
 CLIMB_TILES = ('pipe', 'pole')          # 조각의 climb 자리에 들어갈 타일 (같은 확률로 고름)
 FIXED_SEED = None                       # 숫자를 넣으면 항상 그 시드로 맵을 만듦 (시험용)
 MINUTES_PER_TILE = 10                   # 건물 1칸 = 10분
-DEMO_END_MARGIN = 2                     # 데모 맵: 박스가 맵 오른쪽 벽에서 이 안으로 오면 해가 끝에 닿음 (px)
 SUN_LEFT_X, SUN_RIGHT_X, SUN_Y = 80, 1520, 770     # 해 일직선 길 (화면 좌표, 플레이 칸 맨 위)
 SUN_SCALE = 0.7                         # 해 그리기 배율
 CLOUD_DRIFT = 10                        # 구름이 스스로 왼쪽으로 흐르는 속도 (px/s)
@@ -51,8 +50,6 @@ LINE_FROM = ('basic', 'pipe', 'accel', 'gap', 'pole')   # 빨랫줄이 시작될
 LINE_TO = ('basic', 'pipe', 'accel')    # 빨랫줄이 이어질 수 있는 다음 타일 (gap은 항상)
 HAZARD_CHANCE = (0.2, 0.35, 0.5)        # 건물 한 채에 방해 요소가 나올 확률 (쉬움·보통·어려움 구간)
 HAZARD_FREE = 2                         # 첫 건물 몇 채는 방해 요소 없음 (비둘기도)
-DEMO_HAZARDS = True                     # 데모용: 모든 건물에 물웅덩이 + 살아 있는 창문, 비둘기는 PIGEON_EVERY채마다 지붕에 미리 앉음 (False면 위 확률 규칙)
-PIGEON_EVERY = 2                        # 데모용 비둘기 간격 (건물 수)
 PUDDLE_W, PUDDLE_H = 140, 18            # 물웅덩이 크기 (도로 윗면에 걸침)
 PUDDLE_EDGE = 20                        # 물웅덩이를 타일 양쪽 끝에서 이만큼 안쪽에
 PUDDLE_RISE = 6                         # 물웅덩이가 도로 윗면 위로 올라오는 높이 (나머지는 아래로)
@@ -117,12 +114,6 @@ LANDING_FX_SCALE = 2                    # 그리기 배율 (픽셀 1칸 = 화면
 # 경비원 (그림 크기는 resource/parts/guard.json)
 GUARD_RUN_FRAME_TIME = 0.1              # 달리기 한 장 시간 (초), 달리는 속도에 맞춰 조정
 GUARD_START_GAP = 600                   # 시작할 때 박스와의 거리
-# 데모 맵 경비원: 잡지 않음, 틈 추락(DEMO_LAYOUT 'pit') 전에는 화면 밖(모자만), 추락 기절 동안 따라붙어 마지막 칸에서 등장
-DEMO_GUARD_SPEED = 300                  # 데모 맵 경비원 속도 (px/s), 등장 시점은 이 값으로 조정
-DEMO_GUARD_BOOST = 1.3                  # 틈 추락 기절이 끝난 뒤 속도 배율
-DEMO_GUARD_HIDE_GAP = 2000              # 틈 추락 전에는 박스 뒤로 이보다 가까이 오지 않음 (화면 밖, 모자 작게), 시작 거리도 이 값
-DEMO_GUARD_MIN_GAP = 150                # 박스 뒤로 이보다 가까이 오지 않음 (잡지 않음)
-DEMO_INTRO_TILES = 2                    # 데모 맵 소개 구간 칸 수 (start + basic), 늘리면 도로를 더 오래 달림
 GUARD_START_DELAY = 1                   # 출발 전 기다리는 시간 (초)
 GUARD_SPEED = 280                       # px/s
 CATCH_DIST = 90                         # 박스와의 가로 거리가 이 이하면 잡힘
