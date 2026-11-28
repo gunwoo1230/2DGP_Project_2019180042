@@ -159,4 +159,6 @@ class Drone:
         return self.x - half, self.light_bottom, self.x + half, self.y
 
     def handle_collision(self, group, other):
-        pass
+        # 불빛과 겹치고 발이 지붕 층 (공중이어도: 점프로 넘을 수 없음)
+        if judging() and floor_of(other.y) == 2:
+            lose(self, other)
