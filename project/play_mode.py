@@ -24,6 +24,8 @@ from tape import TapeItem
 
 boss = None             # 보스 무대의 환경미화원
 boss_ui = []            # 보스 체력바·+4시간 글자 (LAYER_UI, 다시 시작할 때 지움)
+ending = None           # 낮 끝 연출 단계: None(시작 전) -> 'walk' -> 'pan' -> 'enter' -> 'tired'
+end_center = 0.0        # 박스가 걸어가는 마지막 건물 가운데 x
 
 # 디버그: 지금 x에서 이 높이로 옮겨 떨어뜨림
 DROP_KEYS = {SDLK_1: config.ROAD_Y, SDLK_2: config.LEDGE_Y, SDLK_3: config.ROOF_Y}
@@ -141,6 +143,8 @@ def restart(kind=None, same_seed=False, keep=False):
     # keep: 다음 날 (생명·지난 날 점수·날짜 유지, 새 시드)
     if kind is None:
         kind = 'day' if level.names == BOSS_ARENA or map_kind == 'night' else map_kind
+    global ending
+    ending = None
     clear_boss()
     game_world.remove_layer(game_world.LAYER_ITEM)
     game_world.remove_layer(game_world.LAYER_FX)
@@ -160,6 +164,9 @@ def restart(kind=None, same_seed=False, keep=False):
 def to_boss():
     # 낮 끝 -> 보스 구간 (한 화면 공원 무대, 카메라 고정), 생명은 그대로 이어짐
     # 날아가는 중인 테이프 연출은 생명 칸에 들어가야 하므로 FX 레이어는 지우지 않음
+    global ending
+    ending = None
+    box.auto_walk(False)
     day.phase = 'boss'
     day.at_boss = True
     apply_zone()
@@ -224,7 +231,8 @@ def finish():
 def update():
     game_world.update()
     game_world.handle_collisions()
-    camera.follow(box.x)
+    if day.phase != 'day_end' or ending in (None, 'walk'):
+        camera.follow(box.x)    # 낮 끝 연출에서 카메라가 경비원 쪽으로 가면 박스를 따라가지 않음
     camera.update_shake(game_framework.frame_time)
     day.update(box.x, level)
     update_chase()
@@ -232,7 +240,7 @@ def update():
 
 def update_chase():
     # 가로 거리만 보고 잡힘 (지붕 위에서도), 잡히면 잠깐 멈춘 뒤 처음부터
-    # 낮 끝에는 경비원이 지친 모습을 잠깐 보여 준 뒤 보스 구간으로
+    # 낮 끝에는 박스가 떠나고 경비원이 지친 모습을 보여 준 뒤 보스 구간으로 (update_ending)
     if day.phase == 'chase' and guard.enabled and box.x - guard.x <= config.CATCH_DIST:
         day.phase = 'caught'
         day.timer = 0.0
@@ -242,9 +250,7 @@ def update_chase():
         if day.timer >= config.CAUGHT_TIME:
             restart()
     elif day.phase == 'day_end':
-        day.timer += game_framework.frame_time
-        if day.timer >= config.DAY_END_TIME:
-            to_boss()
+        update_ending()
     elif day.phase == 'boss':
         update_boss()
     elif day.phase == 'night_end':
@@ -265,6 +271,41 @@ def update_chase():
             add_boss_ui(WinText())
         if day.timer >= config.BOSS_DOWN_TIME + config.WIN_TEXT_TIME:
             to_night()
+
+
+def update_ending():
+    # 낮 끝 연출
+    # walk : 박스가 오른쪽으로 걸어 마지막 건물 가운데까지 (카메라는 박스를 따라감)
+    # pan  : 카메라가 경비원 쪽(왼쪽)으로, 박스는 계속 걸어 화면 밖으로
+    #        경비원이 화면 왼쪽 바로 밖에 오고 박스가 화면 오른쪽 밖으로 나가면 멈춤
+    # enter: 경비원이 달려 들어와 END_GUARD_STOP_X에서 멈춤
+    # tired: 지친 모습 -> 공원
+    global ending, end_center
+    if ending is None:
+        ending = 'walk'
+        tile, left = level.tiles[level.tile_index(box.x)]
+        x0, x1 = tile['walls'][0] if tile['walls'] else (0, config.TILE_W)
+        end_center = left + (x0 + x1) / 2
+        box.auto_walk(True)
+    if ending == 'walk':
+        if box.x >= end_center:
+            ending = 'pan'
+    elif ending == 'pan':
+        camera.x = max(camera.x - config.END_PAN_SPEED * game_framework.frame_time, 0.0)
+        box_out = camera.to_screen(box.x) > config.SCREEN_W + config.END_BOX_OUT
+        guard_near = camera.x <= guard.x + config.END_GUARD_ENTER_GAP
+        if (box_out and guard_near) or camera.x <= 0:
+            ending = 'enter'
+            box.auto_walk(False)    # 화면 밖, 맵 끝까지 걸어가지 않게
+    elif ending == 'enter':
+        if not guard.enabled:
+            to_boss()
+        elif camera.to_screen(guard.x) >= config.END_GUARD_STOP_X:
+            ending = 'tired'
+            guard.start_tired()
+    elif ending == 'tired':
+        if guard.tired_done():
+            to_boss()
 
 
 def update_boss():
@@ -340,5 +381,5 @@ def handle_events():
             restart('test' if map_kind == 'day' else 'day', same_seed=True)
         elif event.type == SDL_KEYDOWN and event.key in DROP_KEYS:
             box.drop_to(DROP_KEYS[event.key])
-        else:
-            box.handle_event(event)
+        elif day.phase != 'day_end':
+            box.handle_event(event)     # 낮 끝 연출 중에는 박스가 저절로 걸음

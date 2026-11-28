@@ -461,6 +461,12 @@ class Caught:
 GROUND_STATES = (Idle, Walk, Get)   # 발밑 검사를 하는 상태 (Slam은 돌아온 뒤 검사)
 
 
+class AutoKey:
+    # 코드가 만든 키 이벤트 (auto_walk)
+    def __init__(self, type, key):
+        self.type, self.key = type, key
+
+
 class Box:
     def __init__(self, hud, level):
         self.sheet = load_image(BOX_IMAGE)
@@ -553,6 +559,11 @@ class Box:
             return False
         draw_box(self.sheet, 'hit', 0, camera.to_screen(self.x), self.y, flip=self.face_dir < 0)
         return True
+
+    def auto_walk(self, walking):
+        # 낮 끝 연출: 오른쪽 키를 누른 것처럼 걷기 / 멈춤 (연출 동안 play_mode가 진짜 키는 넘기지 않음)
+        self.left_down = False
+        self.handle_event(AutoKey(SDL_KEYDOWN if walking else SDL_KEYUP, SDLK_RIGHT))
 
     def clear_input(self):
         # 미리 누른 키 기억 (누른 뒤 남은 기억 시간, 처리하면 0)
