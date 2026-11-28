@@ -314,7 +314,9 @@ def handle_events():
         elif event.type == SDL_KEYDOWN and event.key == SDLK_b:
             toggle_zone()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_l:
-            day.best_tile = config.DAY_BUILDINGS     # 디버그: 낮을 끝까지 간 셈 치고 바로 밤 맵 (생명 유지)
+            # 디버그: 바로 밤 맵 (생명 유지), 점수는 지금 날짜의 밤 시작 값 (지난 날 × 24시간 + 낮 끝 + 4시간)
+            day.total_minutes = day.day_count * 24 * 60
+            day.best_tile = config.DAY_BUILDINGS
             to_night()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_k:
             if boss is not None and day.phase == 'boss' and boss.state not in ('intro', 'down'):
