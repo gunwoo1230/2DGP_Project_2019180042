@@ -52,7 +52,7 @@ class Level:
         # 타일마다 방해 요소 목록 [('window', 창문 번호) / ('puddle', 타일 안 x)], 조각이 없는 맵(보스 무대)은 없음
         # 첫 건물 몇 채는 없고, 건물마다 많아야 하나, 바로 앞 타일과 같은 종류는 연달아 나오지 않음
         hazards = [[] for _ in self.tiles]
-        if rng is None:
+        if rng is None or self.layout is not None:     # 보스 무대·밤 맵에는 없음
             return hazards
         prev_kind = None
         for i, (tile, left) in enumerate(self.tiles):
@@ -82,7 +82,7 @@ class Level:
         # 조각마다 테이프 1개 (월드 x, 발 높이 y): 층을 가중치로 고른 뒤 그 층 자리 중 하나
         # 지붕 = 지붕·가속 지붕 발판 위 아무 x, 창틀 층 = 살아 있지 않은 창틀 가운데·빨랫줄 가운데
         tapes = []
-        if rng is None:
+        if rng is None or self.layout is not None:     # 보스 무대·밤 맵에는 없음
             return tapes
         for first, last in self.chunks:
             spots = {'roof': [], 'ledge': []}

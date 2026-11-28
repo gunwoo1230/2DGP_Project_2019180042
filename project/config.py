@@ -22,6 +22,7 @@ CHUNK_LEVELS = (20, 40)                 # 건물 수가 이 값보다 작으면 
 CLIMB_TILES = ('pipe', 'pole')          # 조각의 climb 자리에 들어갈 타일 (같은 확률로 고름)
 FIXED_SEED = None                       # 숫자를 넣으면 항상 그 시드로 맵을 만듦 (시험용)
 MINUTES_PER_TILE = 10                   # 건물 1칸 = 10분
+NIGHT_MAP_INDEX = 0                     # 밤 맵 번호 (map_data.NIGHT_MAPS, 지금은 1개)
 SUN_LEFT_X, SUN_RIGHT_X, SUN_Y = 80, 1520, 770     # 해 일직선 길 (화면 좌표, 플레이 칸 맨 위)
 SUN_SCALE = 0.7                         # 해 그리기 배율
 CLOUD_DRIFT = 10                        # 구름이 스스로 왼쪽으로 흐르는 속도 (px/s)

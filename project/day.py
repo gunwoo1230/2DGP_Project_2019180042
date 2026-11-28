@@ -4,8 +4,9 @@ import math
 import config
 import game_framework
 
-phase = 'chase'     # 'chase' 추격, 'caught' 잡힘, 'day_end' 경비원 지침, 'boss' 보스 구간, 'boss_win' 보스 쓰러짐
+phase = 'chase'     # 'chase' 추격, 'caught' 잡힘, 'day_end' 경비원 지침, 'boss' 보스 구간, 'boss_win' 보스 쓰러짐, 'night' 밤
 at_boss = False     # 보스 무대에 있는지 (보스 구간에서 잡히거나 이겨도 공원 배경 유지)
+at_night = False    # 밤 맵에 있는지 (밤 패배·밤 끝 중에도 밤 화면 유지)
 best_tile = 0       # 지금까지 들어간 가장 먼 타일 번호
 sun_p = 0.0         # 그리는 해의 진행률 (0 ~ 1)
 timer = 0.0         # 잡힘·낮 끝·보스 승리가 이어진 시간
@@ -15,8 +16,9 @@ day_count = 0       # 보스를 이긴 날 수 (헤더 N일)
 
 def reset(keep=False):
     # keep: 보스를 이기고 다음 날로 갈 때 (지난 날 점수·날짜 유지)
-    global phase, best_tile, sun_p, timer, total_minutes, day_count, at_boss
+    global phase, best_tile, sun_p, timer, total_minutes, day_count, at_boss, at_night
     at_boss = False
+    at_night = False
     if not keep:
         total_minutes = 0
         day_count = 0
@@ -46,7 +48,9 @@ def record(box_x, level):
     # 추격 중에만 점수가 오름, 뒤로 가거나 떨어져도 줄지 않음
     # 마지막 칸에 들어가면 낮 끝 (해가 오른쪽에 닿음)
     global best_tile, phase, timer
-    if phase == 'chase':
+    if phase == 'night':
+        best_tile = max(best_tile, level.tile_index(box_x))
+    elif phase == 'chase':
         best_tile = max(best_tile, level.tile_index(box_x))
         if progress(level) >= 1:
             phase = 'day_end'
@@ -56,6 +60,17 @@ def record(box_x, level):
 def progress(level):
     # 진행률 (0 ~ 1) = 최고 도달 타일 / 마지막 칸 번호
     return min(best_tile / (len(level.tiles) - 1), 1)
+
+
+def to_night():
+    # 보스를 이김 -> 밤
+    global phase, best_tile, sun_p, timer, at_boss, at_night
+    phase = 'night'
+    at_boss = False
+    at_night = True
+    best_tile = 0
+    sun_p = 0.0
+    timer = 0.0
 
 
 def next_day():

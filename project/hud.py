@@ -15,9 +15,9 @@ import scenery
 from guard import CELL_W, HAT_H, HAT_W
 
 # 구간별 지금 칸 낱말
-NOW_WORDS = {'chase': ('낮', '주택가'), 'boss': ('저녁', '공원')}
+NOW_WORDS = {'chase': ('낮', '주택가'), 'boss': ('저녁', '공원'), 'night': ('밤', '주택가')}
 # 구간별 팁 목록
-TIP_LISTS = {'chase': font_data.TIP_LIST['day'], 'boss': font_data.TIP_LIST['boss']}
+TIP_LISTS = {'chase': font_data.TIP_LIST['day'], 'boss': font_data.TIP_LIST['boss'], 'night': font_data.TIP_LIST['day']}
 
 
 class Background:

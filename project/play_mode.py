@@ -10,6 +10,7 @@ import game_framework
 import game_world
 import boss as boss_mod
 import hazard
+import night
 from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
 from dummy import Dummy
@@ -17,7 +18,7 @@ from guard import Guard
 from hazard import LiveWindow, PigeonSpawner, Puddle
 from hud import Background, GuardMarker, Hud, Sun
 from level import Level
-from map_data import BOSS_ARENA, TEST_MAP, make_day_map, test_chunks
+from map_data import BOSS_ARENA, NIGHT_MAPS, TEST_MAP, make_day_map, test_chunks
 from scenery import Scenery, Sky
 from tape import TapeItem
 
@@ -29,8 +30,8 @@ DROP_KEYS = {SDLK_1: config.ROAD_Y, SDLK_2: config.LEDGE_Y, SDLK_3: config.ROOF_
 
 
 def apply_zone():
-    # 진행 상태에 맞는 구간(추격·보스)을 HUD와 박스에 알림
-    zone = 'boss' if day.phase == 'boss' else 'chase'
+    # 진행 상태에 맞는 구간(추격·보스·밤)을 HUD와 박스에 알림
+    zone = 'boss' if day.phase == 'boss' else 'night' if day.at_night else 'chase'
     hud.set_zone(zone)
     box.zone = zone
 
@@ -116,11 +117,14 @@ def new_seed():
 
 
 def new_map(kind, same_seed=False):
-    # 맵 종류('day' 낮 맵 / 'test' 시험 맵)에 맞는 타일 목록·조각 범위와,
+    # 맵 종류('day' 낮 맵 / 'test' 시험 맵 / 'night' 밤 맵)에 맞는 타일 목록·조각 범위와,
     # 이어서 양식·창문·빨랫줄을 정할 난수, 고정 배치 (Level 인자 순서)
-    # 같은 시드면 같은 맵 (버그 재현용)
+    # 같은 시드면 같은 맵 (버그 재현용), 밤 맵은 항상 그 맵의 seed
     global map_kind, seed
     map_kind = kind
+    if kind == 'night':
+        night_map = NIGHT_MAPS[config.NIGHT_MAP_INDEX]
+        return night_map['tiles'], [], random.Random(night_map['seed']), night_map
     if not same_seed:
         seed = new_seed()
     print(f'seed = {seed}')
@@ -133,10 +137,10 @@ def new_map(kind, same_seed=False):
 
 
 def restart(kind=None, same_seed=False, keep=False):
-    # 처음부터 (맵 종류는 그대로, 보스 무대에서는 낮 맵): 박스·경비원·생명·테이프·보스·점수·해, 구간은 추격
-    # keep: 보스를 이기고 다음 날 (생명·지난 날 점수·날짜 유지, 새 시드)
+    # 처음부터 (맵 종류는 그대로, 보스 무대·밤 맵에서는 낮 맵): 박스·경비원·생명·테이프·보스·점수·해, 구간은 추격
+    # keep: 다음 날 (생명·지난 날 점수·날짜 유지, 새 시드)
     if kind is None:
-        kind = 'day' if level.names == BOSS_ARENA else map_kind
+        kind = 'day' if level.names == BOSS_ARENA or map_kind == 'night' else map_kind
     clear_boss()
     game_world.remove_layer(game_world.LAYER_ITEM)
     game_world.remove_layer(game_world.LAYER_FX)
@@ -165,6 +169,19 @@ def to_boss():
     clear_boss()
     spawn_boss()
     box.reset(config.BOSS_BOX_X)
+
+
+def to_night():
+    # 보스 승리 -> 밤 맵 (시작 칸 도로, 카메라 0): 경비원·테이프·낮 방해 요소 없음, 생명은 그대로 (화면에서만 숨김)
+    day.to_night()
+    clear_boss()
+    game_world.remove_layer(game_world.LAYER_ITEM)
+    game_world.remove_layer(game_world.LAYER_FX)
+    level.load(*new_map('night'))
+    night.check_layout(level)
+    camera.init(level.right)
+    box.reset()
+    apply_zone()
 
 
 def init():
@@ -283,6 +300,8 @@ def handle_events():
             box.handle_event(event)     # 잡힘 중에는 나머지 디버그 키를 받지 않음
         elif event.type == SDL_KEYDOWN and event.key == SDLK_b:
             toggle_zone()
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_l:
+            to_night()      # 디버그: 바로 밤 맵 (생명 유지)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_k:
             if boss is not None and day.phase == 'boss' and boss.state not in ('intro', 'down'):
                 boss.damage()       # 디버그: 몸통박치기 없이 체력 -1
