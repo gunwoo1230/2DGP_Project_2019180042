@@ -164,6 +164,11 @@ class Level:
         i = int((x - config.MAP_LEFT) // config.TILE_W)
         return min(max(i, 0), len(self.tiles) - 1)
 
+    def end_x(self):
+        # 밤 끝 x: 마지막 건물 벽 오른쪽 끝 (벽이 없으면 맵 오른쪽 끝)
+        tile, left = self.tiles[-1]
+        return left + tile['walls'][0][1] if tile['walls'] else self.right
+
     def next_tile_left(self, x):
         # x가 속한 타일의 다음 타일 왼쪽 끝, 마지막 타일이면 None
         i = int((x - config.MAP_LEFT) // config.TILE_W) + 1

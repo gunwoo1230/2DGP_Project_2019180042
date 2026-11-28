@@ -18,7 +18,8 @@ from guard import CELL_W, HAT_H, HAT_W
 # 구간별 지금 칸 낱말
 NOW_WORDS = {'chase': ('낮', '주택가'), 'boss': ('저녁', '공원'), 'night': ('밤', '주택가')}
 # 구간별 팁 목록
-TIP_LISTS = {'chase': font_data.TIP_LIST['day'], 'boss': font_data.TIP_LIST['boss'], 'night': font_data.TIP_LIST['day']}
+TIP_LISTS = {'chase': font_data.TIP_LIST['day'], 'boss': font_data.TIP_LIST['boss'], 'night': font_data.TIP_LIST['night']}
+NIGHT_END_TEXT = '아침이 밝았다!'
 
 
 class Background:
@@ -232,7 +233,8 @@ class Hud:
         y = config.UI_HEADER_Y
         if self.pop_time < config.SCORE_BUMP_TIME:
             y += config.SCORE_BUMP_H * math.sin(math.pi * self.pop_time / config.SCORE_BUMP_TIME)
-        for n, x in ((day.day_count, config.UI_DAY_X), (m // 60 % 24, config.UI_HOUR_X), (m % 60, config.UI_MIN_X)):
+        days = max(day.day_count, m // (24 * 60))     # 밤 끝 문구 동안(24시간이 찼지만 날짜는 다음 날에 오름)도 N일 0시간
+        for n, x in ((days, config.UI_DAY_X), (m // 60 % 24, config.UI_HOUR_X), (m % 60, config.UI_MIN_X)):
             font_data.draw_number(self.font, n, x, y)
 
     def draw_score_pop(self):
@@ -251,12 +253,13 @@ class Hud:
         font_data.draw_tip(self.font, font_data.TIPS[tip_key], config.UI_TIP_X, config.UI_TIP_Y, count=count)
 
     def draw_night_text(self):
-        # 밤 패배 문구 (그림 칸 가운데, 글자만)
-        if day.phase != 'night_lose':
+        # 밤 패배·밤 끝 문구 (그림 칸 가운데, 글자만)
+        if day.phase not in ('night_lose', 'night_end'):
             return
+        text = day.lose_text if day.phase == 'night_lose' else NIGHT_END_TEXT
         if self.text_font is None:
             self.text_font = load_font(config.FONT_PATH, config.NIGHT_TEXT_SIZE)
-        font_data.draw_text_center(self.text_font, day.lose_text, config.SCREEN_W / 2, config.NIGHT_TEXT_Y,
+        font_data.draw_text_center(self.text_font, text, config.SCREEN_W / 2, config.NIGHT_TEXT_Y,
                                    config.NIGHT_TEXT_COLOR, config.NIGHT_TEXT_SHADOW, config.NIGHT_TEXT_SHADOW_DY)
 
     def draw_lives(self):

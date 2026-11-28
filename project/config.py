@@ -23,6 +23,7 @@ CLIMB_TILES = ('pipe', 'pole')          # 조각의 climb 자리에 들어갈 �
 FIXED_SEED = None                       # 숫자를 넣으면 항상 그 시드로 맵을 만듦 (시험용)
 MINUTES_PER_TILE = 10                   # 건물 1칸 = 10분
 NIGHT_MAP_INDEX = 0                     # 밤 맵 번호 (map_data.NIGHT_MAPS, 지금은 1개)
+NIGHT_MINUTES_PER_TILE = 60             # 밤 건물 1채 = 60분 (하루: 낮 600 + 보스 240 + 밤 600 = 1440분)
 SUN_LEFT_X, SUN_RIGHT_X, SUN_Y = 80, 1520, 770     # 해 일직선 길 (화면 좌표, 플레이 칸 맨 위)
 SUN_SCALE = 0.7                         # 해 그리기 배율
 CLOUD_DRIFT = 10                        # 구름이 스스로 왼쪽으로 흐르는 속도 (px/s)
@@ -191,6 +192,8 @@ DUMMY_FONT_SIZE, DUMMY_TEXT_GAP = 32, 24    # 맞은 횟수 글자 크기, 머�
 
 # 그림일기 화면
 FONT_PATH = 'resource/font/Gaegu-Bold.ttf'     # 손글씨 글꼴 (TTF로 그리는 글자)
+TIP_FONT_SIZE = 44                      # 원고지 팁 중 font_sheet.png에 없는 글자를 TTF로 그리는 크기 (시트 글자와 같음)
+TIP_FONT_COLOR = (45, 40, 60)           # 그 글자 색 (시트 연필색)
 UI_LIFE_X, UI_LIFE_GAP, UI_LIFE_Y = 688, 56, 160       # 생명 칸 (바닥 띠 가운데, 5칸 가운데 x 800)
 UI_LIFE_EMPTY_ALPHA = 0.25              # 빈 생명 칸 불투명도
 UI_HEADER_Y, UI_NOW_X = 856, 868                        # 위쪽 칸 글자 높이, 지금 칸 가운데
@@ -219,6 +222,7 @@ DRONE_LIGHT_W = 200                     # 불빛 사각형 폭 (드론 아랫변
 DRONE_COLOR = (70, 70, 78, 1.0)         # 진회색
 DRONE_LIGHT_COLOR = (255, 236, 110, 0.35)   # 반투명 노랑
 NIGHT_LOSE_TIME = 1.5                   # 패배 문구 (초) 뒤 처음부터
+NIGHT_END_TIME = 1.5                    # 밤 끝 문구 '아침이 밝았다!' (초) 뒤 다음 날 낮
 NIGHT_TEXT_SIZE = 72                    # 패배·밤 끝 문구 글자 크기 (Gaegu Bold)
 NIGHT_TEXT_COLOR = (252, 248, 232)      # 문구 글자 색 (종이색), 그림자는 아래
 NIGHT_TEXT_SHADOW, NIGHT_TEXT_SHADOW_DY = (40, 40, 64), 4

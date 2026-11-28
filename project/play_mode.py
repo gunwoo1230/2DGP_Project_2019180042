@@ -247,19 +247,24 @@ def update_chase():
             to_boss()
     elif day.phase == 'boss':
         update_boss()
+    elif day.phase == 'night_end':
+        # 밤 끝: '아침이 밝았다!' 뒤 다음 날 낮 (새 시드, 생명·점수·날짜 이어짐), 그동안 박스는 움직일 수 있음
+        day.timer += game_framework.frame_time
+        if day.timer >= config.NIGHT_END_TIME:
+            day.next_day()
+            restart('day', keep=True)
     elif day.phase == 'night_lose':
         # 밤 방해물에 걸림: 문구 뒤 처음부터 (1일째 낮)
         day.timer += game_framework.frame_time
         if day.timer >= config.NIGHT_LOSE_TIME:
             restart('day')
     elif day.phase == 'boss_win':
-        # 쓰러짐 -> +4시간 -> 다음 날 낮 맵 (생명·점수 이어짐)
+        # 쓰러짐 -> +4시간 -> 밤 (생명·점수 이어짐)
         day.timer += game_framework.frame_time
         if day.timer >= config.BOSS_DOWN_TIME and not any(isinstance(o, WinText) for o in boss_ui):
             add_boss_ui(WinText())
         if day.timer >= config.BOSS_DOWN_TIME + config.WIN_TEXT_TIME:
-            day.next_day()
-            restart('day', keep=True)
+            to_night()
 
 
 def update_boss():
@@ -309,7 +314,8 @@ def handle_events():
         elif event.type == SDL_KEYDOWN and event.key == SDLK_b:
             toggle_zone()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_l:
-            to_night()      # 디버그: 바로 밤 맵 (생명 유지)
+            day.best_tile = config.DAY_BUILDINGS     # 디버그: 낮을 끝까지 간 셈 치고 바로 밤 맵 (생명 유지)
+            to_night()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_k:
             if boss is not None and day.phase == 'boss' and boss.state not in ('intro', 'down'):
                 boss.damage()       # 디버그: 몸통박치기 없이 체력 -1

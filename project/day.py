@@ -50,7 +50,11 @@ def record(box_x, level):
     # 마지막 칸에 들어가면 낮 끝 (해가 오른쪽에 닿음)
     global best_tile, phase, timer
     if phase == 'night':
+        # 밤 끝: 박스 앞쪽 끝이 마지막 건물 벽 오른쪽 끝에 닿으면 (어느 층이든, 박스 가운데는 맵 끝 벽에 막혀 557까지)
         best_tile = max(best_tile, level.tile_index(box_x))
+        if box_x + config.BOX_BB_W / 2 >= level.end_x():
+            phase = 'night_end'
+            timer = 0.0
     elif phase == 'chase':
         best_tile = max(best_tile, level.tile_index(box_x))
         if progress(level) >= 1:
@@ -64,8 +68,9 @@ def progress(level):
 
 
 def to_night():
-    # 보스를 이김 -> 밤
-    global phase, best_tile, sun_p, timer, at_boss, at_night
+    # 보스를 이김 -> 밤: 오늘 낮 점수 + 4시간을 쌓음 (best_tile은 보스 구간 동안 낮 마지막 칸 그대로)
+    global phase, best_tile, sun_p, timer, at_boss, at_night, total_minutes
+    total_minutes += best_tile * config.MINUTES_PER_TILE + config.WIN_BONUS_MINUTES
     phase = 'night'
     at_boss = False
     at_night = True
@@ -75,12 +80,13 @@ def to_night():
 
 
 def next_day():
-    # 보스를 이김: 오늘 점수 + 4시간을 쌓고 날짜 +1 (best_tile은 다음 날 reset에서 0)
+    # 밤 끝: 밤 점수를 쌓고 날짜 +1 (best_tile은 다음 날 reset에서 0)
     global total_minutes, day_count
-    total_minutes += best_tile * config.MINUTES_PER_TILE + config.WIN_BONUS_MINUTES
+    total_minutes += best_tile * config.NIGHT_MINUTES_PER_TILE
     day_count += 1
 
 
 def minutes():
-    # 점수 = 지난 날들 합 + 오늘 최고 도달 타일 × 10분
-    return total_minutes + best_tile * config.MINUTES_PER_TILE
+    # 점수 = 쌓인 점수 + 지금 최고 도달 타일 × (밤 60분 / 낮 10분)
+    per_tile = config.NIGHT_MINUTES_PER_TILE if at_night else config.MINUTES_PER_TILE
+    return total_minutes + best_tile * per_tile

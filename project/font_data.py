@@ -3,8 +3,12 @@
 # 좌표는 모두 pico2d 기준 (left, bottom, w, h) — 이미지 왼쪽 아래가 (0, 0)
 # 글자는 화면 크기 그대로(1배) 그려져 있음 → 배율 없이 그리면 됨
 import ctypes
+import math
 
+from pico2d import load_font
 from sdl2.sdlttf import TTF_SizeUTF8
+
+import config
 
 TITLE_RECT = (6, 252, 686, 96)          # '박스야, 도망쳐!' (타이틀 화면용 큰 글씨)
 
@@ -65,11 +69,20 @@ TIPS = {
     'jump': '스페이스로 뛰어요',
     'pick': '쉬프트로 주워요',
     'attack': '쉬프트로 공격해요',
+    'drop': '↓ + 스페이스로 아래층에 내려갈 수 있어요',
+    'drunk': '취객은 넘을 수 없어요. 멀어질 때를 노려요',
+    'cat': '고양이 옆 창틀에 가면 고양이가 깨요',
+    'drone': '드론 불빛에 들어가면 택배로 실려 가요',
+    'slow': '천천히 가도 돼요. 실수 한 번이 끝이에요',     # 11/28 원고지 24칸에 맞춤 (PREPRD 문장은 26칸)
 }
 TIP_LIST = {
-    'day':  ['move', 'jump', 'pick'],      # 점프맵 (낮·밤)
-    'boss': ['move', 'jump', 'attack'],    # 보스전
+    'day':  ['move', 'jump', 'pick', 'drop'],      # 낮 점프맵
+    'boss': ['move', 'jump', 'attack'],            # 보스전
+    'night': ['drop', 'drunk', 'cat', 'drone', 'slow'],   # 밤
 }
+# 시트에 없는 글자: '↓'는 시트의 손글씨 '→'를 시계 방향으로 90도 돌려 그림, 나머지는 같은 글꼴(Gaegu Bold) TTF
+ROTATED_CELL = {'↓': ('→', -math.pi / 2)}
+_tip_font = None
 
 
 def draw_text_center(font, text, x, y, color, shadow=None, shadow_dy=0):
@@ -118,8 +131,20 @@ def draw_number(sheet, n, x, y):
 
 def draw_tip(sheet, text, first_x, y, cell_w=65, count=None):
     """원고지 한 줄: text 를 한 칸에 한 글자씩. count = 지금까지 써진 글자 수(써지는 효과), None 이면 전부"""
+    global _tip_font
     for i, ch in enumerate(text):
         if count is not None and i >= count:
             break
-        if ch != ' ' and ch in CELL_RECT:
-            _draw(sheet, CELL_RECT[ch], first_x + i * cell_w, y)
+        x = first_x + i * cell_w
+        if ch == ' ':
+            continue
+        if ch in CELL_RECT:
+            _draw(sheet, CELL_RECT[ch], x, y)
+        elif ch in ROTATED_CELL:
+            src, rad = ROTATED_CELL[ch]
+            l, b, w, h = CELL_RECT[src]
+            sheet.clip_composite_draw(l, b, w, h, rad, '', x, y, w, h)
+        else:
+            if _tip_font is None:
+                _tip_font = load_font(config.FONT_PATH, config.TIP_FONT_SIZE)
+            draw_text_center(_tip_font, ch, x, y, config.TIP_FONT_COLOR)
