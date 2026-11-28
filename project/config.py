@@ -17,11 +17,11 @@ FOOT_HALF = 20                          # 발 폭의 절반 (발판 위에 서 �
 SNAP = 8                                # 발밑 발판에 붙는 허용 오차(px)
 LEDGE_FLOOR_Y = 375                     # 창틀 층 최소 높이 (창틀이 380 ~ 405, 390은 디버그 키 2에만 씀)
 FLOOR_YS = (ROAD_Y, LEDGE_FLOOR_Y, ROOF_Y)  # 층 최소 높이
-DAY_BUILDINGS = 60                      # 낮 맵 건물 수 (시작 칸 빼고)
-CHUNK_LEVELS = (20, 40)                 # 건물 수가 이 값보다 작으면 쉬움 / 보통 조각, 그 밖은 어려움
+DAY_BUILDINGS = 30                      # 낮 맵 건물 수 (시작 칸 빼고), 11/28 60 -> 30
+CHUNK_LEVELS = (10, 20)                 # 건물 수가 이 값보다 작으면 쉬움 / 보통 조각, 그 밖은 어려움 (낮 30채에 맞춰 반으로)
 CLIMB_TILES = ('pipe', 'pole')          # 조각의 climb 자리에 들어갈 타일 (같은 확률로 고름)
 FIXED_SEED = None                       # 숫자를 넣으면 항상 그 시드로 맵을 만듦 (시험용)
-MINUTES_PER_TILE = 10                   # 건물 1칸 = 10분
+MINUTES_PER_TILE = 20                   # 건물 1칸 = 20분 (30채 x 20 = 낮 600분)
 NIGHT_MAP_INDEX = 0                     # 밤 맵 번호 (map_data.NIGHT_MAPS, 지금은 1개)
 NIGHT_MINUTES_PER_TILE = 60             # 밤 건물 1채 = 60분 (하루: 낮 600 + 보스 240 + 밤 600 = 1440분)
 SUN_LEFT_X, SUN_RIGHT_X, SUN_Y = 80, 1520, 770     # 해 일직선 길 (화면 좌표, 플레이 칸 맨 위)
@@ -207,7 +207,7 @@ UI_LIFE_X, UI_LIFE_GAP, UI_LIFE_Y = 688, 56, 160       # 생명 칸 (바닥 띠 
 UI_LIFE_EMPTY_ALPHA = 0.25              # 빈 생명 칸 불투명도
 UI_HEADER_Y, UI_NOW_X = 856, 868                        # 위쪽 칸 글자 높이, 지금 칸 가운데
 UI_DAY_X, UI_HOUR_X, UI_MIN_X = 1218, 1328, 1474        # 도망친 지 칸 숫자 가운데
-SCORE_POP_X, SCORE_POP_Y = 1474, 756     # 점수가 오를 때 "+10분"(ui_plus10m.png)이 나타나는 가운데 (분 숫자 아래, 그림 칸 위쪽)
+SCORE_POP_X, SCORE_POP_Y = 1474, 756     # 점수가 오를 때 "+20분"(ui_plus_minutes.png)이 나타나는 가운데 (분 숫자 아래, 그림 칸 위쪽)
 SCORE_POP_RISE, SCORE_POP_TIME = 22, 1.0    # 떠오르는 높이(px), 보이는 시간(초, 뒤 절반에 흐려짐)
 SCORE_BUMP_H, SCORE_BUMP_TIME = 6, 0.25     # 그때 도망친 지 숫자가 통 튀는 높이(px), 시간(초)
 TIP_INTERVAL, TIP_CHAR_TIME = 6, 0.05   # 팁 바뀌는 간격, 한 글자 써지는 시간 (초)

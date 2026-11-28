@@ -1,4 +1,4 @@
-# 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지(+ 점수 오를 때 "+10분"), 원고지 팁, 테이프 생명 칸(맨 위)
+# 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지(+ 점수 오를 때 "+20분"), 원고지 팁, 테이프 생명 칸(맨 위)
 import math
 
 from pico2d import load_font, load_image
@@ -142,15 +142,15 @@ class Hud:
         self.tip_index = 0
         self.tip_time = 0.0
         self.full_time = 0.0    # 생명 칸 깜빡임 남은 시간 (꽉 찼을 때 Shift)
-        self.plus = load_image('resource/ui_plus10m.png')   # 점수가 오를 때 "+10분"
+        self.plus = load_image('resource/ui_plus_minutes.png')   # 점수가 오를 때 "+20분" (MINUTES_PER_TILE)
         self.last_tile = day.best_tile      # 점수(최고 도달 타일)가 오른 걸 알아채려고 기억
-        self.pop_time = config.SCORE_POP_TIME     # "+10분" 나타난 뒤 지난 시간 (다 지나면 안 그림)
+        self.pop_time = config.SCORE_POP_TIME     # "+20분" 나타난 뒤 지난 시간 (다 지나면 안 그림)
         self.text_font = None   # 밤 패배·밤 끝 문구 글꼴 (처음 쓸 때 불러옴)
 
     def update(self):
         self.full_time = max(self.full_time - game_framework.frame_time, 0)
         self.pop_time += game_framework.frame_time
-        # 점수가 오름: "+10분"을 처음부터 다시 띄움 (줄어드는 건 새 날·다시 시작이라 기억만 맞춤)
+        # 점수가 오름: "+20분"을 처음부터 다시 띄움 (줄어드는 건 새 날·다시 시작이라 기억만 맞춤)
         if day.best_tile > self.last_tile:
             self.pop_time = 0.0
         self.last_tile = day.best_tile
@@ -238,9 +238,9 @@ class Hud:
             font_data.draw_number(self.font, n, x, y)
 
     def draw_score_pop(self):
-        # "+10분": 분 숫자 아래에서 떠오르며 뒤 절반에 흐려짐
+        # "+20분": 분 숫자 아래에서 떠오르며 뒤 절반에 흐려짐
         p = self.pop_time / config.SCORE_POP_TIME
-        if p >= 1 or day.at_night:     # "+10분" 그림은 밤(1채 = 60분)과 맞지 않아 숫자만 튐
+        if p >= 1 or day.at_night:     # "+20분" 그림은 밤(1채 = 60분)과 맞지 않아 숫자만 튐
             return
         rise = config.SCORE_POP_RISE * (1 - (1 - p) ** 2)
         self.plus.opacify(min(1, 2 * (1 - p)))

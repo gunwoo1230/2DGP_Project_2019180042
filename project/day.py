@@ -87,6 +87,6 @@ def next_day():
 
 
 def minutes():
-    # 점수 = 쌓인 점수 + 지금 최고 도달 타일 × (밤 60분 / 낮 10분)
+    # 점수 = 쌓인 점수 + 지금 최고 도달 타일 × (밤 60분 / 낮 20분)
     per_tile = config.NIGHT_MINUTES_PER_TILE if at_night else config.MINUTES_PER_TILE
     return total_minutes + best_tile * per_tile

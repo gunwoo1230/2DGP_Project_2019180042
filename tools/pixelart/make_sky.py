@@ -1,6 +1,6 @@
-# 시간대별 하늘 5장 + 점수 칸 "+10분" (2px 도트)
+# 시간대별 하늘 5장 + 점수 칸 "+20분" (2px 도트)
 # -> resource/parts/bg_sky_{dawn,morning,day,afternoon,evening}.png (1560 x 702, 그림 칸 전체)
-#    resource/ui_plus10m.png ("+10분", 게임 크기 그대로)
+#    resource/ui_plus_minutes.png (PLUS_TEXT = 건물 1칸 점수, 게임 크기 그대로)
 # 저장소 루트에서: python tools/pixelart/make_sky.py
 # 하늘: 위 -> 아래 5색 띠, 띠 사이는 2px 칸 체크 무늬로 섞음 (낮 = 예전 bg_sky.png와 같은 색·높이)
 #   새벽 하늘에만 별 (새벽 -> 아침으로 넘어가며 같이 흐려짐)
@@ -62,7 +62,8 @@ def sky(colors, stars):
     return rows
 
 
-# "+10분" 글자 (1 = 칠함), 한 칸 = 2도트 = 화면 4px
+# 점수 글자 (1 = 칠함), 한 칸 = 2도트 = 화면 4px, config.MINUTES_PER_TILE과 맞출 것
+PLUS_TEXT = ['+', '2', '0', '분']
 GLYPHS = {
     '+': [".......",
           ".......",
@@ -82,6 +83,15 @@ GLYPHS = {
           ".#.",
           ".#.",
           "###"],
+    '2': [".###.",
+          "#...#",
+          "....#",
+          "....#",
+          "...#.",
+          "..#..",
+          ".#...",
+          "#....",
+          "#####"],
     '0': [".###.",
           "#...#",
           "#...#",
@@ -106,8 +116,8 @@ INK = (58, 40, 40)
 CELL = 2 * K                       # 글자 한 칸 = 화면 4px
 
 
-def plus10m():
-    text = ['+', '1', '0', '분']
+def plus_minutes():
+    text = PLUS_TEXT
     gap = 1                        # 글자 사이 칸
     cols = sum(len(GLYPHS[c][0]) for c in text) + gap * (len(text) - 1)
     pad = K                        # 테두리 자리 (1도트)
@@ -147,8 +157,8 @@ def main():
         path = os.path.join(ROOT, 'resource', 'parts', f'bg_sky_{name}.png')
         write_png(path, W, H, sky(colors, name == 'dawn'))
         print(os.path.relpath(path, ROOT))
-    w, h, rows = plus10m()
-    path = os.path.join(ROOT, 'resource', 'ui_plus10m.png')
+    w, h, rows = plus_minutes()
+    path = os.path.join(ROOT, 'resource', 'ui_plus_minutes.png')
     write_png(path, w, h, rows)
     print(os.path.relpath(path, ROOT), (w, h))
 
