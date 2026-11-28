@@ -9,7 +9,6 @@ import camera
 import config
 import day
 import game_framework
-from sprite_data import art
 
 with open('resource/parts/bg.json', encoding='utf-8') as f:
     INFO = json.load(f)
@@ -22,8 +21,8 @@ CLOUDS = (('bg_cloud_1', 790), ('bg_cloud_2', 780), ('bg_cloud_3', 770))
 
 
 def load(name):
-    # ART_STYLE 'pixel'이면 resource/pixel/parts/ (띠 폭이 1599일 수 있음, 반복은 그림 실제 폭으로)
-    return load_image(art('resource/parts/' + name + '.png'))
+    # 띠 폭이 1599일 수 있음, 반복은 그림 실제 폭으로
+    return load_image('resource/parts/' + name + '.png')
 
 
 class Sky:

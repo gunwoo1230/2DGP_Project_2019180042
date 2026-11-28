@@ -6,7 +6,6 @@ import os
 from pico2d import load_image
 
 import config
-from sprite_data import art
 
 PARTS_DIR = 'resource/parts/'
 
@@ -24,13 +23,13 @@ def size(name):
 
 def exists(name):
     # 그림 파일이 있는지 (새 그림이 아직 없으면 원래 그림으로 대신 그릴 때)
-    return os.path.exists(art(PARTS_DIR + name + '.png'))
+    return os.path.exists(PARTS_DIR + name + '.png')
 
 
 def image(name):
     # 처음 쓸 때 한 번만 불러옴
     if name not in images:
-        images[name] = load_image(art(PARTS_DIR + name + '.png'))   # ART_STYLE 'pixel'이면 resource/pixel/parts/
+        images[name] = load_image(PARTS_DIR + name + '.png')
     return images[name]
 
 

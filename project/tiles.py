@@ -1,5 +1,4 @@
 # 건물 타일: 타일 정의, 발판, 타일 그리기
-import math
 
 from pico2d import load_image
 
@@ -7,7 +6,6 @@ import camera
 import config
 import parts
 from config import ROAD_Y, ROOF_Y, TILE_W
-from sprite_data import art
 
 ROPE_PATH = 'resource/placeholder/ph_rope.png'
 
@@ -73,33 +71,19 @@ class Platform:
 
 def load_images():
     # 리셋·재시작해도 한 번만 불러옴 (건물·창문 등 진짜 그림은 parts가 처음 그릴 때 불러옴)
-    # 픽셀 그림체의 빨랫줄은 3 x 6px 한 칸 (draw_rope가 계단으로 이어 그림)
+    # 빨랫줄은 3 x 6px 한 칸 (draw_rope가 계단으로 이어 그림)
     if not images:
-        path = art(ROPE_PATH)
-        images['line'] = load_image(path)
-        images['line_pixel'] = path != ROPE_PATH
+        images['line'] = load_image(ROPE_PATH)
 
 
 def draw_rope(x0, y0, x1, y1):
-    # 빨랫줄 (화면 좌표, 윗면이 선분): 픽셀 그림체면 3px 칸 계단, 아니면 기울여 늘린 한 장
+    # 빨랫줄 (화면 좌표, 윗면이 선분): 3px 칸 계단
     image = images['line']
-    if not images['line_pixel']:
-        draw_slope(image, x0, y0, x1, y1, config.LINE_THICK)
-        return
     n = max(1, round((x1 - x0) / 3))
     for i in range(n):
         y = y0 + (y1 - y0) * (i + 0.5) / n
         top = y0 + round((y - y0) / 3) * 3
         image.draw(x0 + i * 3 + 1.5, top - image.h / 2)
-
-
-def draw_slope(image, x0, y0, x1, y1, thick):
-    # 윗면이 선분에 오도록, 가운데를 두께의 절반만큼 선분 아래쪽 수직 방향으로 내림
-    dx, dy = x1 - x0, y1 - y0
-    length = math.hypot(dx, dy)
-    cx = (x0 + x1) / 2 + dy / length * thick / 2
-    cy = (y0 + y1) / 2 - dx / length * thick / 2
-    image.composite_draw(math.atan2(dy, dx), '', cx, cy, length, thick)
 
 
 def build_tile(name, rng):

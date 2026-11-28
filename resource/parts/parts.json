@@ -85,8 +85,8 @@
    112,
    44
   ],
-  "plank_left": 9,
-  "plank_right": 99,
+  "plank_left": 10,
+  "plank_right": 100,
   "plank_top_row": 13,
   "note": "plank 판자 폭 90 = 창틀 발판, plank_top_row = 발판 선"
  },

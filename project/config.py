@@ -5,8 +5,7 @@ SCREEN_W, SCREEN_H = 1600, 900
 PLAY_LEFT, PLAY_RIGHT = 20, 1580        # 플레이 칸 좌우
 PLAY_BOTTOM, PLAY_TOP = 110, 810        # 플레이 칸 아래·위
 ROAD_Y, LEDGE_Y, ROOF_Y = 210, 390, 570 # 층 높이: 도로, 창틀, 지붕
-SPRITE_SCALE = 0.6                      # 스프라이트 그리기 배율
-ART_STYLE = 'pixel'                     # 'pixel': resource/pixel/에 같은 이름 그림이 있으면 그걸 씀 / 'crayon': 원래 그림 (지금은 상자만 있음)
+SPRITE_SCALE = 0.6                      # ui_full.png("가득 참!") 그리기 배율 (다른 그림은 이미 화면 크기)
 
 # 맵·카메라
 TILE_W = 600                            # 타일 폭
@@ -65,7 +64,6 @@ PIGEON_W, PIGEON_H = 70, 50             # 비둘기 충돌 박스 크기
 PIGEON_FLAP = 0.1                       # 돌진 날갯짓 그림이 바뀌는 간격 (초)
 PIGEON_STUN_SCALE = 0.5                 # 비둘기에 맞은 기절 시간 배율 (떨어진 높이로 잰 시간 × 이 값, 지붕에서 약 2초 -> 1초)
 ALERT_GAP = 10                          # "!" 그림과 앉은 비둘기 그림 윗변 사이
-LINE_THICK = 4                          # 임시 빨랫줄 그림 두께
 
 # 박스 이동
 BOX_START_X = 200                       # 시작 위치
@@ -134,7 +132,7 @@ BOSS_STAGE_RIGHT = 1580                 # 보스 무대 오른쪽 끝 (= 플레�
 BOSS_BOX_X = 300                        # 보스 무대에서 박스 시작 x
 PARK_TINT = 0.12                        # 공원 저녁빛 판 불투명도 (하늘·배경 겹 위, 바닥·인물 아래)
 
-# 보스 환경미화원 (그림 크기는 resource/pixel/parts/boss.json, (1페이즈, 2페이즈) 짝은 phase로 골라 씀)
+# 보스 환경미화원 (그림 크기는 resource/parts/boss.json, (1페이즈, 2페이즈) 짝은 phase로 골라 씀)
 BOSS_HP, BOSS_PHASE2_HP = 8, 4          # 체력, 이 이하가 되면 지금 패턴이 끝난 뒤 화남 -> 2페이즈
 BOSS_START_X = 1250                     # 등장해서 멈추는 x
 BOSS_ARENA_MIN_X, BOSS_ARENA_MAX_X = 140, 1460  # 보스가 움직이는 범위
