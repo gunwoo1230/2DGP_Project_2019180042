@@ -99,8 +99,9 @@ TAPE_BOB_H, TAPE_BOB_TIME = 4, 1        # 둥실 진폭(px), 주기(초)
 
 # 줍기 연출
 FX_RISE_TIME, FX_SPARKLE_TIME, FX_FLY_TIME = 0.25, 0.25, 0.35   # 초
-FX_RISE_H, FX_SPARKLE_FPS = 60, 8       # 머리 위 높이(px), 반짝임 속도
-FX_END_SCALE = 0.37                     # 생명 칸에 도착할 때 배율
+FX_RISE_H = 60                          # 머리 위 높이(px)
+TAPE_SPARKLE_DY = 38                    # 줍기 반짝임(tape-sparkle) 원점: 테이프 가운데에서 아래로 (반짝임 가운데 = 테이프)
+FX_END_SCALE = 0.62                     # 생명 칸에 도착할 때 배율 (tape.png 78 x 0.62 = 생명 칸 아이콘 48)
 EFFECTS = True                          # pixelfx 이펙트 전체 (점프·착지 먼지, 물보라·물결, 깃털, 창문 충돌), resource/fx/
 FX_SCALE = 2                            # 이펙트 그리기 배율 (픽셀 1칸 = 화면 2px, 박스·보스 그림과 같은 도트)
 LAND_FX_MIN_VY = 300                    # 이 속도(px/s) 이상으로 내려앉을 때만 착지 먼지 (턱을 내려서는 정도는 없음)
@@ -200,7 +201,7 @@ TIP_INTERVAL, TIP_CHAR_TIME = 6, 0.05   # 팁 바뀌는 간격, 한 글자 써�
 UI_TIP_X, UI_TIP_Y = 52.5, 54           # 원고지 첫 칸 가운데
 MARKER_X, MARKER_Y = 70, 360            # 화면 밖 경비원 표시 가운데 (왼쪽 가운데)
 MARKER_MIN_SCALE, MARKER_FAR = 0.35, 1000  # 가장 작은 배율 (모자 그림 크기 기준), 이 거리부터 가장 작음
-MARKER_ARROW_SCALE, MARKER_ARROW_GAP = 0.5, 4   # 화살표 배율, 모자와의 간격(px)
+MARKER_ARROW_GAP = 4                    # 화살표와 모자 사이 (px)
 MARKER_BLINK_DIST, MARKER_BLINK_TIME = 200, 0.15    # 이 거리 이하면 깜빡임, 깜빡이는 간격(초)
 FRAME_STRIP_W = 27                    # 테두리 덮개 폭
 FRAME_STRIP_BOTTOM, FRAME_STRIP_TOP = 100, 820      # 테두리 덮개 위아래

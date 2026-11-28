@@ -1,5 +1,4 @@
 # 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지, 원고지 팁, 테이프 생명 칸(맨 위)
-import os
 
 from pico2d import load_image
 
@@ -11,7 +10,6 @@ import game_framework
 import game_world
 from fx_sheet import FxPlayer
 from guard import CELL_W, HAT_H, HAT_W
-from sprite_data import ITEM_RECT, art, draw_item
 
 # 구간별 지금 칸 낱말
 NOW_WORDS = {'chase': ('낮', '주택가'), 'boss': ('저녁', '공원')}
@@ -39,7 +37,7 @@ class Background:
 class Sun:
     # 하늘의 해: 진행률에 따라 플레이 칸 맨 위를 왼쪽 -> 오른쪽 일직선으로 (화면 좌표)
     def __init__(self):
-        self.image = load_image(art('resource/placeholder/ph_sun.png'))
+        self.image = load_image('resource/placeholder/ph_sun.png')
 
     def update(self):
         pass
@@ -61,11 +59,8 @@ class Sun:
 class GuardMarker:
     # 화면 왼쪽 밖 경비원 표시 (모자 그림): 가까울수록 크게, 아주 가까우면 깜빡임
     def __init__(self, guard):
-        self.image = load_image(art('resource/parts/guard_hat.png'))
-        self.font = load_image('resource/font_sheet.png')
-        # 픽셀 그림체에는 화살표 그림이 따로 있음 (없으면 일기장 글씨의 ←)
-        arrow = art('resource/ui_arrow.png')
-        self.arrow = load_image(arrow) if os.path.exists(arrow) else None
+        self.image = load_image('resource/parts/guard_hat.png')
+        self.arrow = load_image('resource/ui_arrow.png')
         self.guard = guard
         self.blink_time = 0.0   # 깜빡임 거리 안에 들어온 뒤 지난 시간
 
@@ -98,14 +93,8 @@ class GuardMarker:
         w = HAT_W * s
         self.image.draw(config.MARKER_X, config.MARKER_Y, w, HAT_H * s)
         # 모자 왼쪽에 붙는 ← (크기는 그대로)
-        if self.arrow:
-            aw = self.arrow.w
-            self.arrow.draw(config.MARKER_X - w / 2 - config.MARKER_ARROW_GAP - aw / 2, config.MARKER_Y)
-            return
-        l, b, aw, ah = font_data.CELL_RECT['←']
-        a = config.MARKER_ARROW_SCALE
-        arrow_x = config.MARKER_X - w / 2 - config.MARKER_ARROW_GAP - aw * a / 2
-        self.font.clip_draw(l, b, aw, ah, arrow_x, config.MARKER_Y, aw * a, ah * a)
+        aw = self.arrow.w
+        self.arrow.draw(config.MARKER_X - w / 2 - config.MARKER_ARROW_GAP - aw / 2, config.MARKER_Y)
 
     def get_bb(self):
         pass
@@ -118,7 +107,7 @@ class Hud:
     def __init__(self):
         self.frame = load_image('resource/diary_frame.png')
         self.font = load_image('resource/font_sheet.png')
-        self.items = load_image(art('resource/item_sheet.png'))
+        self.icon = load_image('resource/tape_icon.png')    # 생명 칸 테이프 (화면 크기 그대로)
         self.lives = config.TAPE_START
         self.reserved = 0       # 날아오는 중인 테이프 수
         self.zone = 'chase'
@@ -173,7 +162,7 @@ class Hud:
             return
         self.lives -= 1
         x = config.UI_LIFE_X + config.UI_LIFE_GAP * self.lives
-        game_world.add_object(TapeLoseFx(self.items, x), game_world.LAYER_UI)
+        game_world.add_object(TapeLoseFx(self.icon, x), game_world.LAYER_UI)
         if config.EFFECTS:      # 빠진 칸 자리에 작은 충격 (화면 좌표)
             game_world.add_object(FxPlayer('window-hit', x, config.UI_LIFE_Y - 20, 2, world=False), game_world.LAYER_UI)
 
@@ -215,16 +204,15 @@ class Hud:
             return
         for i in range(config.TAPE_MAX):
             alpha = 1 if i < self.lives else config.UI_LIFE_EMPTY_ALPHA
-            self.items.opacify(alpha)
-            draw_item(self.items, 'tape_ui', 0, config.UI_LIFE_X + config.UI_LIFE_GAP * i, config.UI_LIFE_Y, scale=1)
-        # 같은 시트의 다른 그림이 흐려지지 않도록 복구
-        self.items.opacify(1)
+            self.icon.opacify(alpha)
+            self.icon.draw(config.UI_LIFE_X + config.UI_LIFE_GAP * i, config.UI_LIFE_Y)
+        self.icon.opacify(1)
 
 
 class TapeLoseFx:
     # 생명 칸에서 떨어져 나가는 테이프: 위로 튀었다가 돌며 떨어지고 흐려짐 (화면 좌표)
-    def __init__(self, items, x):
-        self.items = items
+    def __init__(self, icon, x):
+        self.icon = icon
         self.x, self.y = x, config.UI_LIFE_Y
         self.vx, self.vy = config.TAPE_LOSE_VX, config.TAPE_LOSE_VY
         self.time = 0.0
@@ -239,11 +227,10 @@ class TapeLoseFx:
             game_world.remove_object(self)
 
     def draw(self):
-        l, b, w, h = ITEM_RECT['tape_ui'][0]
         alpha = max(1 - self.time / config.TAPE_LOSE_TIME, 0)
-        self.items.opacify(alpha)
-        self.items.clip_composite_draw(l, b, w, h, -self.time * config.TAPE_LOSE_SPIN, '', self.x, self.y, w, h)
-        self.items.opacify(1)
+        self.icon.opacify(alpha)
+        self.icon.composite_draw(-self.time * config.TAPE_LOSE_SPIN, '', self.x, self.y)
+        self.icon.opacify(1)
 
     def get_bb(self):
         pass
