@@ -31,6 +31,8 @@ def load(name):
 def time_of_day():
     # 지금 시간대: (앞 시간대 번호, 다음 시간대로 넘어간 비율 0 ~ 1), 공원은 마지막(저녁)에 고정
     last = len(config.SKY_TIMES) - 1
+    if day.at_night:
+        return 0, 0.0       # 밤: 가장 어두운 새벽 하늘·색에 고정 (밤 하늘 그림은 다음 작업)
     f = last if day.at_boss else day.sun_p * last
     i = min(int(f), last - 1)
     return i, f - i

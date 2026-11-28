@@ -3,6 +3,7 @@ from pico2d import draw_line
 
 import camera
 import config
+import parts
 from map_data import BOSS_ARENA, difficulty
 from tiles import Platform, build_tile, climb_x, draw_rope, draw_tile, load_images, make_platforms
 
@@ -127,6 +128,18 @@ class Level:
                     and camera.to_screen(left) <= config.SCREEN_W + config.DRAW_MARGIN:
                 draw_tile(tile, left)
         self.draw_lines()
+        if self.layout is not None:
+            self.draw_night()
+
+    def draw_night(self):
+        # 밤 맵: 어두운 판 -> 모든 창문에 불 (창틀은 어둡게 다시 그림), 방해물·박스는 그 위 레이어
+        parts.fill_rect(config.PLAY_LEFT, config.PLAY_BOTTOM, config.PLAY_RIGHT, config.PLAY_TOP, config.NIGHT_TINT)
+        for tile, left in self.tiles:
+            for x, y in tile['windows']:
+                if camera.visible(left + x) or camera.visible(left + x + config.WINDOW_W):
+                    sx = camera.to_screen(left + x)
+                    parts.draw_window('window_lit', sx, y)
+                    parts.draw_sill(sx, y, config.NIGHT_SILL_TINT)
 
     def draw_lines(self):
         # 빨랫줄은 두 타일에 걸치므로 타일을 다 그린 뒤 따로, 두 끝이 모두 화면 한쪽 밖이면 건너뜀
@@ -141,6 +154,10 @@ class Level:
         for p in self.platforms:
             color = (255, 140, 0) if p.kind in config.ACCEL_RATES else (255, 0, 0)
             draw_line(camera.to_screen(p.x0), p.y0, camera.to_screen(p.x1), p.y1, *color)
+        if self.layout is not None:
+            # 밤 맵: 층 경계선 (창틀 층·지붕 층 최소 높이)
+            for y in config.FLOOR_YS[1:]:
+                draw_line(config.PLAY_LEFT, y, config.PLAY_RIGHT, y, 80, 200, 255)
 
     def tile_index(self, x):
         # x가 속한 타일 번호 (시작 칸 = 0)

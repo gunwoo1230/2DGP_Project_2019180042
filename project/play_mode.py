@@ -16,7 +16,7 @@ from box import Box, Recover
 from dummy import Dummy
 from guard import Guard
 from hazard import LiveWindow, PigeonSpawner, Puddle
-from hud import Background, GuardMarker, Hud, Sun
+from hud import Background, GuardMarker, Hud, Moon, Sun
 from level import Level
 from map_data import BOSS_ARENA, NIGHT_MAPS, TEST_MAP, make_day_map, test_chunks
 from scenery import Scenery, Sky
@@ -196,6 +196,7 @@ def init():
     game_world.add_object(hud, game_world.LAYER_UI)
     level = Level(*new_map('day'))
     game_world.add_object(level, game_world.LAYER_MAP)
+    game_world.add_object(Moon(), game_world.LAYER_MAP)    # 레벨 다음: 밤의 어두운 판 위
     box = Box(hud, level)
     game_world.add_object(box, game_world.LAYER_BOX)
     game_world.add_collision_pair('box:tape', box, None)
@@ -316,7 +317,8 @@ def handle_events():
         elif event.type == SDL_KEYDOWN and event.key == SDLK_e:
             warp(level.tiles[-2][1])    # 마지막 칸 앞 (낮 끝 시험용)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_g:
-            guard.enabled = not guard.enabled   # 끄면 멈추고 잡힘·게이지 없음 (맵 시험용)
+            if not day.at_night:    # 밤에는 경비원이 없음
+                guard.enabled = not guard.enabled   # 끄면 멈추고 잡힘·게이지 없음 (맵 시험용)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_h:
             hazard.enabled = not hazard.enabled     # 끄면 감속·창문·비둘기·피격 없음 (맵 시험용)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_m:

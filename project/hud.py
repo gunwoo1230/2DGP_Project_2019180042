@@ -11,6 +11,7 @@ import font_data
 import game_framework
 import game_world
 from fx_sheet import FxPlayer
+import parts
 import scenery
 from guard import CELL_W, HAT_H, HAT_W
 
@@ -48,10 +49,32 @@ class Sun:
     def draw(self):
         if day.at_boss:
             return
+        if day.at_night:
+            return      # 밤에는 달 (Moon)
         x = config.SUN_LEFT_X + (config.SUN_RIGHT_X - config.SUN_LEFT_X) * day.sun_p
         s = config.SUN_SCALE
         SDL_SetTextureColorMod(self.image.texture, *scenery.tint(config.SUN_TINTS))    # 새벽·저녁엔 붉은 해
         self.image.draw(x, config.SUN_Y, self.image.w * s, self.image.h * s)
+
+    def get_bb(self):
+        pass
+
+    def handle_collision(self, group, other):
+        pass
+
+
+class Moon:
+    # 밤의 달: 해 자리의 노란 사각형 (같은 길, 진행률 = 지난 건물 / 10)
+    # 어두운 판(Level) 위에 밝게 보이도록 레벨 다음(LAYER_MAP)에 그림
+    def update(self):
+        pass
+
+    def draw(self):
+        if not day.at_night:
+            return
+        x = config.SUN_LEFT_X + (config.SUN_RIGHT_X - config.SUN_LEFT_X) * day.sun_p
+        h = config.MOON_SIZE / 2
+        parts.fill_rect(x - h, config.SUN_Y - h, x + h, config.SUN_Y + h, config.MOON_COLOR)
 
     def get_bb(self):
         pass
@@ -85,7 +108,7 @@ class GuardMarker:
         return 1 - (1 - config.MARKER_MIN_SCALE) * t
 
     def draw(self):
-        if not self.guard.enabled or day.at_boss or day.phase == 'day_end':
+        if not self.guard.enabled or day.at_boss or day.at_night or day.phase == 'day_end':
             return
         off = self.offscreen()
         if off <= 0:
@@ -213,7 +236,7 @@ class Hud:
     def draw_score_pop(self):
         # "+10분": 분 숫자 아래에서 떠오르며 뒤 절반에 흐려짐
         p = self.pop_time / config.SCORE_POP_TIME
-        if p >= 1:
+        if p >= 1 or day.at_night:     # "+10분" 그림은 밤(1채 = 60분)과 맞지 않아 숫자만 튐
             return
         rise = config.SCORE_POP_RISE * (1 - (1 - p) ** 2)
         self.plus.opacify(min(1, 2 * (1 - p)))
@@ -226,7 +249,9 @@ class Hud:
         font_data.draw_tip(self.font, font_data.TIPS[tip_key], config.UI_TIP_X, config.UI_TIP_Y, count=count)
 
     def draw_lives(self):
-        # 가득 참 깜빡임 중에는 FULL_BLINK마다 5칸을 함께 숨김
+        # 밤에는 숨김 (생명 수는 이어짐), 가득 참 깜빡임 중에는 FULL_BLINK마다 5칸을 함께 숨김
+        if day.at_night:
+            return
         if self.full_time > 0 and int(self.full_time / config.FULL_BLINK) % 2 == 1:
             return
         for i in range(config.TAPE_MAX):

@@ -3,7 +3,9 @@
 import json
 import os
 
-from pico2d import load_image
+import pico2d
+from pico2d import draw_rectangle, load_image
+from sdl2 import SDL_BLENDMODE_BLEND, SDL_SetRenderDrawBlendMode, SDL_SetTextureColorMod
 
 import config
 
@@ -58,7 +60,18 @@ def draw_window(name, x, y, dx=0):
     draw_bottom_center(name, x + plank / 2 + dx, y - config.WINDOW_DROP)
 
 
-def draw_sill(x, y):
-    # 판자 왼쪽 끝이 x, 판자 윗면이 y에 오게 (창문보다 나중에 그림)
+def draw_sill(x, y, tint=None):
+    # 판자 왼쪽 끝이 x, 판자 윗면이 y에 오게 (창문보다 나중에 그림), tint가 있으면 그 색을 곱해 그림
     info = INFO['sill']
+    if tint is not None:
+        SDL_SetTextureColorMod(image('sill').texture, *tint)
     draw_top_left('sill', x - info['plank_left'], y + info['plank_top_row'])
+    if tint is not None:
+        SDL_SetTextureColorMod(image('sill').texture, 255, 255, 255)
+
+
+def fill_rect(left, bottom, right, top, color):
+    # 단색 사각형 (화면 좌표), color = (r, g, b, 알파 0 ~ 1): 밤 방해물·불빛·어두운 판·달 (그림 파일 없음)
+    r, g, b, a = color
+    SDL_SetRenderDrawBlendMode(pico2d.pico2d.renderer, SDL_BLENDMODE_BLEND)
+    draw_rectangle(left, bottom, right, top, r, g, b, round(a * 255), filled=True)
