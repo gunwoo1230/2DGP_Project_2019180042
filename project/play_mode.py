@@ -207,6 +207,7 @@ def init():
     game_world.add_collision_pair('box:pigeon', box, None)
     game_world.add_collision_pair('box:boss', box, None)
     game_world.add_collision_pair('box:attack', box, None)
+    game_world.add_collision_pair('box:night', box, None)
     spawn_tapes()
     spawn_hazards()
     # 경비원은 한 번 만들고 리셋 때 처음 위치로

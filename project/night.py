@@ -3,7 +3,9 @@
 import camera
 import config
 import day
+import game_framework
 import game_world
+import hazard
 import parts
 from tiles import Platform
 
@@ -36,6 +38,17 @@ def spawn(level, box):
             else:
                 obj = Drone(left, tile, value['x'], box)
             game_world.add_object(obj, game_world.LAYER_ITEM)
+            game_world.add_collision_pair('box:night', None, obj)
+
+
+def moving():
+    # 방해물이 움직이는지: 방해 요소가 켜져 있고(H) 밤 진행·밤 끝 중 (패배하면 그 자리에 멈춤)
+    return hazard.enabled and day.phase in ('night', 'night_end')
+
+
+def judging():
+    # 걸리는지 판정: 방해 요소가 켜져 있고 밤 진행 중일 때만
+    return hazard.enabled and day.phase == 'night'
 
 
 def lose(obj, box):
@@ -65,7 +78,18 @@ class Drunk:
         self.box = box
 
     def update(self):
-        pass
+        # 구간 끝에 닿으면 DRUNK_TURN_PAUSE 멈췄다가 돌아섬
+        if not moving():
+            return
+        dt = game_framework.frame_time
+        if self.pause > 0:
+            self.pause -= dt
+            return
+        self.x += self.dir * config.DRUNK_SPEED * dt
+        if (self.dir > 0 and self.x >= self.x_max) or (self.dir < 0 and self.x <= self.x_min):
+            self.x = min(max(self.x, self.x_min), self.x_max)
+            self.dir = -self.dir
+            self.pause = config.DRUNK_TURN_PAUSE
 
     def draw(self):
         draw_world_rect(*self.get_bb(), config.DRUNK_COLOR)
@@ -75,7 +99,9 @@ class Drunk:
         return self.x - half, config.ROAD_Y, self.x + half, config.ROAD_Y + config.DRUNK_BB_H
 
     def handle_collision(self, group, other):
-        pass
+        # 몸끼리 겹치면 (층 검사 없음: 위에서 떨어지거나 300 받침 위에 있어도)
+        if judging():
+            lose(self, other)
 
 
 class Cat:
