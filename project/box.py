@@ -46,8 +46,8 @@ def is_fall(box, event):
 
 
 def stunned(box, event):
-    # 시작 층보다 한 층 아래의 최소 높이 이하에 착지해야 기절 (도로 층에서 출발하면 없음)
-    return event[0] == 'DONE' and box.floor > 0 and box.y <= config.FLOOR_YS[box.floor - 1] + 1
+    # 지붕 층에서 출발해 도로 층에 착지할 때만 기절 (아래 점프·실수 추락 공통, 한 층은 기절 없음)
+    return event[0] == 'DONE' and box.floor == 2 and floor_of(box.y) == 0
 
 
 def landed(box, event):
