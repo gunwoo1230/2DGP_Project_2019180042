@@ -103,7 +103,7 @@ class Idle:
 
     @staticmethod
     def draw(box):
-        if box.draw_slowed():
+        if box.draw_land_pose() or box.draw_slowed():
             return
         draw_box(box.sheet, 'idle', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
@@ -129,7 +129,7 @@ class Walk:
 
     @staticmethod
     def draw(box):
-        if box.draw_slowed():
+        if box.draw_land_pose() or box.draw_slowed():
             return
         draw_box(box.sheet, 'walk', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
@@ -150,7 +150,8 @@ class Jump:
             if event and event[0] == 'DROP':
                 box.space_buffer = 0.0
                 box.drop_ignore = box.ground    # 뚫고 내려가는 발판은 DROP_CLEAR 아래로 내려갈 때까지 무시
-        box.jump_vy = box.vy    # 점프 시작 속도 (그림을 넘기는 기준)
+        box.jump_vy = box.vy    # 점프 시작 속도 (0이면 차고 오르지 않음: 준비 그림 없음)
+        box.jump_time = 0.0
         box.ground = None
         box.on_accel_ground = False
         # 출발 높이가 속한 층이 시작 층
@@ -165,18 +166,21 @@ class Jump:
 
     @staticmethod
     def do(box):
+        box.jump_time += game_framework.frame_time
         # 착지를 먼저 봄: 시작 층 높이에 내려앉는 순간이 추락이 되지 않게
         if box.move_in_air():
+            box.land_pose = config.JUMP_LAND_TIME      # 서 있기·걷기가 잠깐 '땅바닥' 그림
             box.state_machine.handle_event(('DONE', None))
         elif box.y < box.floor_y:
             box.state_machine.handle_event(('FALL', None))
 
     @staticmethod
     def sheet_frame(box):
-        # 상승은 jump 1 -> 2, 정점은 jump 3 -> 4, 하강은 착지까지 jump 4 유지
-        if box.vy > config.JUMP_APEX_VY:
-            return 0 if box.vy > (box.jump_vy + config.JUMP_APEX_VY) / 2 else 1
-        return 2 if box.vy >= 0 else 3
+        # jump 1 준비 (차고 오른 직후 JUMP_PREP_TIME) -> 2 점프 중 (올라가는 동안) -> 3 최고점부터 땅에 닿을 때까지
+        # jump 4 땅바닥은 착지 뒤 서 있기·걷기가 그림 (land_pose)
+        if box.jump_vy > 0 and box.jump_time < config.JUMP_PREP_TIME:
+            return 0
+        return 1 if box.vy > 0 else 2
 
     @staticmethod
     def draw(box):
@@ -562,6 +566,13 @@ class Box:
         else:
             self.puddle_after = 0.0
 
+    def draw_land_pose(self):
+        # 점프 착지 직후: jump 4 (땅바닥)
+        if self.land_pose <= 0:
+            return False
+        draw_box(self.sheet, 'jump', 3, camera.to_screen(self.x), self.y, flip=self.face_dir < 0)
+        return True
+
     def draw_slowed(self):
         # 물웅덩이로 느려진 동안(웅덩이 안 + 나온 뒤 PUDDLE_AFTER)은 땅 위에서 계속 피격 그림 (멈추지는 않음)
         if self.puddle_after <= 0:
@@ -642,6 +653,7 @@ class Box:
         if self.frozen:
             return
         self.slam_cooldown = max(self.slam_cooldown - game_framework.frame_time, 0)
+        self.land_pose = max(self.land_pose - game_framework.frame_time, 0)
         self.invincible = max(self.invincible - game_framework.frame_time, 0)
         self.update_puddle()
         self.state_machine.update()
