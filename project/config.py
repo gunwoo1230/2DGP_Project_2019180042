@@ -71,18 +71,18 @@ FLOOR_SPEEDS = (310, 330, 350)          # 도로·창틀·지붕 기본 속도 p
 ACCEL_RATE = 1.5                        # 가속 지붕 오른쪽 이동 배율
 LINE_RATE = 1.5                         # 빨랫줄 오른쪽 이동 배율
 ACCEL_RATES = {'accel': ACCEL_RATE, 'line': LINE_RATE}  # 가속 받는 발판 종류와 배율
-HOP_HEIGHT = 10                         # 걷기 깡충 높이(그림만)
 JUMP_H = 110                            # 점프 높이 px (고정, 발디딤 간격 90은 넘고 한 층 180은 못 넘음)
 JUMP_APEX_VY = 120                      # 상승 중 vy가 이 값 이하면 정점 그림 시작 (px/s)
 GRAVITY = 2400                          # px/s²
 AIR_ACCEL = 1080                        # px/s²
 BOX_BB_W, BOX_BB_H = 86, 66             # 충돌 박스
+BOX_DRAW_DY = -8                        # 박스 그림만 내려 그림 (px, 4도트): 인도·풀밭·지붕 윗면 가운데에 서 보이게, 충돌·발 위치는 그대로
 BOX_BODY_H = 81                         # 화면에 그려지는 몸통 높이
 ANIM_FPS_IDLE, ANIM_FPS_MOVE = 7, 10    # 애니메이션 속도
 ANIM_FPS_FALL, ANIM_FPS_RECOVER = 10, 7
+ANIM_FPS_HIT = 10                       # 피격·잡힘 그림 (한 번 재생)
 STUN_PX_PER_SEC = 180                   # 떨어진 높이 180px당 1초 멈춤
-DIZZY_FPS, DIZZY_GAP = 6, 18            # 도는 별 속도, 머리 위 간격(px)
-HIT_POSE_TIME = 0.25                    # 피격 그림을 보여 주는 시간 (초), 그 뒤 fall 그림
+DIZZY_FX_DY = 20                        # 기절 별(dizzy-stars) 원점: 박스 발에서 위로 (별 고리가 머리 위 약 100px)
 HIT_KNOCK_VX, HIT_KNOCK_VY = 120, 200   # 피격 때 뒤로 밀리는 가로 속도, 살짝 튀는 세로 속도 (px/s)
 HIT_INVINCIBLE, HIT_BLINK = 0.5, 0.1    # 피격 기절이 끝난 뒤 무적 시간, 그동안 깜빡이는 간격 (초)
 INPUT_BUFFER_TIME = 0.15                # 미리 누른 키를 기억하는 시간 (초)
@@ -125,7 +125,7 @@ CAUGHT_TIME = 1                         # 잡힌 뒤 멈춤 시간 (초)
 # 몸통박치기
 SLAM_DIST, SLAM_TIME, SLAM_COOLDOWN = 130, 0.22, 0.5    # px, 초, 초
 SLAM_RETURN_TIME, SLAM_BOUNCE_H = 0.25, 16              # 돌아오는 시간(초), 튕김 높이(px, 그림만)
-SLAM_SX, SLAM_SY, SLAM_ROT = 1.2, 0.85, 0.15            # 임시 그림 배율, 기울기(rad)
+SLAM_WINDUP, SLAM_IMPACT = 0.25, 0.8                    # 돌진 시간 중 준비 장·부딪힘 장으로 넘어가는 비율
 
 # 보스 무대 (한 화면 공원, 카메라 고정)
 BOSS_STAGE_RIGHT = 1580                 # 보스 무대 오른쪽 끝 (= 플레이 칸 오른쪽, 카메라 max_x = 0)

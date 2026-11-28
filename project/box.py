@@ -10,7 +10,7 @@ import game_framework
 import game_world
 import hazard
 from fx_sheet import FxPlayer
-from sprite_data import BOX_ANIM, art, draw_box, draw_item
+from sprite_data import BOX_IMAGE, box_frames, draw_box
 from state_machine import StateMachine
 from tape import TapePickupFx
 
@@ -93,7 +93,7 @@ class Idle:
 
     @staticmethod
     def do(box):
-        n = BOX_ANIM['idle'][1]
+        n = box_frames('idle')
         box.frame = (box.frame + config.ANIM_FPS_IDLE * game_framework.frame_time) % n
 
     @staticmethod
@@ -104,13 +104,11 @@ class Idle:
 
 
 class Walk:
-    FRAMES = BOX_ANIM['jump'][1]
-    CYCLE_TIME = FRAMES / config.ANIM_FPS_MOVE  # 애니 한 바퀴에 깡충 1번
+    FRAMES = box_frames('walk')     # 깡충 뛰는 높이는 그림에 들어 있음
 
     @staticmethod
     def enter(box, event):
         box.frame = 0
-        box.walk_time = 0.0
 
     @staticmethod
     def exit(box, event):
@@ -123,18 +121,12 @@ class Walk:
         box.x += box.vx * dt
         box.clamp_x()
         box.frame = (box.frame + config.ANIM_FPS_MOVE * dt) % Walk.FRAMES
-        box.walk_time += dt
-
-    @staticmethod
-    def hop_offset(box):
-        # 깡충은 그림 위치만 움직임 (실제 y는 그대로)
-        return config.HOP_HEIGHT * abs(math.sin(math.pi * box.walk_time / Walk.CYCLE_TIME))
 
     @staticmethod
     def draw(box):
         if box.draw_slowed():
             return
-        draw_box(box.sheet, 'jump', box.frame, camera.to_screen(box.x), box.y + Walk.hop_offset(box), flip=box.face_dir < 0)
+        draw_box(box.sheet, 'walk', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
 
 class Jump:
@@ -183,7 +175,12 @@ class Jump:
 
 
 class Fall:
-    LAST_FRAME = BOX_ANIM['fall'][1] - 1
+    FRAMES = box_frames('fall')
+
+    @staticmethod
+    def next_frame(frame, dt):
+        # 떨어지는 동안 반복
+        return (frame + config.ANIM_FPS_FALL * dt) % Fall.FRAMES
 
     @staticmethod
     def enter(box, event):
@@ -195,8 +192,7 @@ class Fall:
 
     @staticmethod
     def do(box):
-        # 한 번 재생하고 마지막 장 유지
-        box.frame = min(box.frame + config.ANIM_FPS_FALL * game_framework.frame_time, Fall.LAST_FRAME)
+        box.frame = Fall.next_frame(box.frame, game_framework.frame_time)
         if box.move_in_air():
             box.state_machine.handle_event(('DONE', None))
 
@@ -205,25 +201,19 @@ class Fall:
         draw_box(box.sheet, 'fall', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
 
-class DizzyFx:
-    # 회복 중 머리 위 도는 별
-    image = None
-
+class DizzyFx(FxPlayer):
+    # 회복 중 머리 위 도는 별 (pixelfx dizzy-stars, 반복), 박스를 따라다님
     def __init__(self, box):
-        if DizzyFx.image is None:
-            DizzyFx.image = load_image(art('resource/item_sheet.png'))
+        super().__init__('dizzy-stars', box.x, box.y + config.BOX_DRAW_DY + config.DIZZY_FX_DY, config.FX_SCALE)
         self.box = box
-        self.time = 0.0
 
     def update(self):
         # 디버그 키는 exit 없이 상태를 바꾸므로 직접 확인해서 지움
         if self.box.state_machine.cur is not Recover:
             game_world.remove_object(self)
-        self.time += game_framework.frame_time
-
-    def draw(self):
-        draw_item(DizzyFx.image, 'dizzy', self.time * config.DIZZY_FPS, camera.to_screen(self.box.x),
-                  self.box.y + config.BOX_BODY_H + config.DIZZY_GAP)
+            return
+        super().update()
+        self.x, self.y = self.box.x, self.box.y + config.BOX_DRAW_DY + config.DIZZY_FX_DY
 
     def get_bb(self):
         pass
@@ -238,7 +228,7 @@ class FullFx:
 
     def __init__(self, box):
         if FullFx.image is None:
-            FullFx.image = load_image(art('resource/ui_full.png'))
+            FullFx.image = load_image('resource/ui_full.png')
         self.box = box
         self.time = 0.0
 
@@ -263,6 +253,9 @@ class FullFx:
 
 
 class Recover:
+    # 착지(land) 그림을 먼저 한 번 재생하고 recover 반복
+    LAND_TIME = box_frames('land') / config.ANIM_FPS_FALL
+
     @staticmethod
     def enter(box, event):
         box.frame = 0
@@ -273,7 +266,8 @@ class Recover:
             box.stun_time *= box.hit_stun_scale     # 피격 종류별 배율 (비둘기는 짧게)
         if box.fixed_stun is not None:
             box.stun_time = box.fixed_stun          # 보스 공격: 떨어진 높이와 상관없이 짧게
-        game_world.add_object(DizzyFx(box), game_world.LAYER_FX)
+        if config.EFFECTS:
+            game_world.add_object(DizzyFx(box), game_world.LAYER_FX)
 
     @staticmethod
     def exit(box, event):
@@ -286,18 +280,23 @@ class Recover:
     @staticmethod
     def do(box):
         dt = game_framework.frame_time
-        box.frame = (box.frame + config.ANIM_FPS_RECOVER * dt) % BOX_ANIM['recover'][1]
         box.recover_time += dt
+        if box.recover_time >= Recover.LAND_TIME:    # 착지 그림이 끝난 뒤부터 어지러움 반복
+            box.frame = (box.frame + config.ANIM_FPS_RECOVER * dt) % box_frames('recover')
         if box.recover_time >= box.stun_time:
             box.state_machine.handle_event(('DONE', None))
 
     @staticmethod
     def draw(box):
-        draw_box(box.sheet, 'recover', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
+        if box.recover_time < Recover.LAND_TIME:
+            draw_box(box.sheet, 'land', int(box.recover_time * config.ANIM_FPS_FALL), camera.to_screen(box.x), box.y,
+                     flip=box.face_dir < 0)
+        else:
+            draw_box(box.sheet, 'recover', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
 
 class Get:
-    FRAMES = BOX_ANIM['get'][1]
+    FRAMES = box_frames('get')
 
     @staticmethod
     def enter(box, event):
@@ -369,20 +368,25 @@ class Slam:
             box.clamp_x()
 
     @staticmethod
-    def draw(box):
+    def art_frame(box):
+        # 몸통박치기 그림: 준비 -> 돌진 -> 부딪힘, 돌아올 때 마지막 장
         if box.slam_returning:
-            # 튕김은 그림 위치만 움직임 (실제 y는 그대로), 진행 방향 반대로 기울임
-            hop = config.SLAM_BOUNCE_H * math.sin(math.pi * Slam.return_ratio(box))
-            draw_box(box.sheet, 'slam', 0, camera.to_screen(box.x), box.y + hop, flip=box.slam_dir < 0,
-                     rot=box.slam_dir * config.SLAM_ROT)
-        else:
-            # 진행 방향으로 기울임 (rot 양수가 반시계)
-            draw_box(box.sheet, 'slam', 0, camera.to_screen(box.x), box.y, flip=box.slam_dir < 0,
-                     sx=config.SLAM_SX, sy=config.SLAM_SY, rot=-box.slam_dir * config.SLAM_ROT)
+            return 3
+        p = box.slam_time / config.SLAM_TIME
+        return 0 if p < config.SLAM_WINDUP else 1 if p < config.SLAM_IMPACT else 2
+
+    @staticmethod
+    def draw(box):
+        # 돌아올 때 튕김 높이만 그림 위치에 더함 (실제 y는 그대로)
+        hop = config.SLAM_BOUNCE_H * math.sin(math.pi * Slam.return_ratio(box)) if box.slam_returning else 0
+        draw_box(box.sheet, 'slam', Slam.art_frame(box), camera.to_screen(box.x), box.y + hop, flip=box.slam_dir < 0)
 
 
 class Hit:
     # 방해 요소에 맞음: 뒤로 밀리며 모든 발판을 통과해 도로까지 떨어짐, 좌우 조작 없음
+    FRAMES = box_frames('hit')
+    POSE_TIME = FRAMES / config.ANIM_FPS_HIT    # 피격 그림을 한 번 재생하는 시간, 그 뒤 fall 그림
+
     @staticmethod
     def enter(box, event):
         box.frame = 0
@@ -407,24 +411,28 @@ class Hit:
     def do(box):
         dt = game_framework.frame_time
         box.hit_time += dt
-        if box.hit_time >= config.HIT_POSE_TIME:
-            box.frame = min(box.frame + config.ANIM_FPS_FALL * dt, Fall.LAST_FRAME)
+        if box.hit_time >= Hit.POSE_TIME:
+            box.frame = Fall.next_frame(box.frame, dt)
         if box.move_in_air(control=False, kinds=('road',)):
             box.state_machine.handle_event(('DONE', None))
 
     @staticmethod
     def draw(box):
-        if box.hit_time < config.HIT_POSE_TIME:
-            draw_box(box.sheet, 'hit', 0, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
+        if box.hit_time < Hit.POSE_TIME:
+            frame = min(int(box.hit_time * config.ANIM_FPS_HIT), Hit.FRAMES - 1)
+            draw_box(box.sheet, 'hit', frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
         else:
             draw_box(box.sheet, 'fall', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
 
 class Caught:
     # 경비원에게 잡힘: 그 자리에 멈춤, 규칙이 없어 입력을 받지 않음
+    FRAMES = box_frames('caught')    # 그림이 없으면 hit 그림 (마지막 장 = 눈물)
+
     @staticmethod
     def enter(box, event):
         box.vx, box.vy = 0.0, 0.0
+        box.caught_time = 0.0
 
     @staticmethod
     def exit(box, event):
@@ -432,11 +440,13 @@ class Caught:
 
     @staticmethod
     def do(box):
-        pass
+        box.caught_time += game_framework.frame_time
 
     @staticmethod
     def draw(box):
-        draw_box(box.sheet, 'hit', 0, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
+        # 한 번 재생하고 마지막 장 유지
+        frame = min(int(box.caught_time * config.ANIM_FPS_HIT), Caught.FRAMES - 1)
+        draw_box(box.sheet, 'caught', frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
 
 GROUND_STATES = (Idle, Walk, Get)   # 발밑 검사를 하는 상태 (Slam은 돌아온 뒤 검사)
@@ -444,7 +454,7 @@ GROUND_STATES = (Idle, Walk, Get)   # 발밑 검사를 하는 상태 (Slam은 �
 
 class Box:
     def __init__(self, hud, level):
-        self.sheet = load_image(art('resource/box_sheet.png'))
+        self.sheet = load_image(BOX_IMAGE)
         self.hud = hud
         self.level = level
         self.zone = 'chase'
@@ -656,7 +666,8 @@ class Box:
         # pixelfx 이펙트 한 번 (월드 좌표, (x, y) = 이펙트 원점), config.EFFECTS로 모두 끔
         # layer: 기본은 박스 위, LAYER_ITEM이면 박스 밑 (물웅덩이보다는 위)
         if config.EFFECTS and os.path.exists(f'resource/fx/{name}.json'):
-            fx = FxPlayer(name, x, y, config.FX_SCALE if scale is None else scale, flip=self.face_dir < 0)
+            # 박스 그림을 BOX_DRAW_DY만큼 내려 그리므로 발밑 효과도 같이 내림
+            fx = FxPlayer(name, x, y + config.BOX_DRAW_DY, config.FX_SCALE if scale is None else scale, flip=self.face_dir < 0)
             game_world.add_object(fx, layer)
             return fx
         return None
