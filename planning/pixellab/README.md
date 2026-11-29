@@ -2,7 +2,7 @@
 
 > Claude Code가 PixelLab API로 캐릭터 애니메이션을 직접 만들 때 보는 문서입니다.
 > 지금까지 사람이 PixelLab 웹(Pixelorama)으로 시험하며 정한 규칙·기준 그림·결과를 모아 두었습니다.
-> 캐릭터별 문서: [box.md](box.md) · [guard.md](guard.md) · [janitor.md](janitor.md) · 게임에 넣는 법: [integration.md](integration.md)
+> 캐릭터별 문서: [box.md](box.md) · [guard.md](guard.md) · [janitor.md](janitor.md) · [night.md](night.md) (밤 방해물) · 게임에 넣는 법: [integration.md](integration.md)
 
 ## 1. 흐름
 1. **GPT**로 캐릭터 기준 그림 1장 (이미 끝남 → `source/`)
@@ -24,6 +24,9 @@
 | `box_front_ref.png` | 128×128 | 1칸 = 2px | 그대로 | 정면 (south), 줍기(get) 전용 |
 | `guard_ref.png` | 128×128 | 43×96칸, **1칸 = 1px** | ×2 (키 192) | 거의 정면 → east로 만들어야 함 |
 | `janitor_ref.png` | 128×128 | 59×96칸, **1칸 = 1px** | ×2 (키 192) | 왼쪽 (west) |
+| `drunk_ref.png` | 128×128 | 70×96칸, 1칸 = 1px | ×2 (키 192) | 오른쪽 (east) |
+| `cat_sleep_ref.png` / `cat_stand_ref.png` | 64×64 | 35×22칸 / 40×27칸, 1칸 = 1px | ×2 | 오른쪽 (east) |
+| `drone_ref.png` | 128×128 | 76×35칸, 1칸 = 1px | ×2 (152×70) | 오른쪽 (east) |
 - **게임 도트 크기 = 1칸 화면 2px** (11/23 결정, 예전 3px에서 바꿈)
 - 경비원 키 = 환경미화원 키 (둘 다 화면 192px)
 - 박스는 1칸 = 2px로 넣어서 결과가 곧 화면 크기, 사람 둘은 1칸 = 1px로 넣어서 결과를 2배로 키움 (같은 도트 크기가 됨)
@@ -53,4 +56,5 @@
 |---|---|---|
 | 박스 | idle, walk, jump, fall, land, recover, hit(2개), slam(2개), get(v1 그대로) — `results/box/` | caught, 게임 시트로 합치기 |
 | 경비원 | 기준 그림 | east 방향 만들기, run, tired, (밤) run_light |
+| 밤 방해물 (11/29) | 기준 그림 4장 (`refs/drunk_ref`, `cat_sleep_ref`, `cat_stand_ref`, `drone_ref`) | ① 취객 walk·sway, 고양이 sleep, 드론 hover → ② 패배 장면용 ([night.md](night.md)) |
 | 환경미화원 | idle, walk, sweep, dustpan, slam, hit, down — `results/janitor/final/`, 게임 시트 `resource/parts/boss.png` (11/28) | angry |
