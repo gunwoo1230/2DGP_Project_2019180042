@@ -239,8 +239,8 @@ class Hud:
         y = config.UI_HEADER_Y
         if bump and self.pop_time < config.SCORE_BUMP_TIME:
             y += config.SCORE_BUMP_H * math.sin(math.pi * self.pop_time / config.SCORE_BUMP_TIME)
-        days = max(day.day_count, m // (24 * 60))     # 밤 끝 문구 동안(24시간이 찼지만 날짜는 다음 날에 오름)도 N일 0시간
-        for n, x in ((days, config.UI_DAY_X), (m // 60 % 24, config.UI_HOUR_X), (m % 60, config.UI_MIN_X)):
+        days, hours, mins = day.dhm(m)
+        for n, x in ((days, config.UI_DAY_X), (hours, config.UI_HOUR_X), (mins, config.UI_MIN_X)):
             font_data.draw_number(self.font, n, x, y)
 
     def draw_score_pop(self):

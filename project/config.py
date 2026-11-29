@@ -258,6 +258,23 @@ RESULT_IMG_W, RESULT_IMG_H = 1560, 700  # 그림 칸 전체 (크기가 다른 �
 RESULT_MISSING_COLOR = (250, 246, 236, 1.0)   # 그림 파일이 없을 때 그림 칸을 덮는 종이색
 RESULT_MISSING_TEXT_SIZE = 40           # 그때 가운데 "result_<cause>.png 준비 중" 글자 크기
 RESULT_MISSING_TEXT_COLOR = (90, 90, 110)
+RESULT_STAMP_DELAY = 0.3                # 사유 문장을 다 쓴 뒤 도장까지 (초)
+RESULT_STAMP_TIME, RESULT_STAMP_BLEED_TIME = 0.15, 0.1   # 도장이 내려와 닿는 시간 (가속), 닿은 뒤 번졌다 돌아오는 시간
+RESULT_STAMP_START_SCALE, RESULT_STAMP_START_ALPHA = 2.5, 0.3     # 도장이 나타날 때 크기 배율·알파
+RESULT_STAMP_BLEED = 1.06               # 닿은 뒤 잉크가 번지듯 커지는 배율
+RESULT_STAMP_X, RESULT_STAMP_Y = 1390, 280    # 도장 가운데 (그림 칸 오른쪽 아래)
+RESULT_STAMP_SIZE = 320                 # 도장 크기 (resource/result/stamp.png, 안쪽 빈 원 지름 약 210)
+RESULT_STAMP_OFFSET = {'guard': (0, 0), 'janitor': (0, 0), 'cat': (0, 0), 'drunk': (0, 0), 'drone': (0, 0)}  # 그림마다 도장 자리 조정
+RESULT_STAMP_INNER, RESULT_STAMP_TEXT_MARGIN = 210, 14   # 글자가 들어갈 안쪽 원 지름, 원 안쪽 여백 (넘치면 글자를 줄임)
+RESULT_STAMP_TEXT = (('label', 22, 48), ('day', 36, 8), ('time', 28, -38))  # 도장 글자: (줄, 크기, 가운데에서 높이) '도망친 시간' / 'N일' / 'N시간 N분'
+RESULT_STAMP_RINGS = ((126, 146), (111, 118))     # stamp.png가 없을 때 코드로 그리는 원 테두리 두 줄 (안·바깥 반지름)
+RESULT_INK = (214, 24, 24)              # 도장 글자 색 (테두리 빨강에 맞춤)
+RESULT_STAMP_PAPER = 0.65               # 도장 밑 종이 원 알파 (밤 그림에서도 빨간 도장이 보이게)
+RESULT_STAMP_PAPER_SIZE = 0.84          # 종이 원 지름 = 도장 크기의 이 배율 (도장과 같이 커졌다 줄어듦)
+RESULT_STAMP_PAPER_COLOR = (253, 251, 245)   # #FDFBF5
+RESULT_SHAKE = (0.15, 6)                # 도장이 닿는 순간 흔들림 (초, px)
+RESULT_KEY_DELAY, RESULT_ARROW_BLINK = 0.4, 0.5   # 도장이 닿은 뒤 화살표·아무 키까지, 화살표 깜빡임 간격 (초)
+RESULT_ARROW_X, RESULT_ARROW_Y = UI_TIP_X + 23 * 65, UI_TIP_Y    # 원고지 24번째 칸 가운데 (칸 폭 65 = font_data.draw_tip)
 NIGHT_TEXT_SIZE = 72                    # 밤 끝 문구 글자 크기 (Gaegu Bold)
 NIGHT_TEXT_COLOR = (252, 248, 232)      # 문구 글자 색 (종이색), 그림자는 아래
 NIGHT_TEXT_SHADOW, NIGHT_TEXT_SHADOW_DY = (40, 40, 64), 4
