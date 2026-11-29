@@ -49,6 +49,9 @@ JOBS = [
         'building_wide_a', 'building_narrow_a', 'building_accel_a', 'building_narrow_pole',
         'pipe', 'pipe_bracket', 'pole', 'pole_peg', 'sill', 'window', 'window_lit', 'window_open',
         'pigeon_sit', 'pigeon_fly1', 'pigeon_fly2')],
+    ('parts/night_drunk.png', FG, (256, 256)),     # 밤 방해물 (tools/pixelart/make_night_px.py가 도트 시트를 pixel_src에 씀)
+    ('parts/night_cat.png', FG, (128, 128)),
+    ('parts/night_drone.png', FG, (256, 256)),
     *[(f'parts/bg_sky_{n}.png', SKY, None) for n in ('dawn', 'morning', 'day', 'afternoon', 'evening')],
     *[(f'parts/{n}.png', FAR, None) for n in ('bg_mountain', 'bg_city', 'bg_town', 'bg_park_far')],
     ('parts/bg_park_near.png', NEAR, None),

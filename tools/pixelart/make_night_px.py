@@ -1,6 +1,8 @@
 # PixelLab 밤 방해물 결과(planning/pixellab/results/night/)를 게임 시트로
-# -> resource/parts/night_drunk.png/.json, night_cat.png/.json, night_drone.png/.json
+# -> 도트 시트 planning/pixel_src/parts/night_drunk·night_cat·night_drone.png (크레용 변환 원본)
+#    + resource/parts/같은 이름.json
 # 저장소 루트에서: python tools/pixelart/make_night_px.py [--debug 폴더]
+#   그다음 python tools/crayon/build.py --only night  -> resource/parts/night_*.png (게임이 쓰는 크레용 그림)
 # 규칙: planning/pixellab/integration.md, night.md
 #   - 원본 1칸 = 1px -> NEAREST 정확히 2배 (게임 도트 1칸 = 화면 2px)
 #   - 원본은 이미 칸마다 바닥선·몸 가운데가 맞춰져 있음 -> 그림(색·모양·위치)은 그대로 옮기고 기준점만 잼
@@ -17,7 +19,8 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pixelfx'))
 from fx import read_png, write_png  # noqa: E402
 
 SRC = os.path.join(ROOT, 'planning', 'pixellab', 'results', 'night')
-OUT = os.path.join(ROOT, 'resource', 'parts')
+OUT = os.path.join(ROOT, 'resource', 'parts')                  # json
+OUT_PX = os.path.join(ROOT, 'planning', 'pixel_src', 'parts')   # 도트 시트 (크레용 변환 원본)
 K = 2                   # 원본 1px -> 화면 2px
 TORSO = (0.30, 0.65)    # 몸 가운데를 재는 높이 (발에서 키의 비율)
 DENSE = 0.7             # 그 높이에서 이 비율 이상 채워진 열만 몸으로 봄 (가방·팔·꼬리는 빠짐)
@@ -123,7 +126,7 @@ def build(name, debug_dir=None):
                         px, py = k * cw + x * K + dx, row * ch + y * K + dy
                         out[py][px * 4:px * 4 + 4] = bytes(p)
         info_anims[anim] = {'row': row, 'frames': len(frames), 'fps': fps, 'loop': loop}
-    write_png(os.path.join(OUT, name + '.png'), W, H, out)
+    write_png(os.path.join(OUT_PX, name + '.png'), W, H, out)
     info = {
         'cell': [cw, ch], 'anchor': [ax, ay], 'face': 'right', 'grid_px': K,
         'note': '한 줄 = 한 동작 (위에서부터), 오른쪽을 봄, anchor = 칸 왼쪽 아래에서 잰 '
