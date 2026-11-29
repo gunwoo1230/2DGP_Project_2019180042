@@ -1,4 +1,5 @@
 # 건물 타일: 타일 정의, 발판, 타일 그리기
+import math
 
 from pico2d import load_image
 
@@ -78,13 +79,16 @@ def load_images():
 
 
 def draw_rope(x0, y0, x1, y1):
-    # 빨랫줄 (화면 좌표, 윗면이 선분): 3px 칸 계단
+    # 빨랫줄 (화면 좌표, 윗면이 선분): 가로 무늬가 같은 줄 그림 한 장을 선분 길이로 늘이고 기울여 한 번에 그림
+    # (예전엔 3px 칸마다 따로 그려 프레임마다 그리기 호출이 백 번 넘게 늘었음)
     image = images['line']
-    n = max(1, round((x1 - x0) / 3))
-    for i in range(n):
-        y = y0 + (y1 - y0) * (i + 0.5) / n
-        top = y0 + round((y - y0) / 3) * 3
-        image.draw(x0 + i * 3 + 1.5, top - image.h / 2)
+    length = math.hypot(x1 - x0, y1 - y0)
+    rad = math.atan2(y1 - y0, x1 - x0)
+    # 윗면이 선분에 오도록 가운데를 선분에서 수직 아래로 반 두께만큼
+    half = image.h / 2
+    cx = (x0 + x1) / 2 + math.sin(rad) * half
+    cy = (y0 + y1) / 2 - math.cos(rad) * half
+    image.composite_draw(rad, '', cx, cy, length, image.h)
 
 
 def build_tile(name, rng):

@@ -8,11 +8,13 @@ from sdl2 import SDL_BLENDMODE_MOD, SDL_SetTextureBlendMode
 import camera
 import config
 import day
+import fx_sheet
 import game_framework
 import game_world
 import boss as boss_mod
 import hazard
 import night
+import parts
 from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
 from dummy import Dummy
@@ -197,6 +199,9 @@ def to_night():
 def init():
     global hud, box, level, guard, show_collision_boxes, paper
     show_collision_boxes = False
+    # 그림·이펙트를 처음 나올 때 읽지 않고 미리 (낮 맵에서 새 건물이 나올 때마다 한 프레임씩 끊기던 것)
+    parts.preload()
+    fx_sheet.preload()
     paper = None
     if config.PAPER:
         # 종이 결: 곱하기로 덮어 밝은 곳에만 알갱이가 보이고 그림 색은 거의 그대로

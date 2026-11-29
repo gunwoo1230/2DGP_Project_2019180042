@@ -16,6 +16,7 @@ with open(PARTS_DIR + 'parts.json', encoding='utf-8') as f:
     INFO = json.load(f)
 
 images = {}
+_exists = {}    # 이름: 그림 파일이 있는지 (타일마다 매 프레임 묻으므로 디스크는 한 번만 봄)
 
 
 def size(name):
@@ -25,7 +26,16 @@ def size(name):
 
 def exists(name):
     # 그림 파일이 있는지 (새 그림이 아직 없으면 원래 그림으로 대신 그릴 때)
-    return os.path.exists(PARTS_DIR + name + '.png')
+    if name not in _exists:
+        _exists[name] = os.path.exists(PARTS_DIR + name + '.png')
+    return _exists[name]
+
+
+def preload():
+    # 그림을 모두 미리 불러옴: 처음 화면에 나올 때 PNG를 읽느라 한 프레임이 13 ~ 75ms 튀던 것을 막음
+    for name in os.listdir(PARTS_DIR):
+        if name.endswith('.png'):
+            image(name[:-4])
 
 
 def image(name):

@@ -5,7 +5,9 @@ SCREEN_W, SCREEN_H = 1600, 900
 PLAY_LEFT, PLAY_RIGHT = 20, 1580        # 플레이 칸 좌우
 PLAY_BOTTOM, PLAY_TOP = 110, 810        # 플레이 칸 아래·위
 ROAD_Y, LEDGE_Y, ROOF_Y = 210, 390, 570 # 층 높이: 도로, 창틀, 지붕
-SPRITE_SCALE = 0.6                      # ui_full.png("가득 참!") 그리기 배율 (다른 그림은 이미 화면 크기)
+VSYNC = True                            # 화면 주사율에 맞춰 그림 (수직 동기화). 끄면 60Hz 화면에서 초당 100장 가까이 그려
+                                        # 화면 한 번에 한 번 또는 두 번 움직여 이동이 덜컥거리고 화면이 찢어짐 (켜면 가끔 한 장을 놓쳐 30ms)
+SPRITE_SCALE = 0.6                     # ui_full.png("가득 참!") 그리기 배율 (다른 그림은 이미 화면 크기)
 
 # 맵·카메라
 TILE_W = 600                            # 타일 폭

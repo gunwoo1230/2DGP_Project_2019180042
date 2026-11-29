@@ -2,6 +2,7 @@
 # JSON은 Aseprite 형식 + meta.pixelfx (fps, loop, frameSize, pivot)
 #   game_world.add_object(FxPlayer('heavy-landing', x, y), game_world.LAYER_FX)
 import json
+import os
 
 from pico2d import load_image
 
@@ -31,6 +32,13 @@ def get_sheet(name):
     if name not in _sheets:
         _sheets[name] = FxSheet(name)
     return _sheets[name]
+
+
+def preload():
+    # 이펙트 시트를 모두 미리 불러옴 (첫 점프·첫 착지 때 PNG를 읽느라 끊기지 않게)
+    for name in os.listdir('resource/fx'):
+        if name.endswith('.json'):
+            get_sheet(name[:-5])
 
 
 class FxPlayer:
