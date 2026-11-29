@@ -14,9 +14,7 @@ BOX_W, BOX_H = _info['cell']
 BOX_ANCHOR = tuple(_info['anchor'])     # 칸 왼쪽 아래에서 잰 '박스 바닥 가운데'
 BOX_ANIM = {name: (a['bottom'], a['frames']) for name, a in _info['anim'].items()}     # 이름: (행의 bottom, 장 수)
 BOX_LOOP = {name for name, a in _info['anim'].items() if a.get('loop')}
-BOX_TEMP_POSE = {           # 그림이 아직 없는 동작은 다른 그림으로 대신 (그림이 오면 여기서 지움)
-    'caught': 'hit',
-}
+BOX_TEMP_POSE = {}          # 그림이 아직 없는 동작은 다른 그림으로 대신 ({'동작': '대신 쓸 동작'}, 그림이 오면 여기서 지움)
 
 
 def box_frames(anim):

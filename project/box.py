@@ -438,30 +438,6 @@ class Hit:
             draw_box(box.sheet, 'fall', box.frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
 
 
-class Caught:
-    # 경비원에게 잡힘: 그 자리에 멈춤, 규칙이 없어 입력을 받지 않음
-    FRAMES = box_frames('caught')    # 그림이 없으면 hit 그림 (마지막 장 = 눈물)
-
-    @staticmethod
-    def enter(box, event):
-        box.vx, box.vy = 0.0, 0.0
-        box.caught_time = 0.0
-
-    @staticmethod
-    def exit(box, event):
-        pass
-
-    @staticmethod
-    def do(box):
-        box.caught_time += game_framework.frame_time
-
-    @staticmethod
-    def draw(box):
-        # 한 번 재생하고 마지막 장 유지
-        frame = min(int(box.caught_time * config.ANIM_FPS_HIT), Caught.FRAMES - 1)
-        draw_box(box.sheet, 'caught', frame, camera.to_screen(box.x), box.y, flip=box.face_dir < 0)
-
-
 GROUND_STATES = (Idle, Walk, Get)   # 발밑 검사를 하는 상태 (Slam은 돌아온 뒤 검사)
 
 
@@ -502,7 +478,6 @@ class Box:
         self.jump_vy = 0.0      # 점프 시작 속도
         self.exiting = False    # 낮 끝 연출로 화면 밖으로 나가는 중 (다시 시작·보스 구간에서 풀림)
         self.down_held = False  # ↓ 눌림
-        self.frozen = False     # 밤 패배: 그 자리·그 그림에서 멈춤 (update·입력 없음)
         self.drop_ignore = None     # 아래 점프로 뚫고 내려가는 중인 발판 (착지·발밑 검사에서 뺌)
         self.clear_puddle()
         self.clear_input()
@@ -534,7 +509,6 @@ class Box:
         self.near_tape = None
         self.slam_cooldown = 0.0
         self.drop_ignore = None
-        self.frozen = False
         self.clear_hit()
         self.clear_puddle()
         self.clear_input()
@@ -604,20 +578,10 @@ class Box:
         self.clear_puddle()
         self.state_machine.reset(Walk if self.dir != 0 else Idle)
 
-    def freeze(self):
-        # 밤 방해물에 걸림: 상태를 바꾸지 않고 지금 그림 그대로 멈춤 (reset까지)
-        self.frozen = True
-        self.vx, self.vy = 0.0, 0.0
-
-    def catch(self):
-        # 어느 상태에서든 바로 잡힘 (회복 중 도는 별은 스스로 지워짐)
-        self.clear_hit()
-        self.state_machine.reset(Caught)
-
     def hit(self, stun_scale=1.0):
-        # 방해 요소에 맞음 (방해 요소가 켜진 추격 구간에서, 이미 맞았거나 기절·잡힘·무적 중이 아니고, 도로에 서 있지 않을 때)
+        # 방해 요소에 맞음 (방해 요소가 켜진 추격 구간에서, 이미 맞았거나 기절·무적 중이 아니고, 도로에 서 있지 않을 때)
         # 정말 맞았으면 True (이펙트를 띄울지 정함)
-        if not hazard.enabled or self.zone != 'chase' or self.invincible > 0                 or self.state_machine.cur in (Hit, Recover, Caught):
+        if not hazard.enabled or self.zone != 'chase' or self.invincible > 0                 or self.state_machine.cur in (Hit, Recover):
             return False
         if self.state_machine.cur in GROUND_STATES and self.ground and self.ground.kind == 'road':
             return False
@@ -626,14 +590,13 @@ class Box:
         return True
 
     def boss_hit(self, from_x, knock_vx):
-        # 보스 공격에 맞음 (보스 구간, 무적·피격·기절·잡힘 중이 아닐 때): 테이프 -1, from_x 반대쪽으로 튕김, 맞은 순간부터 무적
-        # 마지막 테이프였으면 튕기지 않고 그 자리에 멈춤 (패배는 play_mode가 생명 0을 보고 처리), 정말 맞았으면 True
-        if self.zone != 'boss' or self.invincible > 0 or self.state_machine.cur in (Hit, Recover, Caught):
+        # 보스 공격에 맞음 (보스 구간, 무적·피격·기절 중이 아닐 때): 테이프 -1, from_x 반대쪽으로 튕김, 맞은 순간부터 무적
+        # 마지막 테이프였으면 튕기지 않음 (play_mode가 생명 0을 보고 결과 화면으로), 정말 맞았으면 True
+        if self.zone != 'boss' or self.invincible > 0 or self.state_machine.cur in (Hit, Recover):
             return False
         self.hud.lose_life()
         if self.hud.lives <= 0:
-            self.catch()
-            return True
+            return True     # 결과 화면으로 (게임 월드가 그 자리에서 멈추므로 튕기지 않음)
         direction = 1 if self.x >= from_x else -1
         self.knock = (direction * knock_vx, config.BOSS_KNOCK_VY)
         self.fixed_stun = config.BOSS_HIT_STUN
@@ -650,8 +613,6 @@ class Box:
         self.state_machine.reset(Jump)
 
     def update(self):
-        if self.frozen:
-            return
         self.slam_cooldown = max(self.slam_cooldown - game_framework.frame_time, 0)
         self.land_pose = max(self.land_pose - game_framework.frame_time, 0)
         self.invincible = max(self.invincible - game_framework.frame_time, 0)
@@ -681,8 +642,8 @@ class Box:
             self.drop_ignore = None
 
     def apply_pull(self):
-        # 쓰레받기 끌어당김: 땅·공중 모두, 맞음·기절·잡힘 중에는 안 끌림 (보스가 매 프레임 다시 정함)
-        if self.pull_vx and self.state_machine.cur not in (Hit, Recover, Caught):
+        # 쓰레받기 끌어당김: 땅·공중 모두, 맞음·기절 중에는 안 끌림 (보스가 매 프레임 다시 정함)
+        if self.pull_vx and self.state_machine.cur not in (Hit, Recover):
             self.x += self.pull_vx * game_framework.frame_time
             self.clamp_x()
         self.pull_vx = 0.0
@@ -816,8 +777,6 @@ class Box:
             self.update_dir(event)
         elif event.key == SDLK_DOWN:
             self.down_held = event.type == SDL_KEYDOWN
-        if self.frozen:
-            return      # 멈춘 동안은 눌림만 기록
         self.remember_input(event)
         if event.type == SDL_KEYDOWN and event.key == SDLK_SPACE and self.down_held and self.can_drop():
             self.state_machine.handle_event(('DROP', None))     # ↓ + Space: 보통 점프 대신 아래 점프

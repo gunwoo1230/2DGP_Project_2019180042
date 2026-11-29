@@ -211,9 +211,6 @@ class Boss:
     def do_down(self, dt):
         pass
 
-    def do_wait(self, dt):
-        pass
-
     def clamp(self):
         self.x = min(max(self.x, config.BOSS_ARENA_MIN_X), config.BOSS_ARENA_MAX_X)
 
@@ -379,7 +376,7 @@ class Boss:
     # ---------- 맞음·쓰러짐 ----------
     def take_hit(self):
         # 몸통박치기에 맞음: 무적·등장·쓰러짐 중이 아니면 체력 -1, 공격은 끊기지 않음 (빈틈·숨 고르기면 휘청 + 밀림)
-        if self.invincible > 0 or self.state in ('intro', 'down', 'wait'):
+        if self.invincible > 0 or self.state in ('intro', 'down'):
             return False
         self.damage()
         return True
@@ -404,11 +401,6 @@ class Boss:
         self.clear_attacks()
         self.set_state('down')
         spawn_fx('boss-down', self.x, config.ROAD_Y)
-
-    def wait(self):
-        # 박스가 짐: 그 자리에서 숨 고르기 그림, 공격 없음
-        self.clear_attacks()
-        self.set_state('wait')
 
     def drop_zone(self):
         for zone in self.zones:
@@ -473,7 +465,7 @@ class Boss:
                 return 'angry', t * Sheet.fps('angry'), 0
             # 화남 그림이 아직 없음: 숨 고르기를 빠르게 + 부르르 떨림 (boss-angry 김 효과는 do_idle에서)
             return 'idle', t * config.BOSS_ANGRY_FPS, config.BOSS_ANGRY_SHAKE * (1 if int(t * 30) % 2 else -1)
-        if self.state in ('idle', 'wait'):
+        if self.state == 'idle':
             return 'idle', t * Sheet.fps('idle'), 0
         shake = 0
         if self.step == 'tele':
