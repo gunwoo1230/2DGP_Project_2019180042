@@ -1,0 +1,27 @@
+{
+ "cell": [
+  128,
+  128
+ ],
+ "anchor": [
+  63,
+  8
+ ],
+ "face": "right",
+ "grid_px": 2,
+ "note": "한 줄 = 한 동작 (위에서부터), 오른쪽을 봄, anchor = 칸 왼쪽 아래에서 잰 발(바닥) 가운데. tools/pixelart/make_night_px.py가 planning/pixellab/results/night/에서 만듦",
+ "anims": {
+  "sleep": {
+   "row": 0,
+   "frames": 16,
+   "fps": 8,
+   "loop": true
+  },
+  "wake": {
+   "row": 1,
+   "frames": 16,
+   "fps": 16,
+   "loop": false
+  }
+ }
+}
