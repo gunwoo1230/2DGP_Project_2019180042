@@ -132,7 +132,6 @@ GUARD_START_GAP = 600                   # 시작할 때 박스와의 거리
 GUARD_START_DELAY = 1                   # 출발 전 기다리는 시간 (초)
 GUARD_SPEED = 280                       # px/s
 CATCH_DIST = 90                         # 박스와의 가로 거리가 이 이하면 잡힘
-CAUGHT_TIME = 1                         # 잡힌 뒤 멈춤 시간 (초)
 
 # 몸통박치기
 SLAM_DIST, SLAM_TIME, SLAM_COOLDOWN = 130, 0.22, 0.5    # px, 초, 초
@@ -244,7 +243,6 @@ DRONE_HEIGHT = 176                      # 불빛 윗변(드론 렌즈 아래 끝
 DRONE_LIGHT_W = 200                     # 불빛 사각형 폭 (드론 아랫변 ~ 지붕)
 DRONE_COLOR = (70, 70, 78, 1.0)         # 진회색
 DRONE_LIGHT_COLOR = (255, 236, 110, 0.35)   # 반투명 노랑
-NIGHT_LOSE_TIME = 1.5                   # 패배 문구 (초) 뒤 처음부터
 NIGHT_END_TIME = 1.5                    # 밤 끝 문구 '아침이 밝았다!' (초) 뒤 다음 날 낮
 PAGE_TURN_TIME = 0.9                    # 다음 날로 넘어갈 때 일기장 한 장 넘기기 (초, page_turn.py)
 PAGE_TURN_STRIPS = 32                   # 넘어가는 장을 나누는 세로 띠 수
@@ -254,7 +252,13 @@ PAGE_TURN_FOCAL = 3.5                   # 원근 거리 (화면 폭 배), 작을
 PAGE_TURN_DARK = 0.45                   # 기울수록 어두워지는 정도 (0 ~ 1)
 PAGE_TURN_BACK = (246, 240, 226)        # 뒷면 종이색
 PAGE_TURN_SHADOW, PAGE_TURN_SHADOW_W = 0.35, 120     # 새 장 위 그림자 진하기(0 ~ 1)·폭(px)
-NIGHT_TEXT_SIZE = 72                    # 패배·밤 끝 문구 글자 크기 (Gaegu Bold)
+# 결과 화면 (지는 순간 장 넘김 -> 결과 그림 -> 원고지 사유 -> 기록 도장 -> 아무 키, result.py)
+RESULT_IMG_X, RESULT_IMG_Y = 800, 460   # 결과 그림 가운데 = 그림 칸 가운데 (resource/result/result_<cause>.png)
+RESULT_IMG_W, RESULT_IMG_H = 1560, 700  # 그림 칸 전체 (크기가 다른 그림은 이 크기로 늘려 그림)
+RESULT_MISSING_COLOR = (250, 246, 236, 1.0)   # 그림 파일이 없을 때 그림 칸을 덮는 종이색
+RESULT_MISSING_TEXT_SIZE = 40           # 그때 가운데 "result_<cause>.png 준비 중" 글자 크기
+RESULT_MISSING_TEXT_COLOR = (90, 90, 110)
+NIGHT_TEXT_SIZE = 72                    # 밤 끝 문구 글자 크기 (Gaegu Bold)
 NIGHT_TEXT_COLOR = (252, 248, 232)      # 문구 글자 색 (종이색), 그림자는 아래
 NIGHT_TEXT_SHADOW, NIGHT_TEXT_SHADOW_DY = (40, 40, 64), 4
 NIGHT_TEXT_Y = 460                      # 문구 가운데 높이 (그림 칸 가운데)

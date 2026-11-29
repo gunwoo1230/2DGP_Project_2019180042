@@ -4,13 +4,15 @@ import math
 import config
 import game_framework
 
-phase = 'chase'     # 'chase' 추격, 'caught' 잡힘, 'day_end' 경비원 지침, 'boss' 보스 구간, 'boss_win' 보스 쓰러짐, 'night' 밤
+phase = 'chase'     # 'chase' 추격, 'day_end' 경비원 지침, 'boss' 보스 구간, 'boss_win' 보스 쓰러짐, 'night' 밤, 'night_end' 밤 끝,
+                    # 'result' 결과 화면 (진 순간부터, play_mode.lose)
 at_boss = False     # 보스 무대에 있는지 (보스 구간에서 잡히거나 이겨도 공원 배경 유지)
-at_night = False    # 밤 맵에 있는지 (밤 패배·밤 끝 중에도 밤 화면 유지)
+at_night = False    # 밤 맵에 있는지 (밤 끝 중에도 밤 화면 유지)
 best_tile = 0       # 지금까지 들어간 가장 먼 타일 번호
 sun_p = 0.0         # 그리는 해의 진행률 (0 ~ 1)
-timer = 0.0         # 잡힘·낮 끝·보스 승리·밤 패배가 이어진 시간
-lose_text = ''      # 밤 패배 문구 (걸린 방해물)
+timer = 0.0         # 낮 끝·보스 승리·밤 끝·결과 화면이 이어진 시간
+lose_cause = None   # 결과 화면: 지게 만든 상대 ('guard' · 'janitor' · 'cat' · 'drunk' · 'drone')
+result_minutes = 0  # 결과 화면: 진 순간의 점수 (헤더·도장이 이 값에서 멈춤)
 total_minutes = 0   # 지난 날들 점수 합 (보스를 이기면 쌓임)
 day_count = 0       # 보스를 이긴 날 수 (헤더 N일)
 
@@ -87,6 +89,8 @@ def next_day():
 
 
 def minutes():
-    # 점수 = 쌓인 점수 + 지금 최고 도달 타일 × (밤 60분 / 낮 20분)
+    # 점수 = 쌓인 점수 + 지금 최고 도달 타일 × (밤 60분 / 낮 20분), 결과 화면이면 진 순간의 값
+    if phase == 'result':
+        return result_minutes
     per_tile = config.NIGHT_MINUTES_PER_TILE if at_night else config.MINUTES_PER_TILE
     return total_minutes + best_tile * per_tile

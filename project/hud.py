@@ -145,7 +145,7 @@ class Hud:
         self.plus = load_image('resource/ui_plus_minutes.png')   # 점수가 오를 때 "+20분" (MINUTES_PER_TILE)
         self.last_tile = day.best_tile      # 점수(최고 도달 타일)가 오른 걸 알아채려고 기억
         self.pop_time = config.SCORE_POP_TIME     # "+20분" 나타난 뒤 지난 시간 (다 지나면 안 그림)
-        self.text_font = None   # 밤 패배·밤 끝 문구 글꼴 (처음 쓸 때 불러옴)
+        self.text_font = None   # 밤 끝 문구 글꼴 (처음 쓸 때 불러옴)
 
     def update(self):
         self.full_time = max(self.full_time - game_framework.frame_time, 0)
@@ -226,12 +226,18 @@ class Hud:
         time_word, place_word = NOW_WORDS[self.zone]
         font_data.draw_now(self.font, time_word, place_word, config.UI_NOW_X, config.UI_HEADER_Y)
 
-    def draw_time(self):
+    def draw_result(self, text, count):
+        # 결과 장: 헤더(지금 칸은 진 구간 그대로, 도망친 지 = 진 순간의 점수) + 원고지에 사유 문장 count 글자
+        self.draw_now()
+        self.draw_time(bump=False)
+        font_data.draw_tip(self.font, text, config.UI_TIP_X, config.UI_TIP_Y, count=count)
+
+    def draw_time(self, bump=True):
         # 도망친 지 N일 N시간 N분
         # 점수가 오른 순간 숫자들이 통 튀어 오름
         m = day.minutes()
         y = config.UI_HEADER_Y
-        if self.pop_time < config.SCORE_BUMP_TIME:
+        if bump and self.pop_time < config.SCORE_BUMP_TIME:
             y += config.SCORE_BUMP_H * math.sin(math.pi * self.pop_time / config.SCORE_BUMP_TIME)
         days = max(day.day_count, m // (24 * 60))     # 밤 끝 문구 동안(24시간이 찼지만 날짜는 다음 날에 오름)도 N일 0시간
         for n, x in ((days, config.UI_DAY_X), (m // 60 % 24, config.UI_HOUR_X), (m % 60, config.UI_MIN_X)):
@@ -253,13 +259,12 @@ class Hud:
         font_data.draw_tip(self.font, font_data.TIPS[tip_key], config.UI_TIP_X, config.UI_TIP_Y, count=count)
 
     def draw_night_text(self):
-        # 밤 패배·밤 끝 문구 (그림 칸 가운데, 글자만)
-        if day.phase not in ('night_lose', 'night_end'):
+        # 밤 끝 문구 '아침이 밝았다!' (그림 칸 가운데, 글자만)
+        if day.phase != 'night_end':
             return
-        text = day.lose_text if day.phase == 'night_lose' else NIGHT_END_TEXT
         if self.text_font is None:
             self.text_font = load_font(config.FONT_PATH, config.NIGHT_TEXT_SIZE)
-        font_data.draw_text_center(self.text_font, text, config.SCREEN_W / 2, config.NIGHT_TEXT_Y,
+        font_data.draw_text_center(self.text_font, NIGHT_END_TEXT, config.SCREEN_W / 2, config.NIGHT_TEXT_Y,
                                    config.NIGHT_TEXT_COLOR, config.NIGHT_TEXT_SHADOW, config.NIGHT_TEXT_SHADOW_DY)
 
     def draw_lives(self):

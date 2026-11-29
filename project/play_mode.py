@@ -16,6 +16,7 @@ import hazard
 import night
 import page_turn
 import parts
+import result
 from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
 from dummy import Dummy
@@ -29,6 +30,8 @@ from tape import TapeItem
 
 boss = None             # 보스 무대의 환경미화원
 boss_ui = []            # 보스 체력바·+4시간 글자 (LAYER_UI, 다시 시작할 때 지움)
+result_screen = None    # 결과 화면 (진 순간부터, lose)
+result_debug = 0        # 디버그 Y: 다음에 보여 줄 결과 화면 번호 (result.CAUSES)
 ending = None           # 낮 끝 연출 단계: None(시작 전) -> 'walk' -> 'pan' -> 'enter' -> 'tired'
 end_center = 0.0        # 박스가 걸어가는 마지막 건물 가운데 x
 
@@ -245,6 +248,10 @@ def update():
     if page_turn.active():
         page_turn.update()      # 일기장 넘기는 동안 게임은 멈춤 (새 장은 그대로 그려짐)
         return
+    if day.phase == 'result':
+        result_screen.update()  # 결과 화면: 게임 월드는 진 순간 그대로 멈춤 (판정 없음)
+        camera.update_shake(game_framework.frame_time)
+        return
     game_world.update()
     game_world.handle_collisions()
     if day.phase != 'day_end' or ending in (None, 'walk'):
@@ -254,17 +261,25 @@ def update():
     update_chase()
 
 
+def lose(cause):
+    # 지는 5곳(경비원 잡힘·보스전 테이프 0·밤 취객·고양이·드론)이 모두 여기로: 결과 화면
+    # 지금 화면(옛 장)을 찍어 두고 넘기며, 그 아래 새 장 = 결과 장 (result.py), 점수는 이 순간 값으로 고정
+    global result_screen
+    if day.phase == 'result':
+        return
+    page_turn.start(lambda: draw_page(False))
+    day.result_minutes = day.minutes()
+    day.phase = 'result'
+    day.timer = 0.0
+    day.lose_cause = cause
+    result_screen = result.ResultScreen(cause)
+
+
 def update_chase():
-    # 가로 거리만 보고 잡힘 (지붕 위에서도), 잡히면 잠깐 멈춘 뒤 처음부터
+    # 가로 거리만 보고 잡힘 (지붕 위에서도) -> 결과 화면
     # 낮 끝에는 박스가 떠나고 경비원이 지친 모습을 보여 준 뒤 보스 구간으로 (update_ending)
     if day.phase == 'chase' and guard.enabled and box.x - guard.x <= config.CATCH_DIST:
-        day.phase = 'caught'
-        day.timer = 0.0
-        box.catch()
-    elif day.phase == 'caught':
-        day.timer += game_framework.frame_time
-        if day.timer >= config.CAUGHT_TIME:
-            restart()
+        lose('guard')
     elif day.phase == 'day_end':
         update_ending()
     elif day.phase == 'boss':
@@ -276,11 +291,6 @@ def update_chase():
             page_turn.start(lambda: draw_page(False))   # 지금 장(밤)을 찍어 두고 새 장 위에서 넘김
             day.next_day()
             restart('day', keep=True)
-    elif day.phase == 'night_lose':
-        # 밤 방해물에 걸림: 문구 뒤 처음부터 (1일째 낮)
-        day.timer += game_framework.frame_time
-        if day.timer >= config.NIGHT_LOSE_TIME:
-            restart('day')
     elif day.phase == 'boss_win':
         # 쓰러짐 -> +4시간 -> 밤 (생명·점수 이어짐)
         day.timer += game_framework.frame_time
@@ -343,7 +353,7 @@ def start_pan():
 
 
 def update_boss():
-    # 보스 체력 0 -> 승리 연출 (박스 무적), 테이프 0 -> 잡힘과 같이 멈춘 뒤 처음부터
+    # 보스 체력 0 -> 승리 연출 (박스 무적), 테이프 0 -> 결과 화면
     if boss is None:
         return
     if boss.state == 'down':
@@ -351,9 +361,7 @@ def update_boss():
         day.timer = 0.0
         box.zone = 'boss_win'       # 보스 공격·몸통박치기 없음
     elif hud.lives <= 0:
-        day.phase = 'caught'
-        day.timer = 0.0
-        boss.wait()
+        lose('janitor')
 
 
 def warp(x):
@@ -370,7 +378,10 @@ def draw():
 
 
 def draw_page(debug):
-    # 일기장 한 장 (헤더·그림 칸·원고지 팁), debug면 F1 판정도
+    # 일기장 한 장 (헤더·그림 칸·원고지 팁), debug면 F1 판정도. 결과 화면이면 결과 장
+    if day.phase == 'result':
+        result_screen.draw_page(hud, paper)
+        return
     game_world.draw()
     if paper:
         paper.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2)
@@ -388,12 +399,16 @@ def draw_debug_objects():
 
 
 def handle_events():
-    global show_collision_boxes
+    global show_collision_boxes, result_debug
     for event in get_events():
         if event.type == SDL_QUIT:
             game_framework.quit()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
             game_framework.quit()
+        elif day.phase == 'result':
+            # 결과 화면: 받을 수 있게 되면 아무 키(디버그 키 포함)로 1일째 낮부터, 그 전에는 모두 무시
+            if event.type == SDL_KEYDOWN and result_screen.ready():
+                restart('day')
         elif page_turn.active() and not (event.type in (SDL_KEYDOWN, SDL_KEYUP) and event.key in (SDLK_LEFT, SDLK_RIGHT, SDLK_DOWN)):
             pass    # 일기장 넘기는 동안은 방향키 누름·뗌만 기억 (넘긴 뒤 바로 걸을 수 있게)
         elif page_turn.active():
@@ -404,8 +419,10 @@ def handle_events():
             restart()       # 새 시드 (새 맵)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_t:
             restart(same_seed=True)     # 같은 시드 (같은 맵 다시)
-        elif event.type == SDL_KEYDOWN and day.phase == 'caught':
-            box.handle_event(event)     # 잡힘 중에는 나머지 디버그 키를 받지 않음
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_y:
+            # 디버그: 결과 화면 바로 보기 (누를 때마다 guard -> janitor -> cat -> drunk -> drone, 지금 점수로)
+            lose(result.CAUSES[result_debug])
+            result_debug = (result_debug + 1) % len(result.CAUSES)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_b:
             toggle_zone()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_l:

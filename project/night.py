@@ -57,12 +57,10 @@ def judging():
     return hazard.enabled and day.phase == 'night'
 
 
-def lose(obj, box):
-    # 방해물에 걸림: 박스·방해물이 그 자리에서 멈추고 패배 문구 (play_mode가 NIGHT_LOSE_TIME 뒤 처음부터)
-    day.phase = 'night_lose'
-    day.timer = 0.0
-    day.lose_text = obj.lose_text
-    box.freeze()
+def lose(obj):
+    # 방해물에 걸림: 결과 화면으로 (play_mode.lose: 장 넘김 -> 그 방해물의 결과 그림)
+    import play_mode    # play_mode가 이 모듈을 불러오므로 쓸 때 불러옴
+    play_mode.lose(obj.cause)
 
 
 class Sheet:
@@ -111,7 +109,7 @@ def draw_world_rect(left, bottom, right, top, color):
 
 class Drunk:
     # 취객 (1층 도로): 정해진 구간을 배회, 몸이 닿으면 밟힘
-    lose_text = '취객에게 밟혔다!'
+    cause = 'drunk'     # 결과 화면 (result_drunk.png, 사유 문장)
 
     def __init__(self, left, data, box):
         self.x = left + data['x_start']     # 발 가운데 월드 x
@@ -155,13 +153,13 @@ class Drunk:
     def handle_collision(self, group, other):
         # 몸끼리 겹치면 (층 검사 없음: 위에서 떨어지거나 300 받침 위에 있어도)
         if judging():
-            lose(self, other)
+            lose(self)
 
 
 class Cat:
     # 고양이 (2층 창틀): 자다가 2층 높이에서 한 칸 안(깨기 범위)으로 오면 깨고, 멀어지면 다시 잠
     # 패배 = 몸 판정(CAT_BB_W × CAT_BB_H)에 닿을 때만 (자는 중·깨는 중·깬 뒤 상관없이)
-    lose_text = '고양이 집이 되었다!'
+    cause = 'cat'
 
     def __init__(self, left, tile, data, box):
         windows = tile['windows']
@@ -224,12 +222,12 @@ class Cat:
     def handle_collision(self, group, other):
         # 몸끼리 겹치면 바로 (층 검사 없음)
         if judging():
-            lose(self, other)
+            lose(self)
 
 
 class Drone:
     # 택배 드론 (3층 지붕): 정해진 자리에 떠서 아래로 고정 불빛, 지붕 층에서 불빛에 들어오면 집어 감
-    lose_text = '택배로 실려 갔다!'
+    cause = 'drone'
 
     def __init__(self, left, tile, x, box):
         roof = Platform(*tile['roof'])      # 타일 안 좌표
@@ -265,4 +263,4 @@ class Drone:
     def handle_collision(self, group, other):
         # 불빛과 겹치고 발이 지붕 층 (공중이어도: 점프로 넘을 수 없음)
         if judging() and floor_of(other.y) == 2:
-            lose(self, other)
+            lose(self)
