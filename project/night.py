@@ -1,5 +1,10 @@
 # 밤 방해물: 취객(도로), 고양이(창틀), 택배 드론(지붕) — 걸리면 바로 게임 오버
-# 지금은 그림 없이 단색 사각형 하나 (크기·색·기준점은 config.py, 진짜 그림이 오면 draw만 바꿈)
+# 그림: resource/parts/night_drunk·night_cat·night_drone (.png + .json, tools/pixelart/make_night_px.py)
+# 그림 파일이 없으면 단색 사각형 하나로 대신 그림 (크기·색은 config.py)
+import json
+
+from pico2d import draw_rectangle
+
 import camera
 import config
 import day
@@ -60,6 +65,43 @@ def lose(obj, box):
     box.freeze()
 
 
+class Sheet:
+    # 한 줄 = 한 동작, 오른쪽을 봄, anchor = 칸 왼쪽 아래에서 잰 기준점 (취객·고양이 발 가운데, 드론 몸 가운데)
+    infos = {}
+
+    @classmethod
+    def info(cls, name):
+        # 그림이 없으면 None (단색 사각형으로 대신)
+        if name not in cls.infos:
+            cls.infos[name] = None
+            if parts.exists(name):
+                with open(parts.PARTS_DIR + name + '.json', encoding='utf-8') as f:
+                    cls.infos[name] = json.load(f)
+        return cls.infos[name]
+
+    @classmethod
+    def frame_at(cls, name, anim, time):
+        # 반복 동작: 흐른 시간 -> 장 번호
+        a = cls.info(name)['anims'][anim]
+        return int(time * a['fps']) % a['frames']
+
+    @classmethod
+    def draw(cls, name, anim, frame, x, y, flip):
+        # (x, y) = 기준점 (월드 x, 화면 y), flip이면 왼쪽을 봄
+        info = cls.info(name)
+        w, h = info['cell']
+        ax, ay = info['anchor']
+        sx = camera.to_screen(x)
+        if sx + w < -config.DRAW_MARGIN or sx - w > config.SCREEN_W + config.DRAW_MARGIN:
+            return
+        image = parts.image(name)
+        a = info['anims'][anim]
+        left = int(frame) % a['frames'] * w
+        bottom = image.h - (a['row'] + 1) * h
+        cx, cy = sx + (w / 2 - ax) * (-1 if flip else 1), y + h / 2 - ay
+        image.clip_composite_draw(left, bottom, w, h, 0, 'h' if flip else '', cx, cy, w, h)
+
+
 def draw_world_rect(left, bottom, right, top, color):
     # 월드 좌표 사각형을 화면에, 화면 밖이면 건너뜀
     if camera.to_screen(right) < -config.DRAW_MARGIN or camera.to_screen(left) > config.SCREEN_W + config.DRAW_MARGIN:
@@ -76,6 +118,7 @@ class Drunk:
         self.x_min, self.x_max = left + data['x_min'], left + data['x_max']
         self.dir = data['dir']
         self.pause = 0.0        # 끝에 닿은 뒤 남은 멈춤 시간
+        self.time = 0.0         # 지금 동작(walk / sway) 그림 시간
         self.box = box
 
     def update(self):
@@ -83,17 +126,27 @@ class Drunk:
         if not moving():
             return
         dt = game_framework.frame_time
+        self.time += dt
         if self.pause > 0:
             self.pause -= dt
+            if self.pause <= 0:
+                self.time = 0.0     # sway -> walk 첫 장부터
             return
         self.x += self.dir * config.DRUNK_SPEED * dt
         if (self.dir > 0 and self.x >= self.x_max) or (self.dir < 0 and self.x <= self.x_min):
             self.x = min(max(self.x, self.x_min), self.x_max)
             self.dir = -self.dir
             self.pause = config.DRUNK_TURN_PAUSE
+            self.time = 0.0         # walk -> sway 첫 장부터
 
     def draw(self):
-        draw_world_rect(*self.get_bb(), config.DRUNK_COLOR)
+        if Sheet.info('night_drunk') is None:
+            draw_world_rect(*self.get_bb(), config.DRUNK_COLOR)
+            return
+        # 걷는 동안 walk, 끝에서 멈춘 동안 sway. 보는 쪽 = 이동 방향 (멈춘 동안은 걸어온 방향: dir은 이미 돌아섬)
+        anim = 'sway' if self.pause > 0 else 'walk'
+        face = -self.dir if self.pause > 0 else self.dir
+        Sheet.draw('night_drunk', anim, Sheet.frame_at('night_drunk', anim, self.time), self.x, config.ROAD_Y, face < 0)
 
     def get_bb(self):
         half = config.DRUNK_BB_W / 2
@@ -143,15 +196,24 @@ class Drone:
         self.y = roof.surface_y(x) + config.DRONE_HEIGHT    # 드론 아랫변
         # 불빛 아랫변 = 불빛 가로 범위에서 가장 낮은 지붕 (가속 지붕은 경사, 지붕 밖은 가까운 끝 높이)
         self.light_bottom = min(roof.surface_y(x - half), roof.surface_y(x + half))
+        self.time = 0.0         # hover 그림 시간
         self.box = box
 
     def update(self):
-        pass
+        if moving():
+            self.time += game_framework.frame_time
 
     def draw(self):
         draw_world_rect(*self.get_bb(), config.DRONE_LIGHT_COLOR)
-        half = config.DRONE_W / 2
-        draw_world_rect(self.x - half, self.y, self.x + half, self.y + config.DRONE_H, config.DRONE_COLOR)
+        info = Sheet.info('night_drone')
+        if info is None:
+            half = config.DRONE_W / 2
+            draw_world_rect(self.x - half, self.y, self.x + half, self.y + config.DRONE_H, config.DRONE_COLOR)
+            return
+        # 렌즈(몸 아래 가운데 크림색) 아래 끝 = 불빛 윗변 가운데 (불빛·판정은 그대로)
+        lx, ly = info['lens']
+        Sheet.draw('night_drone', 'hover', Sheet.frame_at('night_drone', 'hover', self.time),
+                   self.x - lx, self.y - ly, False)
 
     def get_bb(self):
         # 판정 = 불빛 사각형
