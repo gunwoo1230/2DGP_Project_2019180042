@@ -365,7 +365,15 @@ def draw():
     if show_collision_boxes:
         game_world.draw_collision_boxes()
         level.draw_debug()
+        draw_debug_objects()
     update_canvas()
+
+
+def draw_debug_objects():
+    # F1: 충돌 박스 말고 따로 보여 줄 영역 (고양이 깨기 범위)
+    for obj in game_world.objects[game_world.LAYER_ITEM]:
+        if hasattr(obj, 'draw_debug'):
+            obj.draw_debug()
 
 
 def handle_events():

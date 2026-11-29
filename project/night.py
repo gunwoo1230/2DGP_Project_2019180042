@@ -40,7 +40,7 @@ def spawn(level, box):
             if kind == 'drunk':
                 obj = Drunk(left, value, box)
             elif kind == 'cat':
-                obj = Cat(left, tile, value['window'], box)
+                obj = Cat(left, tile, value, box)
             else:
                 obj = Drone(left, tile, value['x'], box)
             game_world.add_object(obj, game_world.LAYER_ITEM)
@@ -159,29 +159,71 @@ class Drunk:
 
 
 class Cat:
-    # 고양이 (2층 창틀): 자고 있다가 2층 높이에서 한 칸 안으로 오면 덮침
+    # 고양이 (2층 창틀): 자다가 2층 높이에서 한 칸 안(깨기 범위)으로 오면 깨고, 멀어지면 다시 잠
+    # 패배 = 몸 판정(CAT_BB_W × CAT_BB_H)에 닿을 때만 (자는 중·깨는 중·깬 뒤 상관없이)
     lose_text = '고양이 집이 되었다!'
 
-    def __init__(self, left, tile, window, box):
-        wx, wy = tile['windows'][min(window, len(tile['windows']) - 1)]
+    def __init__(self, left, tile, data, box):
+        windows = tile['windows']
+        wx, wy = windows[min(data['window'], len(windows) - 1)]
         self.x = left + wx + config.WINDOW_W / 2    # 창틀 가운데 월드 x
         self.y = wy                                 # 앉은 창틀 윗면
+        self.home_face = data.get('dir', -1)        # 자는 동안 보는 쪽 (맵 데이터, 없으면 왼쪽)
+        self.face = self.home_face
+        self.wake = 0.0         # 깨기 그림 시간 (0 = 잠, CAT_WAKE_TIME = 다 깸), 범위 밖이면 거꾸로 줄어듦
+        self.sleep_time = 0.0   # 숨쉬기 그림 시간
         self.box = box
 
+    def in_range(self):
+        # 깨기 범위: 박스 충돌 박스 가까운 쪽 끝이 가운데에서 CAT_RANGE 안 + 발이 2층 높이
+        # (창틀·빨랫줄·390·480 받침, 창틀에서 점프 중 포함)
+        left, _, right, _ = self.box.get_bb()
+        if right < self.x - config.CAT_RANGE or left > self.x + config.CAT_RANGE:
+            return False
+        return floor_of(self.box.y) == 1
+
     def update(self):
-        pass
+        # 범위 안이면 깨기 정방향 (마지막 장에서 멈춤), 밖이면 역방향 -> 첫 장이 되면 숨쉬기
+        # 재생 중 방향이 바뀌면 지금 장에서 방향만 바꿔 이어감
+        if not moving():
+            return      # 패배 중(·H)에는 그때 장에서 멈춤
+        dt = game_framework.frame_time
+        if self.in_range():
+            self.face = 1 if self.box.x >= self.x else -1   # 박스 쪽을 봄
+            self.wake = min(self.wake + dt, config.CAT_WAKE_TIME)
+        elif self.wake > 0:
+            self.wake = max(self.wake - dt, 0.0)
+            if self.wake == 0:
+                self.face = self.home_face
+                self.sleep_time = 0.0
+        else:
+            self.sleep_time += dt
 
     def draw(self):
-        half = config.CAT_W / 2
-        draw_world_rect(self.x - half, self.y, self.x + half, self.y + config.CAT_H, config.CAT_COLOR)
+        if Sheet.info('night_cat') is None:
+            half = config.CAT_W / 2
+            draw_world_rect(self.x - half, self.y, self.x + half, self.y + config.CAT_H, config.CAT_COLOR)
+            return
+        if self.wake > 0:
+            n = Sheet.info('night_cat')['anims']['wake']['frames']
+            anim, frame = 'wake', min(int(self.wake / config.CAT_WAKE_TIME * n), n - 1)
+        else:
+            anim, frame = 'sleep', Sheet.frame_at('night_cat', 'sleep', self.sleep_time)
+        Sheet.draw('night_cat', anim, frame, self.x, self.y, self.face < 0)
+
+    def draw_debug(self):
+        # F1: 깨기 범위 띠 (2층 높이 안의 가로 범위), 몸 판정은 다른 충돌 박스처럼 빨강으로 따로 그려짐
+        draw_rectangle(camera.to_screen(self.x - config.CAT_RANGE), config.LEDGE_FLOOR_Y,
+                       camera.to_screen(self.x + config.CAT_RANGE), config.ROOF_Y - 1, *config.CAT_RANGE_DEBUG_COLOR)
 
     def get_bb(self):
-        # 판정 범위: 가운데에서 CAT_RANGE 안, 2층 높이 띠
-        return self.x - config.CAT_RANGE, config.LEDGE_FLOOR_Y, self.x + config.CAT_RANGE, config.ROOF_Y - 1
+        # 몸 판정: 창틀 윗면부터 CAT_BB_H (보이는 고양이보다 높게: 창틀에서 점프해도 머리 위로 못 넘음)
+        half = config.CAT_BB_W / 2
+        return self.x - half, self.y, self.x + half, self.y + config.CAT_BB_H
 
     def handle_collision(self, group, other):
-        # 박스 가까운 쪽 끝이 범위 안이고 발이 2층 높이 (창틀·빨랫줄·390·480 받침, 창틀에서 점프 중 포함)
-        if judging() and floor_of(other.y) == 1:
+        # 몸끼리 겹치면 바로 (층 검사 없음)
+        if judging():
             lose(self, other)
 
 
