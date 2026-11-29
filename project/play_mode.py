@@ -14,6 +14,7 @@ import game_world
 import boss as boss_mod
 import hazard
 import night
+import page_turn
 import parts
 from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
@@ -241,6 +242,9 @@ def finish():
 
 
 def update():
+    if page_turn.active():
+        page_turn.update()      # 일기장 넘기는 동안 게임은 멈춤 (새 장은 그대로 그려짐)
+        return
     game_world.update()
     game_world.handle_collisions()
     if day.phase != 'day_end' or ending in (None, 'walk'):
@@ -269,6 +273,7 @@ def update_chase():
         # 밤 끝: '아침이 밝았다!' 뒤 다음 날 낮 (새 시드, 생명·점수·날짜 이어짐), 그동안 박스는 움직일 수 있음
         day.timer += game_framework.frame_time
         if day.timer >= config.NIGHT_END_TIME:
+            page_turn.start(lambda: draw_page(False))   # 지금 장(밤)을 찍어 두고 새 장 위에서 넘김
             day.next_day()
             restart('day', keep=True)
     elif day.phase == 'night_lose':
@@ -359,14 +364,20 @@ def warp(x):
 
 def draw():
     clear_canvas()
+    draw_page(show_collision_boxes)
+    page_turn.draw()        # 다음 날로 넘어가는 중이면 옛 장이 새 장 위에서 넘어감
+    update_canvas()
+
+
+def draw_page(debug):
+    # 일기장 한 장 (헤더·그림 칸·원고지 팁), debug면 F1 판정도
     game_world.draw()
     if paper:
         paper.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2)
-    if show_collision_boxes:
+    if debug:
         game_world.draw_collision_boxes()
         level.draw_debug()
         draw_debug_objects()
-    update_canvas()
 
 
 def draw_debug_objects():
@@ -383,6 +394,10 @@ def handle_events():
             game_framework.quit()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
             game_framework.quit()
+        elif page_turn.active() and not (event.type in (SDL_KEYDOWN, SDL_KEYUP) and event.key in (SDLK_LEFT, SDLK_RIGHT, SDLK_DOWN)):
+            pass    # 일기장 넘기는 동안은 방향키 누름·뗌만 기억 (넘긴 뒤 바로 걸을 수 있게)
+        elif page_turn.active():
+            box.handle_event(event)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_F1:
             show_collision_boxes = not show_collision_boxes
         elif event.type == SDL_KEYDOWN and event.key == SDLK_r:
