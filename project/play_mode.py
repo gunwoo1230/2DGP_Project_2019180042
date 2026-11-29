@@ -3,6 +3,7 @@ import math
 import random
 
 from pico2d import *
+from sdl2 import SDL_BLENDMODE_MOD, SDL_SetTextureBlendMode
 
 import camera
 import config
@@ -194,8 +195,13 @@ def to_night():
 
 
 def init():
-    global hud, box, level, guard, show_collision_boxes
+    global hud, box, level, guard, show_collision_boxes, paper
     show_collision_boxes = False
+    paper = None
+    if config.PAPER:
+        # 종이 결: 곱하기로 덮어 밝은 곳에만 알갱이가 보이고 그림 색은 거의 그대로
+        paper = load_image('resource/paper.png')
+        SDL_SetTextureBlendMode(paper.texture, SDL_BLENDMODE_MOD)
     day.reset()
     hud = Hud()
     game_world.add_object(Background(), game_world.LAYER_BG)
@@ -349,6 +355,8 @@ def warp(x):
 def draw():
     clear_canvas()
     game_world.draw()
+    if paper:
+        paper.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2)
     if show_collision_boxes:
         game_world.draw_collision_boxes()
         level.draw_debug()

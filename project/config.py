@@ -63,7 +63,7 @@ PUDDLE_EDGE = 20                        # 물웅덩이를 타일 양쪽 끝에�
 PUDDLE_RISE = 6                         # 물웅덩이가 도로 윗면 위로 올라오는 높이 (나머지는 아래로)
 PUDDLE_SLOW, PUDDLE_AFTER = 0.7, 0.5    # 물웅덩이 속도 배율, 나온 뒤 느림이 남는 시간 (초)
 PUDDLE_CLIMB_GAP = 80                   # 물웅덩이를 배수관 받침·전봇대 못 x 범위에서 이만큼 떨어뜨림
-PUDDLE_DRAW_Y = ROAD_Y - 4              # 물웅덩이 그림 세로 가운데
+PUDDLE_DRAW_Y = ROAD_Y - 10             # 물웅덩이 그림 세로 가운데 (옆에서 본 웅덩이 22px: 수면 = 그림 윗줄이 도로 윗면 바로 위)
 PUDDLE_FRAME = 0.4                      # 물웅덩이 그림 두 장이 바뀌는 간격 (초)
 PIGEON_CHECK_TIME = (4, 8)              # 평평한 지붕에 이만큼 있으면 비둘기를 한 번 굴림 (초, 매번 새로 고름)
 PIGEON_SPAWN_MARGIN = 60                # 비둘기를 화면 오른쪽 끝보다 이만큼 더 밖의 지붕에 미리 앉힘
@@ -224,6 +224,7 @@ MARKER_X, MARKER_Y = 70, 360            # 화면 밖 경비원 표시 가운데 
 MARKER_MIN_SCALE, MARKER_FAR = 0.35, 1000  # 가장 작은 배율 (모자 그림 크기 기준), 이 거리부터 가장 작음
 MARKER_ARROW_GAP = 4                    # 화살표와 모자 사이 (px)
 MARKER_BLINK_DIST, MARKER_BLINK_TIME = 200, 0.15    # 이 거리 이하면 깜빡임, 깜빡이는 간격(초)
+PAPER = True                            # 플레이 칸에 종이 결(resource/paper.png, 1560 x 700)을 곱하기로 덮음 (크레용 그림이 한 종이 위에 그려진 느낌)
 FRAME_STRIP_W = 27                    # 테두리 덮개 폭
 FRAME_STRIP_BOTTOM, FRAME_STRIP_TOP = 100, 820      # 테두리 덮개 위아래
 # 밤 방해물 (단색 사각형, 색 = (r, g, b, 알파 0 ~ 1)), 걸리면 바로 게임 오버
