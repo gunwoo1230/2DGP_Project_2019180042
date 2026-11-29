@@ -1,9 +1,9 @@
 # 그림일기 한 장 넘기기: 다음 날로 넘어갈 때 지금 화면(일기장 한 장 전체)을 찍어 두고,
-# 새 장 위에서 그 장이 오른쪽 끝을 축으로 왼쪽 끝부터 들려 오른쪽으로 넘어가는 모양을 그림
+# 새 장 위에서 그 장이 왼쪽 끝을 축으로 오른쪽 끝부터 들려 왼쪽으로 넘어가는 모양을 그림 (보통 책)
 # - 찍기: 화면과 같은 크기의 텍스처에 한 번 그려 둠 (SDL_SetRenderTarget)
 # - 넘기기: 장을 세로 띠 PAGE_TURN_STRIPS개로 나눈 메시 (SDL_RenderGeometry)
 #   축에서 바깥쪽으로 갈수록 각도를 조금씩 더해 종이가 말리고, 원근으로 들린 끝이 커지며, 기울수록 어두워짐
-#   뒷면이 보이는 띠는 종이색, 넘어가는 끝 왼쪽(새 장 위)에 그림자
+#   뒷면이 보이는 띠는 종이색, 넘어가는 끝 오른쪽(새 장 위)에 그림자
 # - 넘기는 동안 게임은 멈춤 (play_mode.update가 넘기기만 진행)
 import math
 
@@ -81,25 +81,25 @@ def draw():
     n = config.PAGE_TURN_STRIPS
     seg = w / n
 
-    # 축(오른쪽 끝, u = 1)에서 바깥(왼쪽 끝, u = 0)으로 띠마다 각도를 더하며 펼침 -> (u, 화면 x, 크기 배율, 각도)
-    cols = [(1.0, w, 1.0, theta)]
-    x, z = w, 0.0
-    for j in range(n - 1, -1, -1):
+    # 축(왼쪽 끝, u = 0)에서 바깥(오른쪽 끝, u = 1)으로 띠마다 각도를 더하며 펼침 -> (u, 화면 x, 크기 배율, 각도)
+    cols = [(0.0, 0.0, 1.0, theta)]
+    x, z = 0.0, 0.0
+    for j in range(1, n + 1):
         u = j / n
-        phi = theta + curl * (1 - (u + 0.5 / n))
-        x -= seg * math.cos(phi)
+        phi = theta + curl * (u - 0.5 / n)
+        x += seg * math.cos(phi)
         z += seg * math.sin(phi)
         s = focal / (focal - z)
         cols.append((u, cx + (x - cx) * s, s, phi))
 
     front, back = [], []
-    left_edge = w
-    for (u1, x1, s1, _), (u0, x0, s0, phi) in zip(cols, cols[1:]):
-        # x1 = 축 쪽, x0 = 바깥쪽. 바깥쪽이 왼쪽에 있으면 앞면, 아니면 뒷면이 보임
-        top1, bot1 = cy - cy * s1, cy + cy * s1
+    right_edge = 0.0
+    for (u0, x0, s0, _), (u1, x1, s1, phi) in zip(cols, cols[1:]):
+        # x0 = 축 쪽, x1 = 바깥쪽. 바깥쪽이 오른쪽에 있으면 앞면, 아니면 뒷면이 보임
         top0, bot0 = cy - cy * s0, cy + cy * s0
-        left_edge = min(left_edge, x0, x1)
-        if x0 < x1:
+        top1, bot1 = cy - cy * s1, cy + cy * s1
+        right_edge = max(right_edge, x0, x1)
+        if x1 > x0:
             b = 255 * (1 - config.PAGE_TURN_DARK * math.sin(min(phi, math.pi / 2)))
             c = (b, b, b, 255)
             front.append((vertex(x0, top0, c, u0, 0), vertex(x1, top1, c, u1, 0),
@@ -109,13 +109,13 @@ def draw():
             c = [ch * k for ch in config.PAGE_TURN_BACK] + [255]
             back.append((vertex(x1, top1, c), vertex(x0, top0, c), vertex(x0, bot0, c), vertex(x1, bot1, c)))
 
-    # 넘어가는 끝 왼쪽, 새 장 위에 그림자 (끝에서 진하고 왼쪽으로 옅어짐)
+    # 넘어가는 끝 오른쪽, 새 장 위에 그림자 (끝에서 진하고 오른쪽으로 옅어짐)
     shade = config.PAGE_TURN_SHADOW * math.sin(min(theta, math.pi / 2)) * (1 - p)
-    if left_edge < w and shade > 0:
+    if right_edge > 0 and shade > 0:
         sw = config.PAGE_TURN_SHADOW_W * (0.4 + math.sin(min(theta, math.pi / 2)))
         dark, clear = (0, 0, 0, 255 * shade), (0, 0, 0, 0)
-        draw_quads([(vertex(left_edge - sw, 0, clear), vertex(left_edge, 0, dark),
-                     vertex(left_edge, h, dark), vertex(left_edge - sw, h, clear))], None)
+        draw_quads([(vertex(right_edge, 0, dark), vertex(right_edge + sw, 0, clear),
+                     vertex(right_edge + sw, h, clear), vertex(right_edge, h, dark))], None)
 
     draw_quads(back, None)
     draw_quads(front, texture)
