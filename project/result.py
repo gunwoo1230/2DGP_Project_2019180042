@@ -1,5 +1,5 @@
 # 결과 화면 (w4_3): 지는 순간 장 넘김(page_turn) 아래의 새 장 = 결과 장
-# 일기장 틀 + 헤더(진 순간의 점수) + 그림 칸 결과 그림 + 원고지
+# 일기장 틀 + 헤더(진 순간의 점수) + 그림 칸 결과 그림 + 원고지 (장 넘김 뒤 사유 문장을 한 글자씩)
 # 결과 그림: resource/result/result_<cause>.png (1560 x 700 = 그림 칸 전체), 없으면 종이색 사각형 + "준비 중" 글자
 import os
 
@@ -27,7 +27,9 @@ def image(cause):
 class ResultScreen:
     def __init__(self, cause):
         self.cause = cause
+        self.text = font_data.LOSE_TEXT[cause]     # 원고지 사유 문장
         self.time = 0.0         # 장 넘김이 끝난 뒤 흐른 시간
+        self.write_end = len(self.text) * config.TIP_CHAR_TIME     # 다 써지는 시각 (팁 쓰기와 같은 속도)
 
     def update(self):
         # 장 넘김 동안은 play_mode가 이 update를 부르지 않음 (넘김이 끝난 뒤부터 시간이 흐름)
@@ -57,4 +59,4 @@ class ResultScreen:
         self.draw_picture()
         if paper:
             paper.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2)
-        hud.draw_result('', 0)
+        hud.draw_result(self.text, int(self.time / config.TIP_CHAR_TIME))
