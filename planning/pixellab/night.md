@@ -34,8 +34,8 @@ Same tipsy middle-aged office worker as the reference: messy dark hair, red stri
 
 | 이름 | 장수 | 반복 | 우선 | 결과 파일 | 상태 |
 |---|---|---|---|---|---|
-| walk | 4 | ✅ | ① | `results/night/drunk_walk.png` | 🟡 후보 _1·_2, 임시로 _1 (확인 중) |
-| sway | 4 | ✅ | ① | `results/night/drunk_sway.png` | 🟡 후보 _1·_2, 임시로 _1 (확인 중) |
+| walk | 4 | ✅ | ① | `results/night/drunk_walk.png` | ✅ 게임에 들어감 (11/29, `resource/parts/night_*.png`) |
+| sway | 4 | ✅ | ① | `results/night/drunk_sway.png` | ✅ 게임에 들어감 (11/29, `resource/parts/night_*.png`) |
 | stomp | 4 | – | ② | `results/night/drunk_stomp.png` | ⬜ |
 
 ### walk
@@ -59,8 +59,8 @@ Same chubby orange tabby cat as the reference: darker orange stripes, white muzz
 
 | 이름 | 기준 그림 | 장수 | 반복 | 우선 | 결과 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| sleep | `cat_sleep_ref.png` | 8 (안 되면 4) | ✅ | ① | `results/night/cat_sleep.png` | 🟡 8장, 후보 _1·_2, 임시로 _1 (확인 중) |
-| wake | `cat_sleep_ref.png` | 4 | – | ② | `results/night/cat_wake.png` | ⬜ |
+| sleep | `cat_sleep_ref.png` | 16 | ✅ | ① | `results/night/cat_sleep.png` | ✅ 게임에 들어감 (11/29, `resource/parts/night_*.png`) |
+| wake | `cat_sleep_ref.png` | 16 | – | ② | `results/night/cat_wake.png` | ✅ 게임에 들어감 (11/29, `resource/parts/night_*.png`), 깨기 정방향 / 다시 잠들기 역방향 |
 | pounce | `cat_stand_ref.png` | 6 (안 되면 4) | – | ② | `results/night/cat_pounce.png` | ⬜ |
 
 ### sleep
@@ -87,7 +87,7 @@ Same delivery drone as the reference: flat yellow-orange body, two propellers on
 
 | 이름 | 장수 | 반복 | 우선 | 결과 파일 | 상태 |
 |---|---|---|---|---|---|
-| hover | 4 | ✅ | ① | `results/night/drone_hover.png` | 🟡 후보 _1·_2, 임시로 _1 (확인 중) |
+| hover | 4 | ✅ | ① | `results/night/drone_hover.png` | ✅ 게임에 들어감 (11/29, `resource/parts/night_*.png`) |
 | grab | 4 | – | ② | `results/night/drone_grab.png` | ⬜ |
 | carry | 4 | ✅ | ② | `results/night/drone_carry.png` | ⬜ |
 
@@ -123,3 +123,4 @@ Delivery drone flying upward with claws closed in 4 frames, loops back to frame 
 - 11/29 메모: API 토큰이 없어 PixelLab MCP의 `animate_image`(v3 계열, `/animate-with-text-v3`와 같은 방식)로 뽑음. Pro(v2)와 달리 view·direction·색 수 설정이 없음 → 방향은 기준 그림·프롬프트로만, 색 수는 제한 안 함. 생성 1번 = 1 generation (① 8번 = 8)
 - raw 시트의 0번 칸 = 넣은 기준 그림 그대로 (API가 함께 돌려줌), 고른 시트에는 1번 칸부터 넣음
 - 정리 도구: `tools/night_clean.py` (알파 0/255, 몸과 떨어진 덩어리·윤곽 없는 흰 점 지움, 바닥 y·가운데 x 맞춤, 미리 보기)
+- 11/29 게임 연결: `tools/pixelart/make_night_px.py` -> `resource/parts/night_drunk·night_cat·night_drone` (.png/.json, NEAREST 2배), 코드 `project/night.py`
