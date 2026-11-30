@@ -239,6 +239,13 @@ def init():
     game_world.add_object(guard, game_world.LAYER_ITEM)
     game_world.add_object(GuardMarker(guard), game_world.LAYER_UI)    # Hud 다음: 테두리 덮개 위에 그림
     camera.init(level.right)
+    show_title()    # 처음에는 타이틀 화면부터
+
+
+def show_title():
+    # 타이틀 화면을 위에 올림 (아무 키 -> 이 모드로 돌아와 1일째 낮)
+    import title_mode
+    game_framework.push_mode(title_mode)
 
 
 def finish():
@@ -410,6 +417,7 @@ def handle_events():
             # 결과 화면: 받을 수 있게 되면 아무 키(디버그 키 포함)로 1일째 낮부터, 그 전에는 모두 무시
             if event.type == SDL_KEYDOWN and result_screen.ready():
                 restart('day')
+                show_title()
         elif page_turn.active() and not (event.type in (SDL_KEYDOWN, SDL_KEYUP) and event.key in (SDLK_LEFT, SDLK_RIGHT, SDLK_DOWN)):
             pass    # 일기장 넘기는 동안은 방향키 누름·뗌만 기억 (넘긴 뒤 바로 걸을 수 있게)
         elif page_turn.active():
