@@ -3,7 +3,9 @@
 # 그림: resource/title/ (1600 x 900 화면 기준, 좌표는 위가 0인 화면 좌표 -> 그릴 때만 pico2d 좌표로 바꿈)
 # 크레파스: 빨강 = 게임 시작, 주황 = 설명 보기, 초록 = 그만하기 (마우스로 누름)
 #   가만히 = *_rest 조각 (크레파스 + 그림자 + 주변 책상, 원래 사진 그대로)
-#   마우스를 올림 = *_shadow + *_label 로 바꿔 위로 들림, 그림자는 멀어짐
+#   마우스를 올림 = 그림자 + *_label 로 바꿔 위로 들림, 그림자는 멀어지며 흐려짐
+#     그림자는 원본 *_shadow 대신 *_shadow_clean(들림 0) -> *_shadow_soft(들림 1)를 엇갈려 그림
+#     (tools/title/make_lift_shadow.py: 이웃 크레파스 그림자를 지우고 크레파스 밑을 채운 것, 그것을 흐린 것)
 # 설명 보기: 그림 칸의 제목 대신 조작법 (help_text.png, tools/handwriting/make_help_text.py), 0.2초 엇갈려 흐림
 #   아무 곳 클릭 / ESC / 주황 다시 -> 제목, 빨강·초록은 그대로 동작
 # 배경 (§7): 그림자 없는 책상(title_bg_flat) 위에 빛 무늬 층 shadow_mul(곱하기)·shadow_add(더하기)를
@@ -116,9 +118,11 @@ class Crayon:
             return
         sx, sy = config.TITLE_SHADOW_SHIFT
         x0, y0 = pos[f'{self.color}_shadow'][:2]
-        shadow_alpha = 1 - (1 - config.TITLE_SHADOW_HOVER_ALPHA) * self.lift
-        draw_top_left(image(f'crayon_{self.color}_shadow'), x0 + sx * self.lift, y0 + sy * self.lift,
-                      alpha * shadow_alpha)
+        shadow_alpha = alpha * (1 - (1 - config.TITLE_SHADOW_HOVER_ALPHA) * self.lift)
+        x, y = x0 + sx * self.lift, y0 + sy * self.lift
+        # 들릴수록 흐린 그림자로 (선명 1 - lift, 흐림 lift)
+        draw_top_left(image(f'crayon_{self.color}_shadow_clean'), x, y, shadow_alpha * (1 - self.lift))
+        draw_top_left(image(f'crayon_{self.color}_shadow_soft'), x, y, shadow_alpha * self.lift)
         down = config.TITLE_PRESS_DOWN if self.press is not None else 0
         x0, y0 = pos[self.color][:2]
         draw_top_left(image(f'crayon_{self.color}_label'), x0 - config.TITLE_SLIDE * self.lift,
