@@ -7,6 +7,7 @@ import day
 import game_framework
 import game_world
 import parts
+import sound
 from map_data import difficulty
 
 enabled = True      # 디버그 H로 끄면 감속·창문 열림·비둘기·피격이 모두 없음
@@ -58,6 +59,10 @@ class LiveWindow:
                 self.set_state('shake')
         elif self.state == 'shake' and self.time >= config.WINDOW_SHAKE_TIME:
             self.set_state('open')      # 박스가 떠났어도 열림
+            if sound.on_screen(self.x):
+                sound.sfx('window_open')
+        if self.state == 'shake' and sound.on_screen(self.x):
+            sound.loop(self, 'window_rattle')     # 덜컹 예고 동안만 (파일이 더 길어도 예고가 끝나면 멈춤)
         elif self.state == 'open' and self.time >= config.WINDOW_OPEN_TIME:
             self.set_state('done')
 
@@ -168,6 +173,8 @@ class Pigeon:
             if alert:
                 self.state = 'alert'
                 self.time = 0.0
+                if sound.on_screen(self.x):
+                    sound.sfx('pigeon_alert')
         elif self.state == 'alert':
             if self.time >= config.PIGEON_ALERT_TIME:
                 self.state = 'dash'

@@ -39,6 +39,9 @@ result_debug = 0        # 디버그 Y: 다음에 보여 줄 결과 화면 번호
 ending = None           # 낮 끝 연출 단계: None(시작 전) -> 'walk' -> 'pan' -> 'enter' -> 'tired'
 end_center = 0.0        # 박스가 걸어가는 마지막 건물 가운데 x
 
+# 졌을 때 상대 소리 (janitor는 마지막 테이프가 떨어질 때 box_tape_lose가 이미 남)
+LOSE_SOUNDS = {'guard': 'guard_catch'}
+
 # 디버그: 지금 x에서 이 높이로 옮겨 떨어뜨림
 DROP_KEYS = {SDLK_1: config.ROAD_Y, SDLK_2: config.LEDGE_Y, SDLK_3: config.ROOF_Y}
 
@@ -293,6 +296,8 @@ def lose(cause):
     global result_screen
     if day.phase == 'result':
         return
+    if cause in LOSE_SOUNDS:
+        sound.sfx(LOSE_SOUNDS[cause])
     page_turn.start(lambda: draw_page(False))
     day.result_minutes = day.minutes()
     day.phase = 'result'

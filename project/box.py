@@ -538,7 +538,10 @@ class Box:
     def update_puddle(self):
         # 직전 충돌 결과로 웅덩이 안인지 정함, 나온 뒤에도 잠깐 느림
         dt = game_framework.frame_time
+        was_in = self.in_puddle
         self.in_puddle = self.puddle_touch and hazard.enabled
+        if self.in_puddle and not was_in:
+            sound.sfx('puddle_splash')     # 웅덩이에 들어간 순간
         self.puddle_touch = False
         if self.in_puddle:
             self.puddle_after = config.PUDDLE_AFTER
