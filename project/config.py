@@ -300,3 +300,12 @@ TITLE_SHADOW_HOVER_ALPHA = 0.8          # 들릴 때 그림자 알파 배율
 TITLE_REST_FADE = 0.05                  # 들림이 0 근처인 마지막 이 시간 동안 *_rest 조각과 들린 그림을 엇갈려 흐림 (바뀌는 순간이 튀지 않게)
 TITLE_PRESS_TIME, TITLE_PRESS_DOWN = 0.08, 2   # 누르면 이 시간 동안 아래로 눌렸다가 동작 (초, px)
 TITLE_POLY_COLOR = (255, 60, 60)        # F1 클릭 판정 다각형
+TITLE_HELP_FADE = 0.2                   # 제목 <-> 설명 엇갈려 흐림 (초)
+# 설명 글자 그림 resource/title/help_text.png (tools/handwriting/make_help_text.py가 이 값으로 만듦, 가운데 = TITLE_TEXT_POS)
+TITLE_HELP_LINES = ('← → : 걷기',
+                    'Space : 점프      ↓ + Space : 아래로 내려가기',
+                    'Shift : 테이프 줍기 (보스전에서는 몸통박치기)',
+                    '경비원에게 잡히지 말고, 밤에는 취객·고양이·드론을 피하세요!')
+TITLE_HELP_COLOR, TITLE_HELP_ANGLE = (68, 48, 34), 8.75     # 제목 그림과 같은 색, 일기장 기울기 (도, 오른쪽이 내려감)
+TITLE_HELP_MAX_W = 980                  # 가장 긴 줄 폭 (기울이기 전 px, 그림 칸 폭 약 1120 안), 넘지 않는 가장 큰 글자 크기
+TITLE_HELP_MAX_SIZE, TITLE_HELP_LINE_GAP = 52, 1.7     # 글자 크기 최대, 줄 간격 (글자 크기 배)

@@ -4,7 +4,9 @@
 # 크레파스: 빨강 = 게임 시작, 주황 = 설명 보기, 초록 = 그만하기 (마우스로 누름)
 #   가만히 = *_rest 조각 (크레파스 + 그림자 + 주변 책상, 원래 사진 그대로)
 #   마우스를 올림 = *_shadow + *_label 로 바꿔 위로 들림, 그림자는 멀어짐
-# 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료, F1 = 클릭 판정 다각형
+# 설명 보기: 그림 칸의 제목 대신 조작법 (help_text.png, tools/handwriting/make_help_text.py), 0.2초 엇갈려 흐림
+#   아무 곳 클릭 / ESC / 주황 다시 -> 제목, 빨강·초록은 그대로 동작
+# 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료 (설명 보기 중이면 설명 닫기), F1 = 클릭 판정 다각형
 import json
 
 from pico2d import (SDL_KEYDOWN, SDL_MOUSEBUTTONDOWN, SDL_MOUSEMOTION, SDL_QUIT, SDLK_ESCAPE, SDLK_F1, SDLK_KP_ENTER,
@@ -21,6 +23,8 @@ pos = None          # crayon_pos.json
 crayons = []
 time = 0.0          # 타이틀에 들어온 뒤 흐른 시간
 show_poly = False   # F1
+help_on = False     # 설명 보기
+help_k = 0.0        # 설명이 보이는 정도 0(제목) ~ 1(설명), TITLE_HELP_FADE 동안 따라감
 
 
 def image(name):
@@ -38,9 +42,13 @@ def draw_top_left(img, x0, y0, alpha=1.0):
     img.opacify(1)
 
 
-def draw_center(img, cx, cy):
+def draw_center(img, cx, cy, alpha=1.0):
     # 위가 0인 화면 좌표 (cx, cy) = 그림 가운데
+    if alpha <= 0:
+        return
+    img.opacify(alpha)
     img.draw(cx, config.SCREEN_H - cy)
+    img.opacify(1)
 
 
 def point_in_poly(x, y, poly):
@@ -112,8 +120,9 @@ class Crayon:
 
 
 def init():
-    global time, pos, crayons
+    global time, pos, crayons, help_on, help_k
     time = 0.0
+    help_on, help_k = False, 0.0
     if pos is None:
         with open(DIR + 'crayon_pos.json', encoding='utf-8') as f:
             pos = json.load(f)
@@ -129,7 +138,8 @@ def start_game():
 
 
 def toggle_help():
-    pass
+    global help_on
+    help_on = not help_on
 
 
 def crayon_at(x, y):
@@ -152,11 +162,16 @@ def handle_events():
         elif event.type == SDL_MOUSEBUTTONDOWN:
             hit = crayon_at(event.x, event.y)
             if hit is not None:
-                hit.click()
+                hit.click()             # 설명 보기 중 주황 = 닫기 (toggle_help)
+            elif help_on:
+                toggle_help()           # 설명 보기 중 빈 곳 클릭 = 닫기
         elif event.type != SDL_KEYDOWN:
             continue
         elif event.key == SDLK_ESCAPE:
-            game_framework.quit()
+            if help_on:
+                toggle_help()
+            else:
+                game_framework.quit()
         elif event.key == SDLK_F1:
             show_poly = not show_poly
         elif event.key in (SDLK_RETURN, SDLK_KP_ENTER) and time >= config.TITLE_KEY_DELAY:
@@ -165,9 +180,11 @@ def handle_events():
 
 
 def update():
-    global time
+    global time, help_k
     dt = game_framework.frame_time
     time += dt
+    step = dt / config.TITLE_HELP_FADE
+    help_k = min(help_k + step, 1.0) if help_on else max(help_k - step, 0.0)
     for c in crayons:
         c.update(dt)    # 누른 크레파스는 여기서 동작 (모드가 바뀌어도 남은 크레파스 갱신은 상관없음)
 
@@ -177,7 +194,9 @@ def draw_background():
 
 
 def draw_title():
-    draw_center(image('title_text'), *config.TITLE_TEXT_POS)
+    # 제목 <-> 설명 엇갈려 흐림
+    draw_center(image('title_text'), *config.TITLE_TEXT_POS, 1 - help_k)
+    draw_center(image('help_text'), *config.TITLE_TEXT_POS, help_k)
 
 
 def draw_crayons():
