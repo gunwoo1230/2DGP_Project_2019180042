@@ -2,6 +2,7 @@
 # 일기장 틀 + 헤더(진 순간의 점수) + 그림 칸 결과 그림 + 원고지 (장 넘김 뒤 사유 문장을 한 글자씩)
 # -> 다 쓰면 기록 도장 쾅 (도망친 시간) -> 화살표가 깜빡이면 아무 키 (play_mode가 1일째 낮부터)
 # 결과 그림: resource/result/result_<cause>.png (1560 x 700 = 그림 칸 전체), 없으면 종이색 사각형 + "준비 중" 글자
+# 신기록이면 도장이 닿은 뒤 도장 위에 "신기록!" 스티커 (resource/ui_new_record.png, 손글씨)
 # 도장: resource/result/stamp.png (320 x 320, 빨간 두 줄 테두리) + 손글씨 글자 3줄을 한 텍스처에 미리 그려
 #       테두리·글자를 함께 키우고 줄임. 밑에 종이색 원 (밤 그림에서도 보이게), 없으면 테두리를 코드로 그림
 import ctypes
@@ -30,6 +31,7 @@ _images = {}        # 이름: 그림 (없으면 None), 처음 쓸 때 한 번만
 _fonts = {}         # 글자 크기: 손글씨 TTF
 _stamp = None       # 도장(테두리 + 글자)을 미리 그려 두는 텍스처 (한 번 만들어 계속 씀)
 _arrow = None
+_new_record = None  # "신기록!" 스티커
 # 미리 그린 도장은 색이 알파로 곱해져 있음 -> 그릴 때 그대로 더함 (테두리 가장자리가 어두워지지 않게)
 PREMULTIPLIED = SDL_ComposeCustomBlendMode(SDL_BLENDFACTOR_ONE, SDL_BLENDFACTOR_ONE_MINUS_SRC_ALPHA, SDL_BLENDOPERATION_ADD,
                                            SDL_BLENDFACTOR_ONE, SDL_BLENDFACTOR_ONE_MINUS_SRC_ALPHA, SDL_BLENDOPERATION_ADD)
@@ -104,8 +106,9 @@ def make_stamp(minutes):
 
 
 class ResultScreen:
-    def __init__(self, cause):
+    def __init__(self, cause, new_record=False):
         self.cause = cause
+        self.new_record = new_record    # 이번 판이 최고 기록을 넘었는지 (play_mode.lose가 record.submit으로 정함)
         self.text = font_data.LOSE_TEXT[cause]     # 원고지 사유 문장
         self.time = 0.0         # 장 넘김이 끝난 뒤 흐른 시간
         self.write_end = len(self.text) * config.TIP_CHAR_TIME     # 다 써지는 시각 (팁 쓰기와 같은 속도)
@@ -158,6 +161,23 @@ class ResultScreen:
         SDL_SetTextureAlphaMod(_stamp.texture, 255)
         SDL_SetTextureColorMod(_stamp.texture, 255, 255, 255)
 
+    def draw_new_record(self):
+        # 도장이 닿고 RESULT_NEW_DELAY 뒤 "신기록!" 스티커가 톡 붙음 (커졌다가 1배, 살짝 기울임)
+        global _new_record
+        if not self.new_record:
+            return
+        t = self.time - self.stamp_land - config.RESULT_NEW_DELAY
+        if t < 0:
+            return
+        if _new_record is None:
+            _new_record = load_image('resource/ui_new_record.png')
+        k = min(t / config.RESULT_NEW_POP_TIME, 1)
+        s = config.RESULT_NEW_POP_SCALE + (1 - config.RESULT_NEW_POP_SCALE) * k
+        ox, oy = config.RESULT_STAMP_OFFSET[self.cause]
+        x = config.RESULT_STAMP_X + ox + config.RESULT_NEW_DX + camera.offset()
+        y = config.RESULT_STAMP_Y + oy + config.RESULT_NEW_DY
+        _new_record.rotate_draw(math.radians(config.RESULT_NEW_ANGLE), x, y, _new_record.w * s, _new_record.h * s)
+
     def draw_arrow(self):
         # 원고지 오른쪽 끝 →, 깜빡임
         global _arrow
@@ -188,6 +208,7 @@ class ResultScreen:
         SDL_RenderSetClipRect(p2.renderer, clip)
         self.draw_picture()
         self.draw_stamp()
+        self.draw_new_record()
         SDL_RenderSetClipRect(p2.renderer, None)
         if paper:
             paper.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2)

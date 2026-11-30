@@ -16,6 +16,7 @@ import hazard
 import night
 import page_turn
 import parts
+import record
 import result
 from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
@@ -280,7 +281,7 @@ def lose(cause):
     day.phase = 'result'
     day.timer = 0.0
     day.lose_cause = cause
-    result_screen = result.ResultScreen(cause)
+    result_screen = result.ResultScreen(cause, record.submit(day.result_minutes))     # 최고 기록이면 저장
 
 
 def update_chase():

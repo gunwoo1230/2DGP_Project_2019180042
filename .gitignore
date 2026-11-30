@@ -9,3 +9,6 @@ Thumbs.db
 
 # 외부 도구 (python tools/pixelfx/fx.py setup 으로 받음)
 .tools/
+
+# 최고 기록 (게임이 만듦, project/record.py)
+save/

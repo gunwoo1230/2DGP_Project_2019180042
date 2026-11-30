@@ -273,6 +273,8 @@ RESULT_INK = (214, 24, 24)              # 도장 글자 색 (테두리 빨강에
 RESULT_STAMP_PAPER = 0.65               # 도장 밑 종이 원 알파 (밤 그림에서도 빨간 도장이 보이게)
 RESULT_STAMP_PAPER_SIZE = 0.84          # 종이 원 지름 = 도장 크기의 이 배율 (도장과 같이 커졌다 줄어듦)
 RESULT_STAMP_PAPER_COLOR = (253, 251, 245)   # #FDFBF5
+RESULT_NEW_DELAY, RESULT_NEW_POP_TIME, RESULT_NEW_POP_SCALE = 0.15, 0.12, 1.6   # "신기록!": 도장이 닿은 뒤 (초), 커졌다 줄어드는 시간, 처음 배율
+RESULT_NEW_DX, RESULT_NEW_DY, RESULT_NEW_ANGLE = -20, 178, 8    # 도장 가운데에서 "신기록!" 가운데까지 (도장 위), 기울기 (도, 반시계)
 RESULT_SHAKE = (0.15, 6)                # 도장이 닿는 순간 흔들림 (초, px)
 RESULT_KEY_DELAY, RESULT_ARROW_BLINK = 0.4, 0.5   # 도장이 닿은 뒤 화살표·아무 키까지, 화살표 깜빡임 간격 (초)
 RESULT_ARROW_X, RESULT_ARROW_Y = UI_TIP_X + 23 * 65, UI_TIP_Y    # 원고지 24번째 칸 가운데 (칸 폭 65 = font_data.draw_tip)
@@ -289,13 +291,14 @@ FRAME_TOP_LINE = 807                  # 플레이 칸 위 테두리 선 아래 �
 TITLE_CARD = (380, 220, 1220, 720)      # 종이 카드 (왼, 아래, 오른, 위)
 TITLE_CARD_COLOR = (253, 251, 245, 0.92)
 TITLE_DIM = (40, 36, 60, 0.25)          # 뒤 장면을 살짝 어둡게
-TITLE_Y = 610                           # 제목 '박스야, 도망쳐!' 가운데 (font_sheet 큰 글씨)
-TITLE_PROMPT_Y, TITLE_PROMPT_SIZE = 470, 44
+TITLE_Y = 625                           # 제목 '박스야, 도망쳐!' 가운데 (font_sheet 큰 글씨)
+TITLE_BEST_Y, TITLE_BEST_SIZE = 535, 38  # 최고 기록 줄
+TITLE_PROMPT_Y, TITLE_PROMPT_SIZE = 455, 44
 TITLE_BLINK = 0.6                       # 시작 안내 깜빡임 (초)
 TITLE_KEY_DELAY = 0.3                   # 이 시간 뒤부터 키를 받음 (결과 화면에서 누른 키가 바로 넘어가지 않게)
 TITLE_HELP = ('방향키로 움직이고, 스페이스로 뛰어요',
               '아래 + 스페이스로 아래층에 내려가요',
               '쉬프트: 테이프 줍기 / 보스에게 몸통박치기')
-TITLE_HELP_Y, TITLE_HELP_GAP, TITLE_HELP_SIZE = 380, 48, 32
+TITLE_HELP_Y, TITLE_HELP_GAP, TITLE_HELP_SIZE = 365, 46, 32
 TITLE_INK = (58, 52, 64)                # 연필색
 TITLE_RED = (222, 66, 52)               # 빨간 색연필

@@ -4,7 +4,8 @@
 #   resource/ui_plus_hour.png     "+1시간"  밤 점수 (건물 1채 = 60분)
 #   resource/ui_plus4h.png        "+4시간"  보스 승리
 #   resource/ui_full.png          "가득 참!" 생명 칸이 꽉 찼을 때
-# 모두 화면 크기 그대로(1배) 그림, 박스 머리 위에 나옴
+#   resource/ui_new_record.png    "신기록!"  결과 화면 도장 옆 (최고 기록을 넘었을 때)
+# 모두 화면 크기 그대로(1배) 그림, 신기록! 빼고는 박스 머리 위에 나옴
 import os
 import sys
 
@@ -26,6 +27,7 @@ TEXTS = [
     ('ui_plus_hour.png', '+1시간', 46, RED),
     ('ui_plus4h.png', '+4시간', 60, RED),
     ('ui_full.png', '가득 참!', 46, PENCIL),
+    ('ui_new_record.png', '신기록!', 64, RED),
 ]
 UP = 4             # 크게 그려 다듬은 뒤 줄임 (테두리 가장자리가 매끈하게)
 STICKER = 5        # 흰 테두리 두께 (화면 px)
