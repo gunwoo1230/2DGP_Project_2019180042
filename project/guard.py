@@ -29,10 +29,14 @@ class Guard:
 
     def reset(self):
         self.x = config.BOX_START_X - config.GUARD_START_GAP   # 발 가운데, 화면 왼쪽 밖에서 시작
-        self.speed = config.GUARD_SPEED
         self.wait_time = config.GUARD_START_DELAY
         self.frame = 0.0
         self.tired_time = None  # 낮 끝에 멈춰 지친 뒤 지난 시간 (그 전엔 None)
+
+    @property
+    def speed(self):
+        # 날짜에 따라 빨라짐 (day.day_count = 이긴 날 수, 1일째 0)
+        return config.GUARD_SPEEDS[min(day.day_count, len(config.GUARD_SPEEDS) - 1)]
 
     def update(self):
         # 추격 중(낮 끝 연출에서 지치기 전까지 포함)에만 움직임, 기다리는 시간이 끝난 프레임은 남은 만큼만 감

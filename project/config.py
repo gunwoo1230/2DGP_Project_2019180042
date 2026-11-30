@@ -27,7 +27,7 @@ INTRO_GUARD_SCREEN_X = 400              # ②가 끝날 때 경비원이 오는 
 INTRO_END_X = 620                       # 연출이 끝날 때 박스 x (첫 건물 칸 왼쪽 끝 = MAP_LEFT + TILE_W)
 INTRO_YARD_W = 1200                     # 낮 맵 첫 칸 왼쪽에 늘린 땅 (px, 도로 그림 600의 배수): 분리수거장 자리, 시작 연출에서 경비원이 달리는 곳
 DAY_BUILDINGS = 30                      # 낮 맵 건물 수 (시작 칸 빼고), 11/28 60 -> 30
-CHUNK_LEVELS = (10, 20)                 # 건물 수가 이 값보다 작으면 쉬움 / 보통 조각, 그 밖은 어려움 (낮 30채에 맞춰 반으로)
+CHUNK_LEVELS = (0, 0)                   # 건물 수가 이 값보다 작으면 쉬움 / 보통 조각, 그 밖은 어려움 (w4_5: 낮 맵은 어려움만, 전에는 (10, 20))
 CLIMB_TILES = ('pipe', 'pole')          # 조각의 climb 자리에 들어갈 타일 (같은 확률로 고름)
 FIXED_SEED = None                       # 숫자를 넣으면 항상 그 시드로 맵을 만듦 (시험용)
 MINUTES_PER_TILE = 20                   # 건물 1칸 = 20분 (30채 x 20 = 낮 600분)
@@ -139,7 +139,7 @@ GUARD_TIRED_SEQ = (0, 1, 2, 1, 2, 1, 2, 3)  # 지침 장 순서: 지쳐 걷기 -
 GUARD_TIRED_HOLD = 1.0                  # 주저앉은 뒤 공원으로 넘어가기 전 (초)
 GUARD_START_GAP = 600                   # 시작할 때 박스와의 거리
 GUARD_START_DELAY = 1                   # 출발 전 기다리는 시간 (초)
-GUARD_SPEED = 280                       # px/s
+GUARD_SPEEDS = (310, 320, 330)          # px/s, 1·2·3일째 (그 뒤는 마지막 값): 1일째 = 도로 박스, 3일째 = 창틀 박스 (FLOOR_SPEEDS)
 CATCH_DIST = 90                         # 박스와의 가로 거리가 이 이하면 잡힘
 
 # 몸통박치기
