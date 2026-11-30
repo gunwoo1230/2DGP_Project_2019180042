@@ -313,7 +313,7 @@ TITLE_PRESS_TIME, TITLE_PRESS_DOWN = 0.08, 2   # 누르면 이 시간 동안 아
 TITLE_POLY_COLOR = (255, 60, 60)        # F1 클릭 판정 다각형
 TITLE_HELP_FADE = 0.2                   # 제목 <-> 설명 엇갈려 흐림 (초)
 # 설명 글자 그림 resource/title/help_text.png (tools/handwriting/make_help_text.py가 이 값으로 만듦, 가운데 = TITLE_TEXT_POS)
-TITLE_HELP_LINES = ('← → : 걷기',
+TITLE_HELP_LINES = ('박스는 저절로 달려요 (보스·밤은 ← → 로 걷기)',
                     'Space : 점프      ↓ + Space : 아래로 내려가기',
                     'Shift : 테이프 줍기 (보스전에서는 몸통박치기)',
                     '경비원에게 잡히지 말고, 밤에는 취객·고양이·드론을 피하세요!')

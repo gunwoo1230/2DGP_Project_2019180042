@@ -4,6 +4,7 @@
 #   ② 왼쪽으로 INTRO_PAN_LEFT_TIME   카메라가 뒤에서 달려오는 경비원 쪽으로 (경비원이 화면 INTRO_GUARD_SCREEN_X에 오게)
 #   ③ 보여 주기 INTRO_HOLD_TIME      카메라 멈춤 (경비원과 박스가 한 화면에)
 #   ④ 오른쪽으로 INTRO_PAN_RIGHT_TIME 카메라가 박스를 따라가는 자리로 -> 박스가 첫 건물(INTRO_END_X)에 닿으며 추격 시작
+#   (박스는 멈추지 않고 그대로 자동 달리기, box.auto_run)
 # 박스·경비원 출발 x는 끝 상태(박스 INTRO_END_X, 경비원 GUARD_START_GAP 뒤)에서 속도 × 전체 시간만큼 거꾸로
 # 연출 중 day.phase = 'intro': 키는 무시 (아무 키 = 건너뛰기), 점수·해·잡힘·방해 요소는 멈춤 (모두 'chase'에서만)
 # 장 넘기는 동안은 play_mode.update가 멈춰 있으므로 연출은 넘긴 뒤부터 흐름
@@ -89,5 +90,5 @@ def skip():
 
 def finish():
     camera.x = camera_x(total_time())
-    box.auto_walk(False, exit=False)
+    box.auto_run()      # 걷던 그대로 자동 달리기
     day.phase = 'chase'

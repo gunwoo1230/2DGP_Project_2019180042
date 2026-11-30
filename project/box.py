@@ -452,7 +452,7 @@ class Box:
         self.sheet = load_image(BOX_IMAGE)
         self.hud = hud
         self.level = level
-        self.zone = 'chase'
+        self._zone = 'chase'
         self.x, self.y = config.BOX_START_X, config.ROAD_Y    # 발 위치
         self.left_down, self.right_down = False, False
         self.last_dir = 0       # 마지막에 누른 방향
@@ -561,6 +561,25 @@ class Box:
         self.exiting = self.exiting or (walking and exit)
         self.left_down = False
         self.handle_event(AutoKey(SDL_KEYDOWN if walking else SDL_KEYUP, SDLK_RIGHT))
+
+    def auto_run(self):
+        # 낮 추격 자동 달리기 시작 (시작 연출 끝): 오른쪽 키를 누른 채로, 화면 밖으로 나가는 걷기는 아님
+        # 추격 동안 진짜 ← → 는 handle_event가 버림, 추격이 끝나면(zone이 바뀜) 뗌
+        self.auto_walking = False
+        self.left_down = False
+        self.handle_event(AutoKey(SDL_KEYDOWN, SDLK_RIGHT))
+
+    @property
+    def zone(self):
+        # 'chase' 낮 추격 (자동 달리기) / 'boss' / 'boss_win' / 'night'
+        return self._zone
+
+    @zone.setter
+    def zone(self, value):
+        leaving_chase = self._zone == 'chase' and value != 'chase'
+        self._zone = value
+        if leaving_chase and self.right_down:
+            self.handle_event(AutoKey(SDL_KEYUP, SDLK_RIGHT))   # 자동 달리기 뗌 (보스·밤은 ← → 로)
 
     def clear_input(self):
         # 미리 누른 키 기억 (누른 뒤 남은 기억 시간, 처리하면 0)
@@ -773,6 +792,8 @@ class Box:
     def handle_event(self, event):
         if event.type not in (SDL_KEYDOWN, SDL_KEYUP):
             return
+        if self.zone == 'chase' and event.key in (SDLK_LEFT, SDLK_RIGHT) and not isinstance(event, AutoKey):
+            return      # 낮 추격은 자동 달리기: 진짜 ← → 는 받지 않음 (시작·끝 연출의 AutoKey만)
         if event.key in (SDLK_LEFT, SDLK_RIGHT):
             self.update_dir(event)
         elif event.key == SDLK_DOWN:

@@ -66,6 +66,7 @@ CELL_RECT = {
 # 팁 문장 (원고지 한 칸에 한 글자, 띄어쓰기는 빈 칸)
 TIPS = {
     'move': '← → 방향키로 움직여요',
+    'run': '박스는 저절로 달려요',         # w4_5 낮 추격 자동 달리기
     'jump': '스페이스로 뛰어요',
     'pick': '쉬프트로 주워요',
     'attack': '쉬프트로 공격해요',
@@ -84,7 +85,7 @@ LOSE_TEXT = {
     'drone': '택배로 착각한 드론에 실려 갔다.',
 }
 TIP_LIST = {
-    'day':  ['move', 'jump', 'pick', 'drop'],      # 낮 점프맵
+    'day':  ['run', 'jump', 'pick', 'drop'],       # 낮 점프맵 (자동 달리기)
     'boss': ['move', 'jump', 'attack'],            # 보스전
     'night': ['drop', 'drunk', 'cat', 'drone', 'slow'],   # 밤
 }
