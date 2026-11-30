@@ -3,6 +3,7 @@
 # -> 다 쓰면 기록 도장 쾅 (도망친 시간) -> 화살표가 깜빡이면 아무 키 (play_mode가 1일째 낮부터)
 # 결과 그림: resource/result/result_<cause>.png (1560 x 700 = 그림 칸 전체), 없으면 종이색 사각형 + "준비 중" 글자
 # 신기록이면 도장이 닿은 뒤 도장 위에 "신기록!" 스티커 (resource/ui_new_record.png, 손글씨)
+# 그 뒤 선생님 도장을 하나 더 쾅: 신기록이면 '칭찬해요!', 아니면 '아쉬워요ㅜㅜ' (resource/result/teacher_*.png, 없으면 안 찍음)
 # 도장: resource/result/stamp.png (320 x 320, 빨간 두 줄 테두리) + 손글씨 글자 3줄을 한 텍스처에 미리 그려
 #       테두리·글자를 함께 키우고 줄임. 밑에 종이색 원 (밤 그림에서도 보이게), 없으면 테두리를 코드로 그림
 import ctypes
@@ -115,8 +116,11 @@ class ResultScreen:
         self.write_end = len(self.text) * config.TIP_CHAR_TIME     # 다 써지는 시각 (팁 쓰기와 같은 속도)
         self.stamp_start = self.write_end + config.RESULT_STAMP_DELAY
         self.stamp_land = self.stamp_start + config.RESULT_STAMP_TIME
-        self.key_time = self.stamp_land + config.RESULT_KEY_DELAY       # 화살표·아무 키
+        self.teacher_start = self.stamp_land + config.RESULT_TEACHER_DELAY     # 선생님 도장
+        self.teacher_land = self.teacher_start + config.RESULT_STAMP_TIME
+        self.key_time = self.teacher_land + config.RESULT_KEY_DELAY     # 화살표·아무 키 (선생님 도장까지 찍힌 뒤)
         self.landed = False
+        self.teacher_landed = False
         self.jingled = False    # 장 넘김이 끝나 징글을 냄
         self.bgm_started = False
         make_stamp(day.result_minutes)
@@ -134,14 +138,19 @@ class ResultScreen:
             self.landed = True
             camera.shake(*config.RESULT_SHAKE)      # 도장이 닿는 순간
             sound.sfx('stamp')
+        if not self.teacher_landed and self.time >= self.teacher_land:
+            self.teacher_landed = True
+            if self.teacher_image() is not None:
+                camera.shake(*config.RESULT_TEACHER_SHAKE)
+                sound.sfx('stamp', 0.8)
 
     def ready(self):
         # 아무 키를 받는지: 도장이 찍히고 화살표가 나온 뒤
         return not page_turn.active() and self.time >= self.key_time
 
-    def stamp_pose(self):
-        # 지금 도장 크기 배율·알파, 아직이면 None
-        t = self.time - self.stamp_start
+    def stamp_pose(self, start=None):
+        # 지금 도장 크기 배율·알파, 아직이면 None (start = 내려오기 시작한 시각, 없으면 기록 도장)
+        t = self.time - (self.stamp_start if start is None else start)
         if t < 0:
             return None
         if t < config.RESULT_STAMP_TIME:
@@ -170,6 +179,25 @@ class ResultScreen:
         _stamp.draw(x, y, size, size)
         SDL_SetTextureAlphaMod(_stamp.texture, 255)
         SDL_SetTextureColorMod(_stamp.texture, 255, 255, 255)
+
+    def teacher_image(self):
+        return image('teacher_praise' if self.new_record else 'teacher_sorry')
+
+    def draw_teacher(self):
+        # 선생님 도장: 기록 도장과 같이 크게 나타나 내려와 닿고 번짐, 밑에 종이 원 (밤 그림에서도 보이게)
+        img = self.teacher_image()
+        pose = self.stamp_pose(self.teacher_start)
+        if img is None or pose is None:
+            return
+        scale, alpha = pose
+        ox, oy = config.RESULT_TEACHER_OFFSET[self.cause]
+        x, y = config.RESULT_TEACHER_X + ox + camera.offset(), config.RESULT_TEACHER_Y + oy
+        size = img.w * scale
+        paper = config.RESULT_STAMP_PAPER_COLOR + (255 * config.RESULT_STAMP_PAPER * alpha,)
+        draw_ring(x, p2.canvas_height - y, 0, size * config.RESULT_TEACHER_PAPER_SIZE / 2, paper)
+        img.opacify(alpha)
+        img.rotate_draw(math.radians(config.RESULT_TEACHER_ANGLE), x, y, size, size)
+        img.opacify(1)
 
     def draw_new_record(self):
         # 도장이 닿고 RESULT_NEW_DELAY 뒤 "신기록!" 스티커가 톡 붙음 (커졌다가 1배, 살짝 기울임)
@@ -218,6 +246,7 @@ class ResultScreen:
         SDL_RenderSetClipRect(p2.renderer, clip)
         self.draw_picture()
         self.draw_stamp()
+        self.draw_teacher()
         self.draw_new_record()
         SDL_RenderSetClipRect(p2.renderer, None)
         hud.draw_frame_edge()      # 불규칙한 그림 칸 테두리 (게임 화면과 같음)

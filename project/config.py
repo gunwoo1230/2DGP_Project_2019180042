@@ -292,6 +292,13 @@ RESULT_STAMP_PAPER_COLOR = (253, 251, 245)   # #FDFBF5
 RESULT_NEW_DELAY, RESULT_NEW_POP_TIME, RESULT_NEW_POP_SCALE = 0.15, 0.12, 1.6   # "신기록!": 도장이 닿은 뒤 (초), 커졌다 줄어드는 시간, 처음 배율
 RESULT_NEW_DX, RESULT_NEW_DY, RESULT_NEW_ANGLE = -20, 178, 8    # 도장 가운데에서 "신기록!" 가운데까지 (도장 위), 기울기 (도, 반시계)
 RESULT_SHAKE = (0.15, 6)                # 도장이 닿는 순간 흔들림 (초, px)
+# 선생님 도장 (11/30, tools/handwriting/make_teacher_stamp.py): 신기록이면 teacher_praise '칭찬해요!', 아니면 teacher_sorry '아쉬워요ㅜㅜ'
+RESULT_TEACHER_DELAY = 0.45             # 기록 도장이 닿은 뒤 선생님 도장이 내려오기 시작할 때까지 (초), 내려오는 모습은 기록 도장과 같음
+RESULT_TEACHER_X, RESULT_TEACHER_Y = 1150, 205   # 선생님 도장 가운데 (기록 도장 왼쪽 아래)
+RESULT_TEACHER_OFFSET = {'guard': (0, 0), 'janitor': (0, 0), 'cat': (0, 0), 'drunk': (60, 230), 'drone': (0, 0)}  # 그림마다 자리 조정 (취객: 납작한 박스를 피해 위 담장으로)
+RESULT_TEACHER_ANGLE = 12               # 기울기 (도, 반시계)
+RESULT_TEACHER_PAPER_SIZE = 0.8         # 밑 종이 원 지름 = 도장 크기의 이 배율 (알파는 RESULT_STAMP_PAPER)
+RESULT_TEACHER_SHAKE = (0.1, 3)         # 닿는 순간 흔들림 (초, px)
 RESULT_KEY_DELAY, RESULT_ARROW_BLINK = 0.4, 0.5   # 도장이 닿은 뒤 화살표·아무 키까지, 화살표 깜빡임 간격 (초)
 RESULT_ARROW_X, RESULT_ARROW_Y = UI_TIP_X + 23 * 65, UI_TIP_Y    # 원고지 24번째 칸 가운데 (칸 폭 65 = font_data.draw_tip)
 NIGHT_TEXT_SIZE = 72                    # 밤 끝 문구 글자 크기 (Gaegu Bold)
