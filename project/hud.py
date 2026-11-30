@@ -11,7 +11,6 @@ import font_data
 import game_framework
 import game_world
 from fx_sheet import FxPlayer
-import parts
 import scenery
 from guard import CELL_W, HAT_H, HAT_W
 
@@ -65,8 +64,11 @@ class Sun:
 
 
 class Moon:
-    # 밤의 달: 해 자리의 노란 사각형 (같은 길, 진행률 = 지난 건물 / 10)
+    # 밤의 달: 크레용 초승달 (해와 같은 길·배율, 진행률 = 지난 건물 / 10)
     # 어두운 판(Level) 위에 밝게 보이도록 레벨 다음(LAYER_MAP)에 그림
+    def __init__(self):
+        self.image = load_image('resource/parts/moon.png')
+
     def update(self):
         pass
 
@@ -74,8 +76,8 @@ class Moon:
         if not day.at_night:
             return
         x = config.SUN_LEFT_X + (config.SUN_RIGHT_X - config.SUN_LEFT_X) * day.sun_p
-        h = config.MOON_SIZE / 2
-        parts.fill_rect(x - h, config.SUN_Y - h, x + h, config.SUN_Y + h, config.MOON_COLOR)
+        s = config.SUN_SCALE
+        self.image.draw(x, config.SUN_Y, self.image.w * s, self.image.h * s)
 
     def get_bb(self):
         pass

@@ -8,7 +8,8 @@ import config
 import parts
 from config import ROAD_Y, ROOF_Y, TILE_W
 
-ROPE_PATH = 'resource/placeholder/ph_rope.png'
+ROPE_PATH = 'resource/parts/rope.png'       # 크레용 빨랫줄 (tools/pixelart/make_props_px.py -> tools/crayon/build.py)
+LAUNDRY_PATHS = [f'resource/parts/laundry_{i}.png' for i in (1, 2, 3, 4)]    # 티셔츠·양말·수건·반바지
 
 # 건물 양식 후보 (그림만 바뀜, 발판은 같음)
 WIDE_STYLES = ('wide_a', 'wide_b')
@@ -73,22 +74,29 @@ class Platform:
 
 def load_images():
     # 리셋·재시작해도 한 번만 불러옴 (건물·창문 등 진짜 그림은 parts가 처음 그릴 때 불러옴)
-    # 빨랫줄은 3 x 6px 한 칸 (draw_rope가 계단으로 이어 그림)
+    # 빨랫줄: 긴 줄 그림 한 장을 줄 길이만큼 잘라 그림, 빨래 4종
     if not images:
         images['line'] = load_image(ROPE_PATH)
+        images['laundry'] = [load_image(p) for p in LAUNDRY_PATHS]
 
 
-def draw_rope(x0, y0, x1, y1):
-    # 빨랫줄 (화면 좌표, 윗면이 선분): 가로 무늬가 같은 줄 그림 한 장을 선분 길이로 늘이고 기울여 한 번에 그림
-    # (예전엔 3px 칸마다 따로 그려 프레임마다 그리기 호출이 백 번 넘게 늘었음)
+def draw_rope(x0, y0, x1, y1, laundry=()):
+    # 빨랫줄 (화면 좌표, 윗면이 선분): 빨래를 먼저 매달고 줄을 그 위에 (집게가 줄에 꽂힌 듯)
+    # laundry: [(줄 위 비율 0 ~ 1, 빨래 번호)], 빨래는 기울이지 않고 맨 윗줄(집게)이 줄 가운데에 오게
     image = images['line']
+    for t, i in laundry:
+        cloth = images['laundry'][i]
+        top = y0 + (y1 - y0) * t - image.h / 2 + config.LAUNDRY_PIN_DY
+        cloth.draw(x0 + (x1 - x0) * t, top - cloth.h / 2)
+    # 줄: 긴 줄 그림을 선분 길이만큼 잘라 기울여 한 번에 (늘이지 않아 무늬·결이 그대로)
     length = math.hypot(x1 - x0, y1 - y0)
     rad = math.atan2(y1 - y0, x1 - x0)
     # 윗면이 선분에 오도록 가운데를 선분에서 수직 아래로 반 두께만큼
     half = image.h / 2
     cx = (x0 + x1) / 2 + math.sin(rad) * half
     cy = (y0 + y1) / 2 - math.cos(rad) * half
-    image.composite_draw(rad, '', cx, cy, length, image.h)
+    w = min(length, image.w)
+    image.clip_composite_draw(0, 0, round(w), image.h, rad, '', cx, cy, length, image.h)
 
 
 def build_tile(name, rng):

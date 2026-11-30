@@ -81,6 +81,8 @@ BOX_START_X = 200                       # 시작 위치
 FLOOR_SPEEDS = (310, 330, 350)          # 도로·창틀·지붕 기본 속도 px/s (FLOOR_YS와 같은 순서)
 ACCEL_RATE = 1.5                        # 가속 지붕 오른쪽 이동 배율
 LINE_RATE = 1.5                         # 빨랫줄 오른쪽 이동 배율
+LAUNDRY_GAP, LAUNDRY_MARGIN, LAUNDRY_JITTER = 95, 30, 12   # 빨래 사이 간격, 줄 양끝 비우는 폭, 자리 흔들림 (px, 그림만)
+LAUNDRY_PIN_DY = 6                      # 빨래 윗변(집게 위)을 줄 가운데에서 이만큼 위로
 ACCEL_RATES = {'accel': ACCEL_RATE, 'line': LINE_RATE}  # 가속 받는 발판 종류와 배율
 JUMP_H = 110                            # 점프 높이 px (고정, 발디딤 간격 90은 넘고 한 층 180은 못 넘음)
 JUMP_PREP_TIME = 0.08                   # 점프 그림 1(준비)을 차고 오른 뒤 이 시간 동안 (초, 땅에서 기다리지 않음)
@@ -281,8 +283,6 @@ NIGHT_TEXT_Y = 460                      # 문구 가운데 높이 (그림 칸 �
 # 밤 화면 (그림 없이 코드로 그리는 반투명 사각형, 색 = (r, g, b, 알파 0 ~ 1))
 NIGHT_TINT = (20, 24, 60, 0.55)         # 어두운 판: 그림 칸 전체, 배경·건물 위 / 불 켜진 창문·방해물·박스 아래
 NIGHT_SILL_TINT = (110, 110, 150)       # 밤 창틀 색 곱 (불 켜진 창문 위에 다시 그리는 창틀을 어둡게)
-MOON_SIZE = 44                          # 달 (해 자리의 노란 사각형) 한 변
-MOON_COLOR = (250, 226, 120, 1.0)
 FRAME_TOP_LINE = 807                  # 플레이 칸 위 테두리 선 아래 끝 (선은 807 ~ 810, 하늘이 덮으므로 다시 그림)
 
 # 타이틀 화면 (임시, title_mode.py)

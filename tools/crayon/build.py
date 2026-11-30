@@ -12,7 +12,8 @@
 #   CLOUD  구름: 계단을 크게 다듬고 약하게
 #   GROUND 바닥 (동네 흙길·공원 흙): 가로 결, 약하게, 선 굵게
 #   PUDDLE 물웅덩이: 약하게, 선 조금 굵게
-#   UI     화면 크기 그대로 그리는 작은 그림 (화살표·느낌표·체력바·경비원 모자): 앞쪽보다 결을 곱게
+#   UI     화면 크기 그대로 그리는 작은 그림 (화살표·느낌표·체력바·경비원 모자·빨래): 앞쪽보다 결을 곱게
+#   ROPE   빨랫줄: 가로로 이어지는 가는 줄
 #   이펙트 (pixel_src/fx/*.png + json): crayon.crayonize_soft로 칸마다, 2배 해상도 (반투명 빛·먼지를 살림)
 #          json 칸 좌표도 2배로 고치고 meta.pixelfx.res = 2 (fx_sheet.py가 그리는 크기는 그대로 둠)
 #          보스 공격 이펙트 5종(sweep-dust·slam-*)과 예고 빗금은 도트 원본 없이 tools/crayon/boss_fx.py가 직접 그림
@@ -43,6 +44,7 @@ CLOUD = dict(dot=4, gap=0.3, angle=5, grain_size=2)
 GROUND = dict(tile=True, gap=0.35, angle=5, grain_size=2.5, outline=1.0)
 PUDDLE = dict(gap=0.3, angle=5, grain_size=2, outline=0.5)
 UI = dict(grain_size=1.5, gap=0.6, wobble=0.6, outline=0.5)
+ROPE = dict(tile=True, gap=0.45, angle=10, grain_size=1.2, wobble=0.4, dot=1)   # 빨랫줄: 가로로 이어짐, 가는 무늬 살림
 FX = dict(grain_size=1.5)      # crayonize_soft 설정
 FX_RES = 2                     # 이펙트 시트 해상도 배율 (게임은 FX_SCALE배로 그리므로 2배면 화면 px과 거의 같음)
 
@@ -70,6 +72,9 @@ JOBS = [
     ('parts/puddle_2.png', PUDDLE, None),
     *[(f'parts/{n}.png', UI, None) for n in ('alert', 'boss_hp_frame', 'boss_hp_cell', 'guard_hat')],
     ('ui_arrow.png', UI, None),
+    ('parts/moon.png', FG, None),                # tools/pixelart/make_props_px.py가 도트 원본을 pixel_src에 씀
+    ('parts/rope.png', ROPE, None),
+    *[(f'parts/laundry_{i}.png', UI, None) for i in (1, 2, 3, 4)],
 ]
 
 

@@ -1,4 +1,6 @@
 # 레벨: 타일 목록으로 발판과 그릴 것을 만듦
+import random
+
 from pico2d import draw_line
 
 import camera
@@ -27,6 +29,7 @@ class Level:
             self.right = config.BOSS_STAGE_RIGHT    # 보스 무대는 한 화면 (카메라 고정)
         # 빨랫줄 발판 (두 타일에 걸침), 모든 타일을 만든 뒤 같은 난수로 정함
         self.lines = self.make_lines(rng)
+        self.laundry = [self.hang_laundry(line) for line in self.lines]
         # 타일의 발판을 왼쪽 끝만큼 옮겨 월드 좌표로
         self.platforms = [Platform(kind, x0 + left, y0, x1 + left, y1)
                           for tile, left in self.tiles
@@ -48,6 +51,22 @@ class Level:
                 lines.append(Platform('line', prev_left + px + config.WINDOW_W, py, left + nx, ny))
                 self.remove_line_pegs(tile)
         return lines
+
+    @staticmethod
+    def hang_laundry(line):
+        # 빨랫줄마다 빨래 [(줄 위 비율, 빨래 번호)]: 맵 난수와 따로 (줄 자리로 정함 -> 같은 시드면 같은 맵·같은 빨래)
+        r = random.Random(round(line.x0) * 7919 + round(line.y0))
+        length = line.x1 - line.x0
+        n = max(1, int((length - 2 * config.LAUNDRY_MARGIN) // config.LAUNDRY_GAP) + 1)
+        out = []
+        last = None
+        for k in range(n):
+            x = config.LAUNDRY_MARGIN + (length - 2 * config.LAUNDRY_MARGIN) * (k + 0.5) / n
+            x += r.uniform(-config.LAUNDRY_JITTER, config.LAUNDRY_JITTER)
+            i = r.choice([j for j in range(4) if j != last])
+            last = i
+            out.append((x / length, i))
+        return out
 
     def place_hazards(self, rng):
         # 타일마다 방해 요소 목록 [('window', 창문 번호) / ('puddle', 타일 안 x)], 조각이 없는 맵(보스 무대)은 없음
@@ -143,11 +162,11 @@ class Level:
 
     def draw_lines(self):
         # 빨랫줄은 두 타일에 걸치므로 타일을 다 그린 뒤 따로, 두 끝이 모두 화면 한쪽 밖이면 건너뜀
-        for line in self.lines:
+        for line, laundry in zip(self.lines, self.laundry):
             x0, x1 = camera.to_screen(line.x0), camera.to_screen(line.x1)
             if x1 < -config.DRAW_MARGIN or x0 > config.SCREEN_W + config.DRAW_MARGIN:
                 continue
-            draw_rope(x0, line.y0, x1, line.y1)
+            draw_rope(x0, line.y0, x1, line.y1, laundry)
 
     def draw_debug(self):
         # F1: 발판 윗면 선 (빨강, 가속 지붕·빨랫줄은 주황)
