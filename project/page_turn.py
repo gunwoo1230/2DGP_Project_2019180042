@@ -18,15 +18,24 @@ import game_framework
 
 texture = None      # 찍어 둔 옛 장 (한 번 만들어 계속 씀)
 time = None         # 넘기기 시작 뒤 흐른 시간, None이면 넘기는 중이 아님
+redraw = None       # 넘기는 동안 매 프레임 옛 장을 다시 찍는 함수 (None = 시작할 때 한 번만, start(live=True))
 
 
 def active():
     return time is not None
 
 
-def start(draw_page):
+def start(draw_page, live=False):
     # draw_page(): 지금 장을 그리는 함수 (play_mode의 화면 그리기, update_canvas 없이)
-    global texture, time
+    # live: 넘기는 동안에도 옛 장이 움직임 (타이틀 확대 끝과 겹쳐 넘김) -> 매 update마다 다시 찍음
+    global time, redraw
+    time = 0.0
+    redraw = draw_page if live else None
+    capture(draw_page)
+
+
+def capture(draw_page):
+    global texture
     w, h = config.SCREEN_W, config.SCREEN_H
     if texture is None:
         texture = SDL_CreateTexture(p2.renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, w, h)
@@ -36,14 +45,15 @@ def start(draw_page):
     SDL_RenderClear(p2.renderer)
     draw_page()
     SDL_SetRenderTarget(p2.renderer, None)
-    time = 0.0
 
 
 def update():
-    global time
+    global time, redraw
     time += game_framework.frame_time
     if time >= config.PAGE_TURN_TIME:
-        time = None
+        time, redraw = None, None
+    elif redraw is not None:
+        capture(redraw)     # 그리기 전(update)에 찍어 둠 (화면을 그리는 도중에 대상을 바꾸지 않게)
 
 
 def progress():

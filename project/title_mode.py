@@ -13,8 +13,11 @@
 #   -> 그 위에 상자(box_patch) -> 제목 -> 크레파스 (상자·크레파스 조각에는 이미 빛이 들어 있음)
 #   세 파일 중 하나라도 없으면 정지 배경 title_bg.png
 # 게임 시작 (빨강 / Enter): 카메라가 일기장으로 다가가며 기울기만큼 돌아 종이가 화면에 꽉 참 (TITLE_ZOOM_*, 입력 안 받음)
-#   -> play_mode로 바꾸고, 다 확대한 그 장을 page_turn으로 넘겨 1일째 장이 나옴 (날이 바뀔 때와 같은 넘기기)
+#   -> play_mode로 바꾸고, 그 장을 page_turn으로 넘겨 1일째 장이 나옴 (날이 바뀔 때와 같은 넘기기)
+#   확대가 느려지는 끝과 넘기기가 느린 시작이 이어지면 멈춘 듯 보여, 확대 끝 TITLE_ZOOM_FLIP_OVERLAP초와 겹쳐 넘김
+#   (겹치는 동안 넘어가는 장은 계속 확대되는 모습 = page_turn.start(live=True))
 #   확대 중에도 장면은 매 프레임 텍스처에 그려 확대해 보임 (나뭇잎 그림자가 계속 살랑임)
+#   게임 그림은 타이틀에서 노는 동안 조금씩 미리 읽음 (image_cache.warm), 못 다 읽었으면 누른 순간 마저 읽고 확대
 # 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료 (설명 보기 중이면 설명 닫기), F1 = 클릭 판정 다각형
 import json
 import math
@@ -30,6 +33,7 @@ from sdl2 import (SDL_BLENDMODE_ADD, SDL_BLENDMODE_BLEND, SDL_BLENDMODE_MOD, SDL
 
 import config
 import game_framework
+import image_cache
 import page_turn
 import play_mode
 
@@ -163,13 +167,16 @@ def start_game():
     # 확대 시작 -> 다 되면 enter_game (update)
     global zoom
     if zoom is None:
+        image_cache.warm(None)      # 아직 다 못 읽은 게임 그림을 여기서 마저 (확대 -> 넘기기 사이에 멈추지 않게)
         zoom = 0.0
 
 
 def enter_game():
-    # 1일째 낮부터 (play_mode.init), 다 확대한 타이틀 장을 찍어 두고 그 위에서 넘김 (넘기는 동안 게임은 멈춤)
+    # 1일째 낮부터 (play_mode.init), 확대 중인 타이틀 장을 새 장 위에서 넘김 (넘기는 동안 게임은 멈춤)
+    # 넘기기 시작 뒤 흐른 시간만큼 확대를 마저 진행 (play_mode로 바뀌어 title update는 더 불리지 않음)
+    t0 = zoom
     game_framework.change_mode(play_mode)
-    page_turn.start(lambda: draw_zoomed(1.0))
+    page_turn.start(lambda: draw_zoomed(zoom_k(t0 + page_turn.time)), live=True)
 
 
 def toggle_help():
@@ -223,6 +230,8 @@ def update():
     step = dt / config.TITLE_HELP_FADE
     help_k = min(help_k + step, 1.0) if help_on else max(help_k - step, 0.0)
     update_gust()
+    if zoom is None:
+        image_cache.warm(config.TITLE_PRELOAD_BUDGET)     # 노는 동안 게임 그림을 조금씩 미리 읽음
     for c in crayons:
         c.update(dt)    # 누른 크레파스는 여기서 동작 (빨강 = start_game -> 확대 시작)
     update_zoom(dt)
@@ -233,13 +242,13 @@ def update_zoom(dt):
     if zoom is None:
         return
     zoom += dt
-    if zoom >= config.TITLE_ZOOM_TIME:
+    if zoom >= config.TITLE_ZOOM_TIME - config.TITLE_ZOOM_FLIP_OVERLAP:
         enter_game()    # 모드가 바뀌므로 맨 끝에
 
 
-def zoom_k():
-    # 0 ~ 1, 천천히 다가가다 빨라지고 끝에서 다시 느려짐
-    t = min(zoom / config.TITLE_ZOOM_TIME, 1.0)
+def zoom_k(t=None):
+    # 0 ~ 1, 천천히 다가가다 빨라지고 끝에서 다시 느려짐 (t = 확대 시작 뒤 시간, 없으면 지금)
+    t = min((zoom if t is None else t) / config.TITLE_ZOOM_TIME, 1.0)
     return t * t * (3 - 2 * t)
 
 

@@ -320,7 +320,9 @@ TITLE_GUST_TIME, TITLE_GUST_MUL = 1.5, 2.0   # 바람 동안 진폭 배율 (sin 
 TITLE_BOX_PATCH_POS = (1300, 0)         # box_patch.png 왼쪽 위 (상자는 빛 무늬 층 위에 그대로)
 
 # 게임 시작 전환: 책상 위 일기장으로 다가가 똑바로 돌려 화면에 꽉 채운 뒤(확대), 그 장을 넘겨 1일째 장으로 (page_turn.py)
-TITLE_ZOOM_TIME = 0.6                   # 확대 (초), 이어서 넘기기 PAGE_TURN_TIME
+TITLE_ZOOM_TIME = 0.6                   # 확대 (초), 끝과 겹쳐 넘기기 PAGE_TURN_TIME
+TITLE_PRELOAD_BUDGET = 0.006             # 타이틀에서 프레임마다 게임 그림을 미리 읽는 시간 (초, 한 장이 더 걸리면 그 한 장까지)
+TITLE_ZOOM_FLIP_OVERLAP = 0.15          # 확대가 끝나기 이만큼 전에 넘기기 시작 (초, 확대 끝의 느려짐과 넘기기 시작의 느림이 이어져 멈춘 듯 보이지 않게)
 TITLE_ZOOM_CENTER = (632, 462)          # 다 확대했을 때 화면 가운데가 보는 타이틀 화면 자리 (px)
 TITLE_ZOOM_W = 1170                     # 다 확대했을 때 화면 폭이 보는 타이틀 화면 폭 (px, 일기장 종이만 보이는 가장 큰 폭 근처)
 TITLE_ZOOM_W_EASE = 1.5                 # 폭은 1 - (1 - k)^이 값으로 먼저 줄임 (돌면서 화면 모서리가 사진 밖으로 나가지 않게)
