@@ -41,7 +41,7 @@ class Guard:
         if self.tired_time is not None:
             self.tired_time += dt
             return
-        if not self.enabled or day.phase not in ('chase', 'day_end'):
+        if not self.enabled or day.phase not in ('intro', 'chase', 'day_end'):
             self.frame = 0.0
             return
         self.wait_time -= dt

@@ -37,6 +37,9 @@ class Level:
         self.platforms = [Platform(kind, x0 + left, y0, x1 + left, y1)
                           for tile, left in self.tiles
                           for kind, x0, y0, x1, y1 in tile['platforms']] + self.lines
+        if self.has_yard:
+            # 분리수거장 자리도 도로 (없으면 박스가 그 위에서 서 있지 못하고 떨어지는 상태로 미끄러짐)
+            self.platforms.append(Platform('road', self.left, config.ROAD_Y, config.MAP_LEFT, config.ROAD_Y))
         # 빨랫줄 다음, 같은 난수로 방해 요소 -> 테이프 자리 (같은 시드면 같은 자리)
         self.hazards = self.place_hazards(rng)
         self.tapes = self.place_tapes(rng)

@@ -554,11 +554,11 @@ class Box:
         draw_box(self.sheet, 'hit', 0, camera.to_screen(self.x), self.y, flip=self.face_dir < 0)
         return True
 
-    def auto_walk(self, walking):
-        # 낮 끝 연출: 오른쪽 키를 누른 것처럼 걷기 / 멈춤 (연출 동안 play_mode가 진짜 키는 넘기지 않음)
-        # 걷는 동안은 맵 오른쪽 끝 벽을 지나 화면 밖으로 나갈 수 있음
+    def auto_walk(self, walking, exit=True):
+        # 낮 끝·낮 시작 연출: 오른쪽 키를 누른 것처럼 걷기 / 멈춤 (연출 동안 play_mode가 진짜 키는 넘기지 않음)
+        # 걷는 동안은 맵 오른쪽 끝 벽을 지나 화면 밖으로 나갈 수 있음, exit=False면 화면 밖으로 나가는 중이 아님 (시작 연출)
         self.auto_walking = walking
-        self.exiting = self.exiting or walking
+        self.exiting = self.exiting or (walking and exit)
         self.left_down = False
         self.handle_event(AutoKey(SDL_KEYDOWN if walking else SDL_KEYUP, SDLK_RIGHT))
 

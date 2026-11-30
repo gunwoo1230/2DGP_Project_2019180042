@@ -8,6 +8,7 @@ from sdl2 import SDL_BLENDMODE_MOD, SDL_SetTextureBlendMode
 import camera
 import config
 import day
+import day_intro
 import fx_sheet
 import game_framework
 import game_world
@@ -169,6 +170,13 @@ def restart(kind=None, same_seed=False, keep=False):
     box.reset()
     day.reset(keep)
     apply_zone()
+    start_intro()
+
+
+def start_intro():
+    # 낮 맵(분리수거장 자리가 있는 맵)이면 낮 시작 연출 (day_intro.py), 끝나면 추격
+    if level.has_yard:
+        day_intro.start(box, guard)
 
 
 def to_boss():
@@ -243,6 +251,7 @@ def init():
     game_world.add_object(guard, game_world.LAYER_ITEM)
     game_world.add_object(GuardMarker(guard), game_world.LAYER_UI)    # Hud 다음: 테두리 덮개 위에 그림
     camera.init(level.right, level.left)
+    start_intro()
 
 
 def finish():
@@ -259,7 +268,9 @@ def update():
         return
     game_world.update()
     game_world.handle_collisions()
-    if day.phase != 'day_end' or ending in (None, 'walk'):
+    if day.phase == 'intro':
+        day_intro.update()      # 카메라는 연출이 정함, 끝나면 추격
+    elif day.phase != 'day_end' or ending in (None, 'walk'):
         camera.follow(box.x)    # 낮 끝 연출에서 카메라가 경비원 쪽으로 가면 박스를 따라가지 않음
     camera.update_shake(game_framework.frame_time)
     day.update(box.x, level)
@@ -418,7 +429,8 @@ def handle_events():
         elif page_turn.active() and not (event.type in (SDL_KEYDOWN, SDL_KEYUP) and event.key in (SDLK_LEFT, SDLK_RIGHT, SDLK_DOWN)):
             pass    # 일기장 넘기는 동안은 방향키 누름·뗌만 기억 (넘긴 뒤 바로 걸을 수 있게)
         elif page_turn.active():
-            box.handle_event(event)
+            if day.phase != 'intro':
+                box.handle_event(event)     # 시작 연출 앞의 장 넘기기에서는 기억하지 않음 (박스가 저절로 걸음)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_F1:
             show_collision_boxes = not show_collision_boxes
         elif event.type == SDL_KEYDOWN and event.key == SDLK_r:
@@ -458,5 +470,8 @@ def handle_events():
             restart('test' if map_kind == 'day' else 'day', same_seed=True)
         elif event.type == SDL_KEYDOWN and event.key in DROP_KEYS:
             box.drop_to(DROP_KEYS[event.key])
+        elif day.phase == 'intro':
+            if event.type == SDL_KEYDOWN:
+                day_intro.skip()        # 시작 연출 중 아무 키 = 건너뛰기 (박스는 키를 받지 않음)
         elif day.phase != 'day_end':
             box.handle_event(event)     # 낮 끝 연출 중에는 박스가 저절로 걸음

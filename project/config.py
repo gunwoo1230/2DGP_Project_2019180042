@@ -18,6 +18,13 @@ FOOT_HALF = 20                          # 발 폭의 절반 (발판 위에 서 �
 SNAP = 8                                # 발밑 발판에 붙는 허용 오차(px)
 LEDGE_FLOOR_Y = 375                     # 창틀 층 최소 높이 (창틀이 380 ~ 405, 390은 디버그 키 2에만 씀)
 FLOOR_YS = (ROAD_Y, LEDGE_FLOOR_Y, ROOF_Y)  # 층 최소 높이
+INTRO_WALK_TIME = 0.8                   # 낮 시작 연출 (day_intro.py) ① 박스가 걸어감 (초)
+INTRO_PAN_LEFT_TIME = 0.8               # ② 카메라가 경비원 쪽으로 (초)
+INTRO_HOLD_TIME = 0.8                   # ③ 경비원과 박스를 한 화면에 (초)
+INTRO_PAN_RIGHT_TIME = 1.0              # ④ 카메라가 박스를 따라가는 자리로 (초), 끝에 추격 시작
+INTRO_BOX_SCREEN_X = 400                # ① 동안 박스 화면 x (경비원이 약 500px 뒤라 화면 왼쪽 밖에 있도록)
+INTRO_GUARD_SCREEN_X = 400              # ②가 끝날 때 경비원이 오는 화면 x
+INTRO_END_X = 620                       # 연출이 끝날 때 박스 x (첫 건물 칸 왼쪽 끝 = MAP_LEFT + TILE_W)
 INTRO_YARD_W = 1200                     # 낮 맵 첫 칸 왼쪽에 늘린 땅 (px, 도로 그림 600의 배수): 분리수거장 자리, 시작 연출에서 경비원이 달리는 곳
 DAY_BUILDINGS = 30                      # 낮 맵 건물 수 (시작 칸 빼고), 11/28 60 -> 30
 CHUNK_LEVELS = (10, 20)                 # 건물 수가 이 값보다 작으면 쉬움 / 보통 조각, 그 밖은 어려움 (낮 30채에 맞춰 반으로)
