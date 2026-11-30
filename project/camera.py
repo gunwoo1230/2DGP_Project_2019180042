@@ -4,14 +4,16 @@ import math
 import config
 
 x = 0.0
+min_x = 0.0     # 맵 왼쪽 끝이 플레이 칸 왼쪽에 오는 위치 (낮 맵은 분리수거장 자리만큼 음수)
 max_x = 0.0     # 맵 오른쪽 끝이 플레이 칸 오른쪽에 오는 위치
 shake_time, shake_px, shake_t = 0.0, 0.0, 0.0  # 흔들림 남은 시간, 폭, 지난 시간
 
 
-def init(map_right):
-    global x, max_x, shake_time
+def init(map_right, map_left=config.MAP_LEFT):
+    global x, min_x, max_x, shake_time
     x = 0.0
     shake_time = 0.0
+    min_x = map_left - config.PLAY_LEFT
     max_x = map_right - config.PLAY_RIGHT
 
 
@@ -28,7 +30,7 @@ def follow(box_x):
         x = box_x - config.CAMERA_FOLLOW_X
     elif screen_x < config.CAMERA_BACK_X:
         x = box_x - config.CAMERA_BACK_X
-    x = min(max(x, 0.0), max_x)
+    x = min(max(x, min_x), max_x)
 
 
 def shake(time, px):

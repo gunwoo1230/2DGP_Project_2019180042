@@ -810,7 +810,7 @@ class Box:
         # 맵 양쪽 끝에 보이지 않는 벽
         half = config.BOX_BB_W / 2
         right = self.level.right + (config.SCREEN_W if self.auto_walking else 0) - half    # 낮 끝 연출 중엔 화면 밖까지
-        self.x = max(config.MAP_LEFT + half, min(self.x, right))
+        self.x = max(self.level.left + half, min(self.x, right))
 
     def update_dir(self, event):
         # 왼쪽·오른쪽 눌림 기록

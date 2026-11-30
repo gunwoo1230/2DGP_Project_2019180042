@@ -25,6 +25,9 @@ class Level:
         self.tiles = [(build_tile(name, rng), config.MAP_LEFT + config.TILE_W * i)
                       for i, name in enumerate(tile_names)]
         self.right = config.MAP_LEFT + config.TILE_W * len(tile_names)
+        # 맵 왼쪽 끝: 낮 맵(밤 맵·보스 무대 말고)은 첫 칸 왼쪽에 분리수거장 자리를 늘림 (음수 x, 타일 번호는 그대로)
+        self.has_yard = layout is None and tile_names != BOSS_ARENA
+        self.left = config.MAP_LEFT - (config.INTRO_YARD_W if self.has_yard else 0)
         if tile_names == BOSS_ARENA:
             self.right = config.BOSS_STAGE_RIGHT    # 보스 무대는 한 화면 (카메라 고정)
         # 빨랫줄 발판 (두 타일에 걸침), 모든 타일을 만든 뒤 같은 난수로 정함
@@ -141,6 +144,8 @@ class Level:
         pass
 
     def draw(self):
+        if self.has_yard:
+            self.draw_yard()
         for tile, left in self.tiles:
             # 타일 양쪽 끝이 모두 화면 밖이면 건너뜀
             if camera.to_screen(left + config.TILE_W) >= -config.DRAW_MARGIN \
@@ -159,6 +164,16 @@ class Level:
                     sx = camera.to_screen(left + x)
                     parts.draw_window('window_lit', sx, y)
                     parts.draw_sill(sx, y, config.NIGHT_SILL_TINT)
+
+    def draw_yard(self):
+        # 첫 칸 왼쪽 땅: 도로만, 분리수거장 그림(bg_yard.png)이 있으면 그 위에 (왼쪽 끝 = 맵 왼쪽 끝, 아랫변 = 도로)
+        road = parts.image('road')
+        for left in range(self.left, config.MAP_LEFT, road.w):
+            sx = camera.to_screen(left)
+            if sx + road.w >= -config.DRAW_MARGIN and sx <= config.SCREEN_W + config.DRAW_MARGIN:
+                road.draw(sx + road.w / 2, config.ROAD_Y - road.h / 2)
+        if parts.exists('bg_yard'):
+            parts.draw_top_left('bg_yard', camera.to_screen(self.left), config.ROAD_Y + parts.image('bg_yard').h)
 
     def draw_lines(self):
         # 빨랫줄은 두 타일에 걸치므로 타일을 다 그린 뒤 따로, 두 끝이 모두 화면 한쪽 밖이면 건너뜀

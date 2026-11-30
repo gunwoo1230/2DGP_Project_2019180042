@@ -159,7 +159,7 @@ def restart(kind=None, same_seed=False, keep=False):
     game_world.remove_layer(game_world.LAYER_ITEM)
     game_world.remove_layer(game_world.LAYER_FX)
     level.load(*new_map(kind, same_seed))
-    camera.init(level.right)
+    camera.init(level.right, level.left)
     spawn_tapes()
     spawn_hazards()
     guard.reset()
@@ -181,7 +181,7 @@ def to_boss():
     day.at_boss = True
     apply_zone()
     level.load(BOSS_ARENA, [], None)     # 공원은 조각·난수를 쓰지 않음
-    camera.init(level.right)
+    camera.init(level.right, level.left)
     game_world.remove_layer(game_world.LAYER_ITEM)     # 바닥 테이프·경비원·방해 요소
     clear_boss()
     spawn_boss()
@@ -196,7 +196,7 @@ def to_night():
     game_world.remove_layer(game_world.LAYER_FX)
     level.load(*new_map('night'))
     night.check_layout(level)
-    camera.init(level.right)
+    camera.init(level.right, level.left)
     night.spawn(level, box)
     box.reset()
     apply_zone()
@@ -242,7 +242,7 @@ def init():
     guard = Guard()
     game_world.add_object(guard, game_world.LAYER_ITEM)
     game_world.add_object(GuardMarker(guard), game_world.LAYER_UI)    # Hud 다음: 테두리 덮개 위에 그림
-    camera.init(level.right)
+    camera.init(level.right, level.left)
 
 
 def finish():
