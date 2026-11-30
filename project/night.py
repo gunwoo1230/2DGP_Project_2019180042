@@ -157,7 +157,7 @@ class Drunk:
 
 
 class Cat:
-    # 고양이 (2층 창틀): 자다가 2층 높이에서 한 칸 안(깨기 범위)으로 오면 깨고, 멀어지면 다시 잠
+    # 고양이 (2층 창틀): 자다가 2층 높이에서 옆 창틀 안(깨기 범위)으로 오면 깨고, 멀어지면 다시 잠
     # 패배 = 몸 판정(CAT_BB_W × CAT_BB_H)에 닿을 때만 (자는 중·깨는 중·깬 뒤 상관없이)
     cause = 'cat'
 
@@ -173,7 +173,7 @@ class Cat:
         self.box = box
 
     def in_range(self):
-        # 깨기 범위: 박스 충돌 박스 가까운 쪽 끝이 가운데에서 CAT_RANGE 안 + 발이 2층 높이
+        # 깨기 범위: 박스 충돌 박스 가까운 쪽 끝이 가운데에서 CAT_RANGE(옆 창틀 먼 쪽 끝까지) 안 + 발이 2층 높이
         # (창틀·빨랫줄·390·480 받침, 창틀에서 점프 중 포함)
         left, _, right, _ = self.box.get_bb()
         if right < self.x - config.CAT_RANGE or left > self.x + config.CAT_RANGE:
