@@ -2,6 +2,7 @@
 # 그림: resource/parts/night_drunk·night_cat·night_drone (.png + .json, tools/pixelart/make_night_px.py)
 # 그림 파일이 없으면 단색 사각형 하나로 대신 그림 (크기·색은 config.py)
 import json
+import random
 
 from pico2d import draw_rectangle
 
@@ -12,6 +13,7 @@ import game_framework
 import game_world
 import hazard
 import parts
+import sound
 from box import floor_of
 from tiles import Platform
 
@@ -118,12 +120,14 @@ class Drunk:
         self.pause = 0.0        # 끝에 닿은 뒤 남은 멈춤 시간
         self.time = 0.0         # 지금 동작(walk / sway) 그림 시간
         self.box = box
+        self.hiccup = random.uniform(*config.DRUNK_HICCUP_EVERY)     # 다음 딸꾹까지 남은 시간
 
     def update(self):
         # 구간 끝에 닿으면 DRUNK_TURN_PAUSE 멈췄다가 돌아섬
         if not moving():
             return
         dt = game_framework.frame_time
+        self.update_sound(dt)
         self.time += dt
         if self.pause > 0:
             self.pause -= dt
@@ -136,6 +140,16 @@ class Drunk:
             self.dir = -self.dir
             self.pause = config.DRUNK_TURN_PAUSE
             self.time = 0.0         # walk -> sway 첫 장부터
+
+    def update_sound(self, dt):
+        # 흥얼거림 루프 + 가끔 딸꾹 (박스와의 거리, 박스가 도로가 아니면 줄임)
+        v = sound.distance_volume(self.x - self.box.x, floor_of(self.box.y) == FLOORS['drunk'])
+        sound.loop(self, 'drunk_hum', v)
+        self.hiccup -= dt
+        if self.hiccup <= 0:
+            self.hiccup = random.uniform(*config.DRUNK_HICCUP_EVERY)
+            if v > config.DRUNK_HICCUP_MIN:
+                sound.sfx('drunk_hiccup', v)
 
     def draw(self):
         if Sheet.info('night_drunk') is None:
@@ -188,10 +202,13 @@ class Cat:
         dt = game_framework.frame_time
         if self.in_range():
             self.face = 1 if self.box.x >= self.x else -1   # 박스 쪽을 봄
+            if self.wake == 0:
+                sound.sfx('cat_wake')      # 깨는 그림 정방향 시작
             self.wake = min(self.wake + dt, config.CAT_WAKE_TIME)
         elif self.wake > 0:
             self.wake = max(self.wake - dt, 0.0)
             if self.wake == 0:
+                sound.sfx('cat_sleep')     # 역재생이 끝나 다시 잠
                 self.face = self.home_face
                 self.sleep_time = 0.0
         else:
@@ -242,6 +259,9 @@ class Drone:
     def update(self):
         if moving():
             self.time += game_framework.frame_time
+            # 떠 있는 동안 반복 (박스와의 거리, 박스가 지붕 층이 아니면 줄임)
+            sound.loop(self, 'drone_buzz',
+                       sound.distance_volume(self.x - self.box.x, floor_of(self.box.y) == FLOORS['drone']))
 
     def draw(self):
         draw_world_rect(*self.get_bb(), config.DRONE_LIGHT_COLOR)

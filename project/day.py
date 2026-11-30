@@ -3,6 +3,7 @@ import math
 
 import config
 import game_framework
+import sound
 
 phase = 'chase'     # 'chase' 추격, 'day_end' 경비원 지침, 'boss' 보스 구간, 'boss_win' 보스 쓰러짐, 'night' 밤, 'night_end' 밤 끝,
                     # 'result' 결과 화면 (진 순간부터, play_mode.lose)
@@ -57,6 +58,8 @@ def record(box_x, level):
         if box_x + config.BOX_BB_W / 2 >= level.end_x():
             phase = 'night_end'
             timer = 0.0
+            sound.sfx('night_end')     # 아침 새소리, 밤 곡은 줄여 끔 (다음 날 낮에서 낮 곡)
+            sound.bgm(None)
     elif phase == 'chase':
         best_tile = max(best_tile, level.tile_index(box_x))
         if progress(level) >= 1:
