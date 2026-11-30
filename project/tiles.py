@@ -99,8 +99,9 @@ def draw_rope(x0, y0, x1, y1, laundry=()):
     image.clip_composite_draw(0, 0, round(w), image.h, rad, '', cx, cy, length, image.h)
 
 
-def build_tile(name, rng):
+def build_tile(name, rng, close=True):
     # 타일 하나를 만듦: 그릴 것과 발판 (타일 안 좌표), 난수는 양식·창문에 씀
+    # close: 창문을 모아 배치 (낮 맵, make_windows), False면 예전 흩어 배치 (손으로 맞춘 밤 맵, spread_windows)
     tile_def = TILES[name]
     tile = {'name': name, 'style': None, 'roof': tile_def['roof'],
             'ground': tile_def.get('ground', 'road'),     # 바닥 그림 (도로 높이 그대로)
@@ -110,7 +111,7 @@ def build_tile(name, rng):
             'deco': []}         # 밟지 않는 배수관·전봇대 (그림, 왼쪽 x, 윗변 y)
     if tile_def['walls']:
         tile['style'] = rng.choice(tile_def['styles'])
-        tile['windows'] = make_windows(tile_def, rng)
+        tile['windows'] = (make_windows if close else spread_windows)(tile_def, rng)
     if tile_def.get('pipe'):
         add_parts(tile, *pipe_parts(tile_def['walls'][0][0]))
     if tile_def.get('pole'):
@@ -120,7 +121,23 @@ def build_tile(name, rng):
 
 
 def make_windows(tile_def, rng):
-    # 창문 위치·높이를 랜덤으로: 남는 폭을 창문 앞·사이·뒤 빈칸에 랜덤하게 나눠 줌
+    # 낮 맵 창문 (11/30): 창틀 사이 간격은 WINDOW_GAP_MIN ~ WINDOW_GAP_MAX에서 고르고, 남는 폭으로 창문 무리 전체를 옮김
+    # 자동 달리기(창틀 330px/s)로 앞 창틀에서 점프해 가운데 창문을 건너뛰고 다음 창틀에 닿을 수 있게
+    # (점프 가로 약 200px: 앞 창틀 끝 -> 다음 창틀 시작이 간격 두 개 + 창문 하나 = 최대 230)
+    z0, z1 = tile_def['zone']
+    n = tile_def['windows']
+    gaps = [rng.randint(config.WINDOW_GAP_MIN, config.WINDOW_GAP_MAX) for _ in range(n - 1)]
+    x = z0 + rng.random() * ((z1 - z0) - n * config.WINDOW_W - sum(gaps))
+    windows = []
+    for i in range(n):
+        windows.append((round(x), rng.choice(config.WINDOW_YS)))
+        if i < n - 1:
+            x += config.WINDOW_W + gaps[i]
+    return windows
+
+
+def spread_windows(tile_def, rng):
+    # 예전 배치 (밤 맵은 이 배치에 맞춰 방해물·루트를 짰으므로 그대로): 남는 폭을 창문 앞·사이·뒤 빈칸에 랜덤하게 나눠 줌
     z0, z1 = tile_def['zone']
     n = tile_def['windows']
     free = (z1 - z0) - n * config.WINDOW_W - (n - 1) * config.WINDOW_GAP_MIN

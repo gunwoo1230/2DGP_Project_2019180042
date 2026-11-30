@@ -22,7 +22,7 @@ class Level:
         self.layout = layout
         self.chunks = chunks    # 조각 범위 (첫 타일 번호, 마지막 타일 번호)
         # (만든 타일, 왼쪽 끝 월드 x)
-        self.tiles = [(build_tile(name, rng), config.MAP_LEFT + config.TILE_W * i)
+        self.tiles = [(build_tile(name, rng, close=layout is None), config.MAP_LEFT + config.TILE_W * i)
                       for i, name in enumerate(tile_names)]
         self.right = config.MAP_LEFT + config.TILE_W * len(tile_names)
         # 맵 왼쪽 끝: 낮 맵(밤 맵·보스 무대 말고)은 첫 칸 왼쪽에 분리수거장 자리를 늘림 (음수 x, 타일 번호는 그대로)
@@ -90,13 +90,33 @@ class Level:
                 kinds = [kind]
                 if difficulty(i - 1) == 2 and rng.random() < config.HAZARD_DOUBLE_CHANCE:
                     kinds.append('puddle' if kind == 'window' else 'window')
+                # 창문은 점프로 건너뛸 수 있는 자리에만 (11/30), 그런 창문이 없으면 물웅덩이로 (이미 있으면 하나만)
+                spots = self.live_window_spots(i)
+                if 'window' in kinds and not spots:
+                    kinds = ['puddle']
                 for k in kinds:
                     if k == 'window':
-                        hazards[i].append(('window', rng.randrange(len(tile['windows']))))
+                        hazards[i].append(('window', rng.choice(spots)))
                     else:
                         hazards[i].append(('puddle', self.puddle_x(tile['name'], rng)))
             prev_kind = kind
         return hazards
+
+    def live_window_spots(self, i):
+        # 살아 있는 창문이 될 수 있는 창문 번호: 앞 창틀에서 점프로 건너뛸 수 있는 창문만 (11/30)
+        # 가운데 창문 (한 건물 안 창틀 간격 WINDOW_GAP_MAX 이하), 빨랫줄이 닿는 첫 창문, 빨랫줄이 떠나는 마지막 창문
+        # 건물 사이는 120px 넘게 비어 빨랫줄 없이는 첫째·마지막 창문을 건너뛸 수 없음
+        tile, left = self.tiles[i]
+        windows = tile['windows']
+        spots = list(range(1, len(windows) - 1))
+        if not windows:
+            return spots
+        ends = {round(line.x1) for line in self.lines} | {round(line.x0) for line in self.lines}
+        if round(left + windows[0][0]) in ends:
+            spots.insert(0, 0)
+        if len(windows) > 1 and round(left + windows[-1][0] + config.WINDOW_W) in ends:
+            spots.append(len(windows) - 1)
+        return spots
 
     @staticmethod
     def puddle_x(name, rng):
