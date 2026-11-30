@@ -142,7 +142,9 @@ class Hud:
         self.tip_index = 0
         self.tip_time = 0.0
         self.full_time = 0.0    # 생명 칸 깜빡임 남은 시간 (꽉 찼을 때 Shift)
-        self.plus = load_image('resource/ui_plus_minutes.png')   # 점수가 오를 때 "+20분" (MINUTES_PER_TILE)
+        self.plus = load_image('resource/ui_plus_minutes.png')   # 점수가 오를 때 낮 "+20분" (MINUTES_PER_TILE)
+        self.plus_night = load_image('resource/ui_plus_hour.png')    # 밤 "+1시간" (NIGHT_MINUTES_PER_TILE)
+        self.box = None         # 점수 글자를 띄울 박스 (play_mode가 박스를 만든 뒤 넣음)
         self.last_tile = day.best_tile      # 점수(최고 도달 타일)가 오른 걸 알아채려고 기억
         self.pop_time = config.SCORE_POP_TIME     # "+20분" 나타난 뒤 지난 시간 (다 지나면 안 그림)
         self.text_font = None   # 밤 끝 문구 글꼴 (처음 쓸 때 불러옴)
@@ -244,14 +246,15 @@ class Hud:
             font_data.draw_number(self.font, n, x, y)
 
     def draw_score_pop(self):
-        # "+20분": 분 숫자 아래에서 떠오르며 뒤 절반에 흐려짐
+        # 점수가 오름: 박스 머리 위에서 "+20분"(밤 "+1시간")이 떠오르며 뒤 절반에 흐려짐 (박스를 따라감)
         p = self.pop_time / config.SCORE_POP_TIME
-        if p >= 1 or day.at_night:     # "+20분" 그림은 밤(1채 = 60분)과 맞지 않아 숫자만 튐
+        if p >= 1 or self.box is None:
             return
+        image = self.plus_night if day.at_night else self.plus
         rise = config.SCORE_POP_RISE * (1 - (1 - p) ** 2)
-        self.plus.opacify(min(1, 2 * (1 - p)))
-        self.plus.draw(config.SCORE_POP_X, config.SCORE_POP_Y + rise)
-        self.plus.opacify(1)
+        image.opacify(min(1, 2 * (1 - p)))
+        draw_above_head(image, self.box, rise)
+        image.opacify(1)
 
     def draw_tip(self):
         tip_key = TIP_LISTS[self.zone][self.tip_index]
@@ -278,6 +281,12 @@ class Hud:
             self.icon.opacify(alpha)
             self.icon.draw(config.UI_LIFE_X + config.UI_LIFE_GAP * i, config.UI_LIFE_Y)
         self.icon.opacify(1)
+
+
+def draw_above_head(image, box, rise=0.0):
+    # 박스 머리 위 HEAD_POP_GAP에 아랫변을 맞춰 그림 (점수·+4시간·가득 참 글자 공통)
+    bottom = box.y + config.BOX_BODY_H + config.HEAD_POP_GAP + rise
+    image.draw(camera.to_screen(box.x), bottom + image.h / 2)
 
 
 class TapeLoseFx:

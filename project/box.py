@@ -10,6 +10,7 @@ import game_framework
 import game_world
 import hazard
 from fx_sheet import FxPlayer
+from hud import draw_above_head
 from sprite_data import BOX_IMAGE, box_frames, draw_box
 from state_machine import StateMachine
 from tape import TapePickupFx
@@ -253,9 +254,8 @@ class FullFx:
     def draw(self):
         left = config.FULL_SHOW_TIME - self.time
         alpha = min(left / config.FULL_FADE_TIME, 1)
-        w, h = FullFx.image.w * config.SPRITE_SCALE, FullFx.image.h * config.SPRITE_SCALE
         FullFx.image.opacify(max(alpha, 0))
-        FullFx.image.draw(camera.to_screen(self.box.x), self.box.y + config.BOX_BODY_H + config.FULL_GAP + h / 2, w, h)
+        draw_above_head(FullFx.image, self.box)
         FullFx.image.opacify(1)
 
     def get_bb(self):

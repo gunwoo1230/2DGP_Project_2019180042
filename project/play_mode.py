@@ -222,6 +222,7 @@ def init():
     game_world.add_object(level, game_world.LAYER_MAP)
     game_world.add_object(Moon(), game_world.LAYER_MAP)    # 레벨 다음: 밤의 어두운 판 위
     box = Box(hud, level)
+    hud.box = box       # 점수 글자를 박스 머리 위에
     game_world.add_object(box, game_world.LAYER_BOX)
     game_world.add_collision_pair('box:tape', box, None)
     game_world.add_collision_pair('box:dummy', box, None)
@@ -295,7 +296,7 @@ def update_chase():
         # 쓰러짐 -> +4시간 -> 밤 (생명·점수 이어짐)
         day.timer += game_framework.frame_time
         if day.timer >= config.BOSS_DOWN_TIME and not any(isinstance(o, WinText) for o in boss_ui):
-            add_boss_ui(WinText())
+            add_boss_ui(WinText(box))
         if day.timer >= config.BOSS_DOWN_TIME + config.WIN_TEXT_TIME:
             to_night()
 

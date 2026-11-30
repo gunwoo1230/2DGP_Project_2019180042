@@ -18,6 +18,7 @@ import game_framework
 import game_world
 import parts
 from fx_sheet import FxPlayer
+from hud import draw_above_head
 
 PATTERNS = ('sweep', 'dustpan', 'slam')
 PATTERN_TIMES = {'sweep': 'SWEEP_TIMES', 'dustpan': 'DUSTPAN_TIMES', 'slam': 'SLAM_BOSS_TIMES'}
@@ -626,9 +627,10 @@ class BossHpBar:
 
 
 class WinText:
-    # 보스를 이겼을 때 화면 가운데 "+4시간", 끝에 흐려짐
-    def __init__(self):
+    # 보스를 이겼을 때 박스 머리 위에 "+4시간" (점수를 얻었다는 표시, 떠오르며 끝에 흐려짐)
+    def __init__(self, box):
         self.image = load_image('resource/ui_plus4h.png')
+        self.box = box
         self.time = 0.0
 
     def update(self):
@@ -637,7 +639,8 @@ class WinText:
     def draw(self):
         left = config.WIN_TEXT_TIME - self.time
         self.image.opacify(min(max(left / config.WIN_FADE_TIME, 0), 1))
-        self.image.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2 + 60)
+        p = min(self.time / config.WIN_TEXT_TIME, 1)
+        draw_above_head(self.image, self.box, config.SCORE_POP_RISE * (1 - (1 - p) ** 2))
         self.image.opacify(1)
 
     def get_bb(self):

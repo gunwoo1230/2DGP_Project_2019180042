@@ -7,7 +7,6 @@ PLAY_BOTTOM, PLAY_TOP = 110, 810        # 플레이 칸 아래·위
 ROAD_Y, LEDGE_Y, ROOF_Y = 210, 390, 570 # 층 높이: 도로, 창틀, 지붕
 VSYNC = True                            # 화면 주사율에 맞춰 그림 (수직 동기화). 끄면 60Hz 화면에서 초당 100장 가까이 그려
                                         # 화면 한 번에 한 번 또는 두 번 움직여 이동이 덜컥거리고 화면이 찢어짐 (켜면 가끔 한 장을 놓쳐 30ms)
-SPRITE_SCALE = 0.6                      # ui_full.png("가득 참!") 그리기 배율 (다른 그림은 이미 화면 크기)
 
 # 맵·카메라
 TILE_W = 600                            # 타일 폭
@@ -107,7 +106,7 @@ TAPE_PICKUP_TIME = 0.5                  # 초
 TAPE_FLOOR_WEIGHT = {'roof': 5, 'ledge': 3}    # 테이프 층 고르는 가중치 (지붕 : 창틀 층, 도로에는 없음)
 TAPE_ROOF_INSET = 40                    # 지붕 테이프는 지붕 끝에서 이만큼 안쪽에
 FULL_SHOW_TIME, FULL_FADE_TIME = 0.8, 0.2   # 생명 칸이 꽉 찼을 때 "가득 참!" 보이는 시간, 끝에 흐려지는 시간 (초)
-FULL_GAP, FULL_BLINK = 30, 0.1          # "가득 참!"과 박스 머리 사이, 생명 칸 깜빡임 간격 (초)
+FULL_BLINK = 0.1                        # 생명 칸 깜빡임 간격 (초)
 TAPE_BB_RATE = 0.8                      # 충돌 박스 = 그림 크기의 80%
 TAPE_BOB_H, TAPE_BOB_TIME = 4, 1        # 둥실 진폭(px), 주기(초)
 
@@ -216,7 +215,7 @@ UI_LIFE_X, UI_LIFE_GAP, UI_LIFE_Y = 688, 56, 160       # 생명 칸 (바닥 띠 
 UI_LIFE_EMPTY_ALPHA = 0.25              # 빈 생명 칸 불투명도
 UI_HEADER_Y, UI_NOW_X = 856, 868                        # 위쪽 칸 글자 높이, 지금 칸 가운데
 UI_DAY_X, UI_HOUR_X, UI_MIN_X = 1218, 1328, 1474        # 도망친 지 칸 숫자 가운데
-SCORE_POP_X, SCORE_POP_Y = 1474, 756     # 점수가 오를 때 "+20분"(ui_plus_minutes.png)이 나타나는 가운데 (분 숫자 아래, 그림 칸 위쪽)
+HEAD_POP_GAP = 18                       # 박스 머리 위 글자(+20분·+1시간·+4시간·가득 참!) 아랫변과 머리 사이 (손글씨 그림: tools/handwriting/make_ui_text.py)
 SCORE_POP_RISE, SCORE_POP_TIME = 22, 1.0    # 떠오르는 높이(px), 보이는 시간(초, 뒤 절반에 흐려짐)
 SCORE_BUMP_H, SCORE_BUMP_TIME = 6, 0.25     # 그때 도망친 지 숫자가 통 튀는 높이(px), 시간(초)
 TIP_INTERVAL, TIP_CHAR_TIME = 6, 0.05   # 팁 바뀌는 간격, 한 글자 써지는 시간 (초)
