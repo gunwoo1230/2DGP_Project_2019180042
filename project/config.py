@@ -318,3 +318,9 @@ TITLE_SWAY_B = ((4, 0.6, 2.0), (2, 1.1, 1.2))
 TITLE_GUST_EVERY = (6, 10)              # 바람: 지난 바람 뒤 이 범위 무작위 초마다
 TITLE_GUST_TIME, TITLE_GUST_MUL = 1.5, 2.0   # 바람 동안 진폭 배율 (sin 모양으로 1 -> 2 -> 1, 부드럽게)
 TITLE_BOX_PATCH_POS = (1300, 0)         # box_patch.png 왼쪽 위 (상자는 빛 무늬 층 위에 그대로)
+
+# 게임 시작 전환: 책상 위 일기장으로 다가가 똑바로 돌려 화면에 꽉 채운 뒤(확대), 그 장을 넘겨 1일째 장으로 (page_turn.py)
+TITLE_ZOOM_TIME = 0.6                   # 확대 (초), 이어서 넘기기 PAGE_TURN_TIME
+TITLE_ZOOM_CENTER = (632, 462)          # 다 확대했을 때 화면 가운데가 보는 타이틀 화면 자리 (px)
+TITLE_ZOOM_W = 1170                     # 다 확대했을 때 화면 폭이 보는 타이틀 화면 폭 (px, 일기장 종이만 보이는 가장 큰 폭 근처)
+TITLE_ZOOM_W_EASE = 1.5                 # 폭은 1 - (1 - k)^이 값으로 먼저 줄임 (돌면서 화면 모서리가 사진 밖으로 나가지 않게)

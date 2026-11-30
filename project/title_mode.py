@@ -12,6 +12,9 @@
 #   각각 두 번, 서로 다른 오프셋 A·B로 어긋나게 그려 나뭇잎 그림자가 살랑임, 가끔 바람에 진폭 2배
 #   -> 그 위에 상자(box_patch) -> 제목 -> 크레파스 (상자·크레파스 조각에는 이미 빛이 들어 있음)
 #   세 파일 중 하나라도 없으면 정지 배경 title_bg.png
+# 게임 시작 (빨강 / Enter): 카메라가 일기장으로 다가가며 기울기만큼 돌아 종이가 화면에 꽉 참 (TITLE_ZOOM_*, 입력 안 받음)
+#   -> play_mode로 바꾸고, 다 확대한 그 장을 page_turn으로 넘겨 1일째 장이 나옴 (날이 바뀔 때와 같은 넘기기)
+#   확대 중에도 장면은 매 프레임 텍스처에 그려 확대해 보임 (나뭇잎 그림자가 계속 살랑임)
 # 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료 (설명 보기 중이면 설명 닫기), F1 = 클릭 판정 다각형
 import json
 import math
@@ -20,10 +23,14 @@ import random
 
 from pico2d import (SDL_KEYDOWN, SDL_MOUSEBUTTONDOWN, SDL_MOUSEMOTION, SDL_QUIT, SDLK_ESCAPE, SDLK_F1, SDLK_KP_ENTER,
                     SDLK_RETURN, clear_canvas, draw_line, get_events, load_image, update_canvas)
-from sdl2 import SDL_BLENDMODE_ADD, SDL_BLENDMODE_BLEND, SDL_BLENDMODE_MOD, SDL_SetTextureBlendMode
+import pico2d.pico2d as p2
+from sdl2 import (SDL_BLENDMODE_ADD, SDL_BLENDMODE_BLEND, SDL_BLENDMODE_MOD, SDL_PIXELFORMAT_ARGB8888,
+                  SDL_TEXTUREACCESS_TARGET, SDL_CreateTexture, SDL_RenderClear, SDL_ScaleModeLinear,
+                  SDL_SetRenderDrawColor, SDL_SetRenderTarget, SDL_SetTextureBlendMode, SDL_SetTextureScaleMode)
 
 import config
 import game_framework
+import page_turn
 import play_mode
 
 DIR = 'resource/title/'
@@ -38,6 +45,8 @@ help_k = 0.0        # 설명이 보이는 정도 0(제목) ~ 1(설명), TITLE_HE
 next_gust = 0.0     # 다음 바람이 시작되는 time
 gust_start = None   # 지금 부는 바람이 시작된 time (None = 바람 없음)
 SWAY_FILES = ('title_bg_flat', 'shadow_mul', 'shadow_add')
+zoom = None         # 게임 시작 확대가 시작된 뒤 흐른 시간 (None = 확대 중 아님)
+scene_tex = None    # 확대할 때 장면을 그려 두는 화면 크기 텍스처 (한 번 만들어 계속 씀)
 
 
 def image(name):
@@ -135,8 +144,9 @@ class Crayon:
 
 
 def init():
-    global time, pos, crayons, help_on, help_k, next_gust, gust_start
+    global time, pos, crayons, help_on, help_k, next_gust, gust_start, zoom
     time = 0.0
+    zoom = None
     help_on, help_k = False, 0.0
     next_gust, gust_start = random.uniform(*config.TITLE_GUST_EVERY), None
     if pos is None:
@@ -150,7 +160,16 @@ def finish():
 
 
 def start_game():
-    game_framework.change_mode(play_mode)       # 1일째 낮부터 (play_mode.init)
+    # 확대 시작 -> 다 되면 enter_game (update)
+    global zoom
+    if zoom is None:
+        zoom = 0.0
+
+
+def enter_game():
+    # 1일째 낮부터 (play_mode.init), 다 확대한 타이틀 장을 찍어 두고 그 위에서 넘김 (넘기는 동안 게임은 멈춤)
+    game_framework.change_mode(play_mode)
+    page_turn.start(lambda: draw_zoomed(1.0))
 
 
 def toggle_help():
@@ -171,6 +190,8 @@ def handle_events():
     for event in get_events():
         if event.type == SDL_QUIT:
             game_framework.quit()
+        elif zoom is not None:
+            continue                    # 게임 시작 확대 중에는 입력을 받지 않음
         elif event.type == SDL_MOUSEMOTION:
             hit = crayon_at(event.x, event.y)
             for c in crayons:
@@ -203,7 +224,59 @@ def update():
     help_k = min(help_k + step, 1.0) if help_on else max(help_k - step, 0.0)
     update_gust()
     for c in crayons:
-        c.update(dt)    # 누른 크레파스는 여기서 동작 (모드가 바뀌어도 남은 크레파스 갱신은 상관없음)
+        c.update(dt)    # 누른 크레파스는 여기서 동작 (빨강 = start_game -> 확대 시작)
+    update_zoom(dt)
+
+
+def update_zoom(dt):
+    global zoom
+    if zoom is None:
+        return
+    zoom += dt
+    if zoom >= config.TITLE_ZOOM_TIME:
+        enter_game()    # 모드가 바뀌므로 맨 끝에
+
+
+def zoom_k():
+    # 0 ~ 1, 천천히 다가가다 빨라지고 끝에서 다시 느려짐
+    t = min(zoom / config.TITLE_ZOOM_TIME, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def zoom_uv(k, x, y):
+    # 확대 k(0 ~ 1)일 때 화면 (x, y)(위가 0)가 보는 타이틀 화면 자리 -> 텍스처 좌표 (u, v)
+    # 카메라: 가운데 (800, 450) -> TITLE_ZOOM_CENTER, 폭 화면 폭 -> TITLE_ZOOM_W, 각도 0 -> 일기장 기울기
+    w, h = config.SCREEN_W, config.SCREEN_H
+    zx, zy = config.TITLE_ZOOM_CENTER
+    cx, cy = w / 2 + (zx - w / 2) * k, h / 2 + (zy - h / 2) * k
+    kw = 1 - (1 - k) ** config.TITLE_ZOOM_W_EASE
+    scale = (w + (config.TITLE_ZOOM_W - w) * kw) / w
+    a = math.radians(config.TITLE_HELP_ANGLE) * k
+    dx, dy = (x - w / 2) * scale, (y - h / 2) * scale
+    return (cx + dx * math.cos(a) - dy * math.sin(a)) / w, (cy + dx * math.sin(a) + dy * math.cos(a)) / h
+
+
+def render_scene():
+    # 장면을 scene_tex에 그림 (화면과 같은 크기)
+    global scene_tex
+    w, h = config.SCREEN_W, config.SCREEN_H
+    if scene_tex is None:
+        scene_tex = SDL_CreateTexture(p2.renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, w, h)
+        SDL_SetTextureBlendMode(scene_tex, SDL_BLENDMODE_BLEND)
+        SDL_SetTextureScaleMode(scene_tex, SDL_ScaleModeLinear)    # 확대할 때 부드럽게
+    SDL_SetRenderTarget(p2.renderer, scene_tex)
+    SDL_SetRenderDrawColor(p2.renderer, 0, 0, 0, 255)
+    SDL_RenderClear(p2.renderer)
+    draw_scene()
+    SDL_SetRenderTarget(p2.renderer, None)
+
+
+def draw_zoomed(k):
+    # scene_tex를 확대 k로 화면 전체에 (사각형 하나 = 삼각형 2개, 회전·확대는 선형이라 그대로 맞음)
+    w, h = config.SCREEN_W, config.SCREEN_H
+    white = (255, 255, 255, 255)
+    corners = [page_turn.vertex(x, y, white, *zoom_uv(k, x, y)) for x, y in ((0, 0), (w, 0), (w, h), (0, h))]
+    page_turn.draw_quads([corners], scene_tex)
 
 
 def update_gust():
@@ -272,9 +345,17 @@ def draw_crayons():
             c.draw_poly()
 
 
-def draw():
-    clear_canvas()
+def draw_scene():
     draw_background()
     draw_title()
     draw_crayons()
+
+
+def draw():
+    clear_canvas()
+    if zoom is None:
+        draw_scene()
+    else:
+        render_scene()
+        draw_zoomed(zoom_k())
     update_canvas()
