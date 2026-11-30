@@ -337,3 +337,34 @@ TITLE_ZOOM_FLIP_OVERLAP = 0.15          # 확대가 끝나기 이만큼 전에 �
 TITLE_ZOOM_CENTER = (632, 462)          # 다 확대했을 때 화면 가운데가 보는 타이틀 화면 자리 (px)
 TITLE_ZOOM_W = 1170                     # 다 확대했을 때 화면 폭이 보는 타이틀 화면 폭 (px, 일기장 종이만 보이는 가장 큰 폭 근처)
 TITLE_ZOOM_W_EASE = 1.5                 # 폭은 1 - (1 - k)^이 값으로 먼저 줄임 (돌면서 화면 모서리가 사진 밖으로 나가지 않게)
+
+# 소리 (w4_5 SND, sound.py): 최종 볼륨 = 부른 볼륨 × SFX_GAIN[이름] × SFX_VOLUME (BGM은 BGM_GAIN[이름] × BGM_VOLUME), 0 ~ 1
+from sdl2 import SDLK_m  # noqa: E402
+BGM_VOLUME = 0.6                        # BGM 전체
+SFX_VOLUME = 1.0                        # 효과음 전체
+BGM_GAIN = {'bgm_result': 0.6}          # 곡마다 보정 (없으면 1.0), 결과 곡은 징글 뒤 작게
+SFX_GAIN_DEFAULT = 0.8                  # 효과음마다 보정이 없을 때 (파일은 모두 최고 -3 dB로 같음)
+SFX_GAIN = {'box_jump': 0.45, 'box_drop': 0.45, 'box_land': 0.5, 'ui_hover': 0.5, 'ui_click': 0.6,
+            'box_pickup': 0.7, 'box_full': 0.5, 'drone_buzz': 0.5, 'drunk_hum': 0.55, 'boss_dustpan': 0.6,
+            'window_rattle': 0.5, 'cat_sleep': 0.6, 'night_end': 0.8, 'stamp': 0.9, 'boss_down': 0.9,
+            'result_jingle': 0.9}       # 작은 소리·자주 나는 소리를 줄임
+SFX_COOLDOWN = 0.05                     # 같은 효과음을 다시 내기까지 (초, 같은 프레임에 여러 번 불려도 한 번)
+SOUND_CHANNELS = 16                     # 동시에 나는 효과음 수 (루프도 채널 하나씩)
+LOOP_FADE = 0.2                         # 루프를 멈출 때 줄이는 시간 (초)
+BGM_FADE, BGM_FADE_TITLE = 0.5, 1.0     # BGM 바뀔 때 줄이고 키우는 시간 (초), 타이틀 -> 게임은 더 길게
+BGM_LOSE_FADE = 0.3                     # 졌을 때 BGM을 줄여 끄는 시간 (초)
+RESULT_BGM_DELAY = 0.5                  # 결과 징글 뒤 결과 곡까지 (초)
+RESULT_BGM_FADE = 1.0                   # 결과 곡을 키우는 시간 (초)
+LAND_SOUND_MIN = 40                     # 착지 소리가 나는 최소 낙하 높이 (px, 꼭대기 -> 착지)
+SFX_OFFSCREEN = 200                     # 화면 밖으로 이만큼 넘게 벗어난 방해물 소리는 내지 않음 (px)
+SOUND_NEAR, SOUND_FAR = 200, 900        # 거리 볼륨: NEAR 안은 1, FAR 밖은 0, 사이는 (1 - t)² (가로 거리 px)
+SOUND_FLOOR_MUL = 0.7                   # 박스와 층이 다르면 거리 볼륨에 곱함
+DRUNK_HICCUP_EVERY = (3, 7)             # 취객 딸꾹 간격 (초, 매번 무작위)
+DRUNK_HICCUP_MIN = 0.05                 # 거리 볼륨이 이보다 클 때만 딸꾹
+TITLE_QUIT_DELAY = 0.15                 # 그만하기: 누름 소리가 들리도록 이만큼 뒤 종료 (초)
+MUTE_KEY = SDLK_m                       # 음소거 켜고 끄기 (모든 모드)
+SOUND_UI_SIZE = 22                      # 음소거 표시·디버그 글자 크기
+SOUND_MUTE_POS = (1580, 880)            # '소리 끔' 오른쪽 위 끝 (화면 좌표, 아래가 0)
+SOUND_MUTE_COLOR = (140, 140, 140)
+SOUND_DEBUG_POS = (20, 20)              # F1 디버그: BGM·루프 목록 왼쪽 아래 첫 줄 (아래가 0, 위로 쌓음)
+SOUND_DEBUG_COLOR = (40, 40, 160)

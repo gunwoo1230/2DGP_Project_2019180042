@@ -1,6 +1,8 @@
 # 게임 루프와 모드 관리
 import time
 
+import sound
+
 frame_time = 0.0    # 지난 프레임에 걸린 시간(초)
 running = False
 mode_changed = False    # 이번 프레임에 모드가 바뀜 -> 다음 프레임 시간을 0으로 (새 모드 init 시간이 첫 프레임에 들어가지 않게)
@@ -18,6 +20,7 @@ def run(start_mode):
     while running:
         stack[-1].handle_events()
         stack[-1].update()
+        sound.update(frame_time)    # BGM 바꾸기, 이번 프레임에 안 불린 루프 멈춤 (모드 update 뒤)
         stack[-1].draw()
         now = time.perf_counter()
         frame_time = 0.0 if mode_changed else now - current_time
