@@ -1,5 +1,6 @@
 # 그림일기 화면: 배경(맨 아래), 해, 지금·도망친 지(+ 점수 오를 때 "+10분"), 원고지 팁, 테이프 생명 칸(맨 위)
 import math
+import os
 
 from pico2d import load_font, load_image
 from sdl2 import SDL_SetTextureColorMod
@@ -136,6 +137,8 @@ class GuardMarker:
 class Hud:
     def __init__(self):
         self.frame = load_image('resource/diary_frame.png')
+        # 그림 칸 테두리 덮개 (크레용으로 그은 불규칙한 테두리, tools/frame/make_play_edge.py), 없으면 반듯한 띠
+        self.edge = load_image(config.PLAY_EDGE_PATH) if os.path.exists(config.PLAY_EDGE_PATH) else None
         self.font = load_image('resource/font_sheet.png')
         self.icon = load_image('resource/tape_icon.png')    # 생명 칸 테이프 (화면 크기 그대로)
         self.lives = config.TAPE_START
@@ -164,7 +167,7 @@ class Hud:
             self.tip_index = (self.tip_index + 1) % len(TIP_LISTS[self.zone])
 
     def draw(self):
-        self.draw_frame_strips()
+        self.draw_frame_edge()
         self.draw_now()
         self.draw_time()
         self.draw_score_pop()
@@ -215,6 +218,13 @@ class Hud:
 
     def is_full(self):
         return self.lives + self.reserved >= config.TAPE_MAX
+
+    def draw_frame_edge(self):
+        # 그림 칸 테두리: 그림 칸 그림 위에 덮개 (게임 화면·결과 화면), 덮개가 없으면 예전 반듯한 띠
+        if self.edge is not None:
+            self.edge.draw(config.SCREEN_W / 2, config.SCREEN_H / 2)
+        else:
+            self.draw_frame_strips()
 
     def draw_frame_strips(self):
         # 플레이 칸 밖으로 삐져나온 맵·배경을 일기장 틀의 좌우 띠로 다시 덮음

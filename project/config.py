@@ -239,6 +239,7 @@ MARKER_MIN_SCALE, MARKER_FAR = 0.35, 1000  # 가장 작은 배율 (모자 그림
 MARKER_ARROW_GAP = 4                    # 화살표와 모자 사이 (px)
 MARKER_BLINK_DIST, MARKER_BLINK_TIME = 200, 0.15    # 이 거리 이하면 깜빡임, 깜빡이는 간격(초)
 PAPER = True                            # 플레이 칸에 종이 결(resource/paper.png, 1560 x 700)을 곱하기로 덮음 (크레용 그림이 한 종이 위에 그려진 느낌)
+PLAY_EDGE_PATH = 'resource/play_edge.png'   # 그림 칸 테두리 덮개 (tools/frame/make_play_edge.py), 없으면 아래 띠로
 FRAME_STRIP_W = 27                    # 테두리 덮개 폭
 FRAME_STRIP_BOTTOM, FRAME_STRIP_TOP = 100, 820      # 테두리 덮개 위아래
 # 밤 방해물 (그림 resource/parts/night_*.png, 없으면 단색 사각형, 색 = (r, g, b, 알파 0 ~ 1)), 걸리면 바로 게임 오버

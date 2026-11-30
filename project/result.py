@@ -220,6 +220,7 @@ class ResultScreen:
         self.draw_stamp()
         self.draw_new_record()
         SDL_RenderSetClipRect(p2.renderer, None)
+        hud.draw_frame_edge()      # 불규칙한 그림 칸 테두리 (게임 화면과 같음)
         if paper:
             paper.draw((config.PLAY_LEFT + config.PLAY_RIGHT) / 2, (config.PLAY_BOTTOM + config.PLAY_TOP) / 2)
         hud.draw_result(self.text, int(self.time / config.TIP_CHAR_TIME))
