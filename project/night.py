@@ -4,7 +4,7 @@
 import json
 import random
 
-from pico2d import draw_rectangle
+from pico2d import draw_line, draw_rectangle
 
 import camera
 import config
@@ -264,7 +264,7 @@ class Drone:
                        sound.distance_volume(self.x - self.box.x, floor_of(self.box.y) == FLOORS['drone']))
 
     def draw(self):
-        draw_world_rect(*self.get_bb(), config.DRONE_LIGHT_COLOR)
+        self.draw_light()
         info = Sheet.info('night_drone')
         if info is None:
             half = config.DRONE_W / 2
@@ -275,12 +275,45 @@ class Drone:
         Sheet.draw('night_drone', 'hover', Sheet.frame_at('night_drone', 'hover', self.time),
                    self.x - lx, self.y - ly, False)
 
+    def draw_light(self):
+        # 크레용 사다리꼴 불빛 (night_drone_light.png, tools/crayon/make_drone_light.py): 윗변 = 렌즈, 아랫변 = 지붕에 맞춰 세로로 늘림
+        # 그림이 없으면 예전 반투명 사각형
+        left, bottom, right, top = self.get_bb()
+        if camera.to_screen(right) < -config.DRAW_MARGIN or camera.to_screen(left) > config.SCREEN_W + config.DRAW_MARGIN:
+            return
+        if not parts.exists('night_drone_light'):
+            draw_world_rect(left, bottom, right, top, config.DRONE_LIGHT_COLOR)
+            return
+        image = parts.image('night_drone_light')
+        image.draw(camera.to_screen(self.x), (bottom + top) / 2, image.w, top - bottom)
+
+    def light_half(self, y):
+        # 높이 y에서 불빛 폭의 절반 (윗변 DRONE_LIGHT_TOP_W -> 아랫변 DRONE_LIGHT_W)
+        t = (self.y - y) / (self.y - self.light_bottom)
+        return (config.DRONE_LIGHT_TOP_W + (config.DRONE_LIGHT_W - config.DRONE_LIGHT_TOP_W) * min(max(t, 0), 1)) / 2
+
+    def in_light(self, bb):
+        # 사각형 bb가 사다리꼴 불빛과 겹치는지: 아래로 갈수록 넓어지므로 bb 아랫변 높이(불빛 안으로 자름)의 폭과 비교
+        left, bottom, right, top = bb
+        if top < self.light_bottom or bottom > self.y:
+            return False
+        half = self.light_half(max(bottom, self.light_bottom))
+        return right >= self.x - half and left <= self.x + half
+
+    def draw_debug(self):
+        # F1: 사다리꼴 판정 테두리 (충돌 박스 사각형은 넓은 1차 판정)
+        lb, top = self.light_bottom, self.y
+        bh, th = self.light_half(lb), self.light_half(top)
+        pts = [(self.x - th, top), (self.x + th, top), (self.x + bh, lb), (self.x - bh, lb)]
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+            draw_line(camera.to_screen(x1), y1, camera.to_screen(x2), y2, 255, 200, 0)
+
     def get_bb(self):
-        # 판정 = 불빛 사각형
+        # 1차 판정 = 불빛을 감싼 사각형 (아랫변 폭), 실제는 사다리꼴 (in_light)
         half = config.DRONE_LIGHT_W / 2
         return self.x - half, self.light_bottom, self.x + half, self.y
 
     def handle_collision(self, group, other):
-        # 불빛과 겹치고 발이 지붕 층 (공중이어도: 점프로 넘을 수 없음)
-        if judging() and floor_of(other.y) == 2:
+        # 사다리꼴 불빛과 겹치고 발이 지붕 층 (공중이어도: 점프로 넘을 수 없음)
+        if judging() and floor_of(other.y) == 2 and self.in_light(other.get_bb()):
             lose(self)
