@@ -121,10 +121,10 @@ class GuardMarker:
             return
         s = self.scale(off)
         w = HAT_W * s
-        self.image.draw(config.MARKER_X, config.MARKER_Y, w, HAT_H * s)
-        # 모자 왼쪽에 붙는 ← (크기는 그대로)
-        aw = self.arrow.w
-        self.arrow.draw(config.MARKER_X - w / 2 - config.MARKER_ARROW_GAP - aw / 2, config.MARKER_Y)
+        # ← 는 자리 고정 (크기 그대로), 모자는 그 오른쪽에 붙어 커질수록 오른쪽으로 넓어짐
+        self.arrow.draw(config.MARKER_ARROW_X, config.MARKER_Y)
+        hat_left = config.MARKER_ARROW_X + self.arrow.w / 2 + config.MARKER_ARROW_GAP
+        self.image.draw(hat_left + w / 2, config.MARKER_Y, w, HAT_H * s)
 
     def get_bb(self):
         pass

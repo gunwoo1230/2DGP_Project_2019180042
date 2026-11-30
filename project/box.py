@@ -63,12 +63,13 @@ def landed(box, event):
 
 
 def space_down(box, event):
-    return event[0] == 'KEY' and event[1].type == SDL_KEYDOWN and event[1].key == SDLK_SPACE
+    # 물웅덩이 안에서는 점프 못 함 (11/30)
+    return event[0] == 'KEY' and event[1].type == SDL_KEYDOWN and event[1].key == SDLK_SPACE and not box.in_puddle
 
 
 def space_ready(box, event):
-    # 미리 누른 Space가 아직 기억 시간 안에 남아 있음
-    return event[0] == 'BUFFER' and box.space_buffer > 0
+    # 미리 누른 Space가 아직 기억 시간 안에 남아 있음 (물웅덩이 안이면 기다렸다가 나온 뒤 기억 시간 안이면 점프)
+    return event[0] == 'BUFFER' and box.space_buffer > 0 and not box.in_puddle
 
 
 def shift_down(box, event):
@@ -142,8 +143,8 @@ class Jump:
         if event and event[0] in ('KEY', 'BUFFER'):
             # Space: 높이 고정 점프, 시작 가로 속도 = 그때의 걷기 속도 (가속 지붕·빨랫줄이면 가속 속도)
             box.space_buffer = 0.0      # 누른 Space를 처리함
-            # 발판에서 차고 오름: 웅덩이 안이면 물보라, 아니면 먼지
-            box.spawn_fx('puddle-splash' if box.in_puddle else 'jump-puff', box.x, box.y)
+            # 발판에서 차고 오름: 먼지 (웅덩이 안에서는 점프 못 함)
+            box.spawn_fx('jump-puff', box.x, box.y)
             sound.sfx('box_jump')
             box.vy = math.sqrt(2 * config.GRAVITY * config.JUMP_H)
             box.vx = box.dir * box.walk_speed()
