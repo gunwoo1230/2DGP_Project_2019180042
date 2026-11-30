@@ -15,6 +15,7 @@
 #   UI     화면 크기 그대로 그리는 작은 그림 (화살표·느낌표·체력바·경비원 모자): 앞쪽보다 결을 곱게
 #   이펙트 (pixel_src/fx/*.png + json): crayon.crayonize_soft로 칸마다, 2배 해상도 (반투명 빛·먼지를 살림)
 #          json 칸 좌표도 2배로 고치고 meta.pixelfx.res = 2 (fx_sheet.py가 그리는 크기는 그대로 둠)
+#          보스 공격 이펙트 5종(sweep-dust·slam-*)과 예고 빗금은 도트 원본 없이 tools/crayon/boss_fx.py가 직접 그림
 # 만들어 내는 그림 (원본 없음)
 #   parts/road.png      동네 흙길: 공원 바닥에서 풀을 걷고 회갈색, 굵은 땅 선, 밟힌 흙 줄 (옆에서 본 길)
 #   parts/puddle_1·2    옆에서 본 물웅덩이: 위에서 본 웅덩이를 세로로 누르고 윗부분을 잘라 평평한 수면 + 물결 반짝임

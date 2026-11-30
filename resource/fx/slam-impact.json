@@ -1,7 +1,7 @@
 {
  "frames": [
   {
-   "filename": "boss-slam 0",
+   "filename": "slam-impact 0",
    "frame": {
     "x": 0,
     "y": 0,
@@ -13,17 +13,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 1",
+   "filename": "slam-impact 1",
    "frame": {
     "x": 168,
     "y": 0,
@@ -35,17 +35,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 2",
+   "filename": "slam-impact 2",
    "frame": {
     "x": 336,
     "y": 0,
@@ -57,17 +57,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 3",
+   "filename": "slam-impact 3",
    "frame": {
     "x": 504,
     "y": 0,
@@ -79,17 +79,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 4",
+   "filename": "slam-impact 4",
    "frame": {
     "x": 672,
     "y": 0,
@@ -101,17 +101,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 5",
+   "filename": "slam-impact 5",
    "frame": {
     "x": 840,
     "y": 0,
@@ -123,17 +123,413 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 6",
+   "filename": "slam-impact 6",
+   "frame": {
+    "x": 1008,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 7",
+   "frame": {
+    "x": 1176,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 8",
+   "frame": {
+    "x": 1344,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 9",
+   "frame": {
+    "x": 1512,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 10",
+   "frame": {
+    "x": 1680,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 11",
+   "frame": {
+    "x": 1848,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 12",
+   "frame": {
+    "x": 2016,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 13",
+   "frame": {
+    "x": 2184,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 14",
+   "frame": {
+    "x": 2352,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 15",
+   "frame": {
+    "x": 2520,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 16",
+   "frame": {
+    "x": 2688,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 17",
+   "frame": {
+    "x": 2856,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 18",
+   "frame": {
+    "x": 3024,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 19",
+   "frame": {
+    "x": 3192,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 20",
+   "frame": {
+    "x": 3360,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 21",
+   "frame": {
+    "x": 3528,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 22",
+   "frame": {
+    "x": 3696,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 23",
+   "frame": {
+    "x": 3864,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 168,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 168,
+    "h": 208
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-impact 24",
    "frame": {
     "x": 0,
     "y": 208,
@@ -145,17 +541,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 7",
+   "filename": "slam-impact 25",
    "frame": {
     "x": 168,
     "y": 208,
@@ -167,17 +563,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 8",
+   "filename": "slam-impact 26",
    "frame": {
     "x": 336,
     "y": 208,
@@ -189,17 +585,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "sourceSize": {
-    "w": 84,
-    "h": 104
+    "w": 168,
+    "h": 208
    },
    "duration": 33
   },
   {
-   "filename": "boss-slam 9",
+   "filename": "slam-impact 27",
    "frame": {
     "x": 504,
     "y": 208,
@@ -211,433 +607,27 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 10",
-   "frame": {
-    "x": 672,
-    "y": 208,
     "w": 168,
     "h": 208
    },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
    "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 11",
-   "frame": {
-    "x": 840,
-    "y": 208,
     "w": 168,
     "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 12",
-   "frame": {
-    "x": 0,
-    "y": 416,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 13",
-   "frame": {
-    "x": 168,
-    "y": 416,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 14",
-   "frame": {
-    "x": 336,
-    "y": 416,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 15",
-   "frame": {
-    "x": 504,
-    "y": 416,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 16",
-   "frame": {
-    "x": 672,
-    "y": 416,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 17",
-   "frame": {
-    "x": 840,
-    "y": 416,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 18",
-   "frame": {
-    "x": 0,
-    "y": 624,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 19",
-   "frame": {
-    "x": 168,
-    "y": 624,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 20",
-   "frame": {
-    "x": 336,
-    "y": 624,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 21",
-   "frame": {
-    "x": 504,
-    "y": 624,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 22",
-   "frame": {
-    "x": 672,
-    "y": 624,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 23",
-   "frame": {
-    "x": 840,
-    "y": 624,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 24",
-   "frame": {
-    "x": 0,
-    "y": 832,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 25",
-   "frame": {
-    "x": 168,
-    "y": 832,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 26",
-   "frame": {
-    "x": 336,
-    "y": 832,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-slam 27",
-   "frame": {
-    "x": 504,
-    "y": 832,
-    "w": 168,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 104
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 104
    },
    "duration": 33
   }
  ],
  "meta": {
-  "app": "https://github.com/patch-gg/pixelfx",
-  "version": "1",
+  "app": "tools/crayon/boss_fx.py",
   "image": "slam-impact.png",
   "format": "RGBA8888",
   "size": {
-   "w": 1008,
-   "h": 1040
+   "w": 4032,
+   "h": 416
   },
   "scale": "1",
-  "frameTags": [
-   {
-    "name": "boss-slam",
-    "from": 0,
-    "to": 27,
-    "direction": "forward"
-   }
-  ],
   "pixelfx": {
-   "id": "impacts/boss-slam",
-   "name": "Boss slam",
+   "id": "crayon/boss-slam",
    "fps": 30,
    "loop": false,
    "frames": 28,
@@ -649,18 +639,6 @@
     42,
     100
    ],
-   "columns": 6,
-   "source": {
-    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
-    "opts": null,
-    "seed": null,
-    "fps": null,
-    "shrink": 1,
-    "tint": [
-     "#d9c9ac",
-     0.5
-    ]
-   },
    "res": 2
   }
  }

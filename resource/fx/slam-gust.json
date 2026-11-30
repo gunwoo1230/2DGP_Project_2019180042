@@ -1,7 +1,7 @@
 {
  "frames": [
   {
-   "filename": "boss-gust 0",
+   "filename": "slam-gust 0",
    "frame": {
     "x": 0,
     "y": 0,
@@ -13,17 +13,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 1",
+   "filename": "slam-gust 1",
    "frame": {
     "x": 1140,
     "y": 0,
@@ -35,17 +35,39 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 2",
+   "filename": "slam-gust 2",
+   "frame": {
+    "x": 2280,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 1140,
+    "h": 52
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-gust 3",
    "frame": {
     "x": 0,
     "y": 52,
@@ -57,17 +79,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 3",
+   "filename": "slam-gust 4",
    "frame": {
     "x": 1140,
     "y": 52,
@@ -79,17 +101,39 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 4",
+   "filename": "slam-gust 5",
+   "frame": {
+    "x": 2280,
+    "y": 52,
+    "w": 1140,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 1140,
+    "h": 52
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-gust 6",
    "frame": {
     "x": 0,
     "y": 104,
@@ -101,17 +145,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 5",
+   "filename": "slam-gust 7",
    "frame": {
     "x": 1140,
     "y": 104,
@@ -123,17 +167,39 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 6",
+   "filename": "slam-gust 8",
+   "frame": {
+    "x": 2280,
+    "y": 104,
+    "w": 1140,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 1140,
+    "h": 52
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-gust 9",
    "frame": {
     "x": 0,
     "y": 156,
@@ -145,17 +211,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 7",
+   "filename": "slam-gust 10",
    "frame": {
     "x": 1140,
     "y": 156,
@@ -167,17 +233,39 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 8",
+   "filename": "slam-gust 11",
+   "frame": {
+    "x": 2280,
+    "y": 156,
+    "w": 1140,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 1140,
+    "h": 52
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-gust 12",
    "frame": {
     "x": 0,
     "y": 208,
@@ -189,17 +277,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 9",
+   "filename": "slam-gust 13",
    "frame": {
     "x": 1140,
     "y": 208,
@@ -211,17 +299,39 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 10",
+   "filename": "slam-gust 14",
+   "frame": {
+    "x": 2280,
+    "y": 208,
+    "w": 1140,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 1140,
+    "h": 52
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-gust 15",
    "frame": {
     "x": 0,
     "y": 260,
@@ -233,17 +343,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 11",
+   "filename": "slam-gust 16",
    "frame": {
     "x": 1140,
     "y": 260,
@@ -255,17 +365,39 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 12",
+   "filename": "slam-gust 17",
+   "frame": {
+    "x": 2280,
+    "y": 260,
+    "w": 1140,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 1140,
+    "h": 52
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-gust 18",
    "frame": {
     "x": 0,
     "y": 312,
@@ -277,17 +409,17 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 13",
+   "filename": "slam-gust 19",
    "frame": {
     "x": 1140,
     "y": 312,
@@ -299,17 +431,39 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "sourceSize": {
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "duration": 33
   },
   {
-   "filename": "boss-gust 14",
+   "filename": "slam-gust 20",
+   "frame": {
+    "x": 2280,
+    "y": 312,
+    "w": 1140,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1140,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 1140,
+    "h": 52
+   },
+   "duration": 33
+  },
+  {
+   "filename": "slam-gust 21",
    "frame": {
     "x": 0,
     "y": 364,
@@ -321,191 +475,27 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
-   },
-   "sourceSize": {
-    "w": 570,
-    "h": 26
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-gust 15",
-   "frame": {
-    "x": 1140,
-    "y": 364,
     "w": 1140,
     "h": 52
    },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 570,
-    "h": 26
-   },
    "sourceSize": {
-    "w": 570,
-    "h": 26
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-gust 16",
-   "frame": {
-    "x": 0,
-    "y": 416,
     "w": 1140,
     "h": 52
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 570,
-    "h": 26
-   },
-   "sourceSize": {
-    "w": 570,
-    "h": 26
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-gust 17",
-   "frame": {
-    "x": 1140,
-    "y": 416,
-    "w": 1140,
-    "h": 52
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 570,
-    "h": 26
-   },
-   "sourceSize": {
-    "w": 570,
-    "h": 26
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-gust 18",
-   "frame": {
-    "x": 0,
-    "y": 468,
-    "w": 1140,
-    "h": 52
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 570,
-    "h": 26
-   },
-   "sourceSize": {
-    "w": 570,
-    "h": 26
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-gust 19",
-   "frame": {
-    "x": 1140,
-    "y": 468,
-    "w": 1140,
-    "h": 52
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 570,
-    "h": 26
-   },
-   "sourceSize": {
-    "w": 570,
-    "h": 26
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-gust 20",
-   "frame": {
-    "x": 0,
-    "y": 520,
-    "w": 1140,
-    "h": 52
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 570,
-    "h": 26
-   },
-   "sourceSize": {
-    "w": 570,
-    "h": 26
-   },
-   "duration": 33
-  },
-  {
-   "filename": "boss-gust 21",
-   "frame": {
-    "x": 1140,
-    "y": 520,
-    "w": 1140,
-    "h": 52
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 570,
-    "h": 26
-   },
-   "sourceSize": {
-    "w": 570,
-    "h": 26
    },
    "duration": 33
   }
  ],
  "meta": {
-  "app": "https://github.com/patch-gg/pixelfx",
-  "version": "1",
+  "app": "tools/crayon/boss_fx.py",
   "image": "slam-gust.png",
   "format": "RGBA8888",
   "size": {
-   "w": 2280,
-   "h": 572
+   "w": 3420,
+   "h": 416
   },
   "scale": "1",
-  "frameTags": [
-   {
-    "name": "boss-gust",
-    "from": 0,
-    "to": 21,
-    "direction": "forward"
-   }
-  ],
   "pixelfx": {
-   "id": "impacts/boss-gust",
-   "name": "Boss gust",
+   "id": "crayon/boss-gust",
    "fps": 30,
    "loop": false,
    "frames": 22,
@@ -517,18 +507,6 @@
     4,
     24
    ],
-   "columns": 2,
-   "source": {
-    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
-    "opts": null,
-    "seed": null,
-    "fps": null,
-    "shrink": 1,
-    "tint": [
-     "#d9c9ac",
-     0.5
-    ]
-   },
    "res": 2
   }
  }
