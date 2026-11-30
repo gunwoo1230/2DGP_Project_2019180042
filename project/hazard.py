@@ -96,50 +96,54 @@ class LiveWindow:
 
 
 class PigeonSpawner:
-    # 박스가 평평한 지붕에 있는 시간이 쌓이면 확률로 비둘기를 부름 (한 번에 하나)
+    # 낮 추격 동안 PIGEON_EVERY마다 확률로 앞쪽 지붕에 비둘기를 앉힘 (박스가 어느 층에 있든, 동시에 PIGEON_MAX마리까지)
+    # 11/30: 전에는 박스가 평평한 지붕에 2 ~ 4초 서 있어야 불렀고 한 번에 한 마리라, 자동 달리기에서는 거의 안 나왔음
     # 맵 배치 난수가 아니라 random 모듈을 씀 (같은 시드여도 비둘기 시점은 다를 수 있음)
     def __init__(self, box, level):
         self.box = box
         self.level = level
-        self.pigeon = None      # 지금 공격 중인 비둘기
+        self.pigeons = []       # 지금 있는 비둘기 (앉음·"!"·돌진)
         self.new_wait()
 
     def new_wait(self):
         self.time = 0.0
-        self.wait = random.uniform(*config.PIGEON_CHECK_TIME)
+        self.wait = random.uniform(*config.PIGEON_EVERY)
 
     def update(self):
-        # 공격 중이 아니고, 첫 건물 몇 채를 지나 평평한 지붕(roof)에 서 있는 시간만 쌓음
-        if not enabled or day.phase != 'chase' or self.pigeon is not None:
+        # 첫 건물 몇 채를 지난 추격 중에만 시간이 흐름
+        if not enabled or day.phase != 'chase':
             return
         tile_i = self.level.tile_index(self.box.x)
-        if self.box.standing_kind() != 'roof' or tile_i <= config.HAZARD_FREE:
+        if tile_i <= config.HAZARD_FREE:
             return
         self.time += game_framework.frame_time
         if self.time >= self.wait:
-            if random.random() < config.HAZARD_CHANCE[difficulty(tile_i - 1)]:
+            if len(self.pigeons) < config.PIGEON_MAX and random.random() < config.HAZARD_CHANCE[difficulty(tile_i - 1)]:
                 self.start_attack()
             self.new_wait()
 
     def start_attack(self):
-        # 화면 오른쪽 밖, 그 뒤로 처음 나오는 지붕(가속 지붕 포함) 위에 미리 앉혀 둠
-        # 박스가 다가오면서 앉아 있는 비둘기가 보이고, PIGEON_ALERT_DX 안에 들어오면 "!" -> 돌진
+        # 화면 오른쪽 밖, 그 뒤로 처음 나오는 지붕(가속 지붕 포함, 비둘기가 이미 앉은 지붕은 건너뜀) 위에 미리 앉혀 둠
+        # 박스가 다가오면서 앉아 있는 비둘기가 보이고, 박스가 지붕 층에서 PIGEON_ALERT_DX 안에 들어오면 "!" -> 돌진
         half = config.PIGEON_W / 2
         x = camera.x + config.SCREEN_W + config.PIGEON_SPAWN_MARGIN + half
+        taken = [p.x for p in self.pigeons]
         roofs = sorted((p for p in self.level.platforms
-                        if p.kind in ('roof', 'accel') and p.x1 - half >= x and p.x1 - p.x0 >= 2 * half),
+                        if p.kind in ('roof', 'accel') and p.x1 - half >= x and p.x1 - p.x0 >= 2 * half
+                        and not any(p.x0 <= t <= p.x1 for t in taken)),
                        key=lambda p: p.x0)
         if not roofs:
-            return      # 앞에 지붕이 없음 (맵 끝)
+            return      # 앞에 빈 지붕이 없음 (맵 끝)
         roof = roofs[0]
         x = max(x, roof.x0 + half)
-        self.pigeon = Pigeon(x, roof.surface_y(x), self.box, self)
-        game_world.add_object(self.pigeon, game_world.LAYER_ITEM)
-        game_world.add_collision_pair('box:pigeon', None, self.pigeon)
+        pigeon = Pigeon(x, roof.surface_y(x), self.box, self)
+        self.pigeons.append(pigeon)
+        game_world.add_object(pigeon, game_world.LAYER_ITEM)
+        game_world.add_collision_pair('box:pigeon', None, pigeon)
 
-    def attack_done(self):
-        self.pigeon = None
-        self.new_wait()
+    def attack_done(self, pigeon):
+        if pigeon in self.pigeons:
+            self.pigeons.remove(pigeon)
 
     def draw(self):
         pass
@@ -181,13 +185,13 @@ class Pigeon:
                 self.y = config.ROOF_Y + config.PIGEON_FLY_H
         else:
             self.x -= config.PIGEON_SPEED * dt
-            # 화면 왼쪽 밖으로 나가면 사라짐
-            if camera.to_screen(self.x + config.PIGEON_W / 2) < -config.DRAW_MARGIN:
-                self.finish()
+        # 화면 왼쪽 밖으로 나가면 사라짐 (돌진이 끝났을 때, 박스가 아래층으로 지나쳐 앉은 채 뒤로 남았을 때)
+        if camera.to_screen(self.x + config.PIGEON_W / 2) < -config.DRAW_MARGIN:
+            self.finish()
 
     def finish(self):
         game_world.remove_object(self)
-        self.spawner.attack_done()
+        self.spawner.attack_done(self)
 
     def draw(self):
         if not camera.visible(self.x):

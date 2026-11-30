@@ -78,7 +78,8 @@ PUDDLE_SLOW, PUDDLE_AFTER = 0.7, 0.5    # 물웅덩이 속도 배율, 나온 뒤
 PUDDLE_CLIMB_GAP = 80                   # 물웅덩이를 배수관 받침·전봇대 못 x 범위에서 이만큼 떨어뜨림
 PUDDLE_DRAW_Y = ROAD_Y - 10             # 물웅덩이 그림 세로 가운데 (옆에서 본 웅덩이 22px: 수면 = 그림 윗줄이 도로 윗면 바로 위)
 PUDDLE_FRAME = 0.4                      # 물웅덩이 그림 두 장이 바뀌는 간격 (초)
-PIGEON_CHECK_TIME = (2, 4)              # 평평한 지붕에 이만큼 있으면 비둘기를 한 번 굴림 (초, 매번 새로 고름, 11/30 (4, 8) -> (2, 4))
+PIGEON_EVERY = (1.5, 3.0)               # 낮 추격 동안 이 범위 무작위 초마다 비둘기를 한 번 굴림 (확률 HAZARD_CHANCE, 11/30: 지붕에 서 있을 때만 -> 항상)
+PIGEON_MAX = 2                          # 동시에 있는 비둘기 수 (앉음·"!"·돌진 모두)
 PIGEON_SPAWN_MARGIN = 60                # 비둘기를 화면 오른쪽 끝보다 이만큼 더 밖의 지붕에 미리 앉힘
 PIGEON_ALERT_DX = 500                   # 박스가 이 가로 거리 안으로 다가오면 "!" (그 뒤 PIGEON_ALERT_TIME에 돌진)
 PIGEON_ALERT_TIME = 0.8                 # 앉아서 "!"를 띄우는 시간 (초)
