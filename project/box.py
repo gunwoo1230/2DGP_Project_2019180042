@@ -9,6 +9,7 @@ import config
 import game_framework
 import game_world
 import hazard
+import sound
 from fx_sheet import FxPlayer
 from hud import draw_above_head
 from sprite_data import BOX_IMAGE, box_frames, draw_box
@@ -143,12 +144,14 @@ class Jump:
             box.space_buffer = 0.0      # 누른 Space를 처리함
             # 발판에서 차고 오름: 웅덩이 안이면 물보라, 아니면 먼지
             box.spawn_fx('puddle-splash' if box.in_puddle else 'jump-puff', box.x, box.y)
+            sound.sfx('box_jump')
             box.vy = math.sqrt(2 * config.GRAVITY * config.JUMP_H)
             box.vx = box.dir * box.walk_speed()
         else:
             # 발판에서 벗어남·아래 점프: 위로 뛰지 않고 가로 속도 유지 (먼지 없음)
             box.vy = 0
             if event and event[0] == 'DROP':
+                sound.sfx('box_drop')
                 box.space_buffer = 0.0
                 box.drop_ignore = box.ground    # 뚫고 내려가는 발판은 DROP_CLEAR 아래로 내려갈 때까지 무시
         box.jump_vy = box.vy    # 점프 시작 속도 (0이면 차고 오르지 않음: 준비 그림 없음)
@@ -281,6 +284,8 @@ class Recover:
             box.stun_time = box.fixed_stun          # 보스 공격: 떨어진 높이와 상관없이 짧게
         if config.EFFECTS:
             game_world.add_object(DizzyFx(box), game_world.LAYER_FX)
+        if not box.from_hit:
+            sound.sfx('box_dizzy')     # 두 층 떨어져 기절 (피격 기절은 맞는 소리가 이미 남)
 
     @staticmethod
     def exit(box, event):
@@ -320,6 +325,7 @@ class Get:
         game_world.remove_object(tape)
         box.near_tape = None
         game_world.add_object(TapePickupFx(tape.x, tape.y, box, box.hud), game_world.LAYER_FX)
+        sound.sfx('box_pickup')
 
     @staticmethod
     def exit(box, event):
@@ -346,6 +352,7 @@ class Slam:
         box.shift_buffer = 0.0
         box.slam_start_x = box.x
         box.slam_dir = box.face_dir
+        sound.sfx('box_slam')
         box.slam_returning = False  # 돌아오는 중에는 맞지 않아서 돌진 한 번에 1회만 맞음
 
     @staticmethod
@@ -606,6 +613,7 @@ class Box:
             return False
         self.hit_stun_scale = stun_scale
         self.state_machine.reset(Hit)
+        sound.sfx('box_hit')
         return True
 
     def boss_hit(self, from_x, knock_vx):
@@ -614,6 +622,7 @@ class Box:
         if self.zone != 'boss' or self.invincible > 0 or self.state_machine.cur in (Hit, Recover):
             return False
         self.hud.lose_life()
+        sound.sfx('box_tape_lose')     # 보스에게 맞음은 box_hit 대신
         if self.hud.lives <= 0:
             return True     # 결과 화면으로 (게임 월드가 그 자리에서 멈추므로 튕기지 않음)
         direction = 1 if self.x >= from_x else -1
@@ -672,6 +681,7 @@ class Box:
         if self.shift_buffer > 0 and self.near_tape is not None and self.zone == 'chase'                 and self.hud.is_full() and self.state_machine.cur in (Idle, Walk):
             self.shift_buffer = 0.0
             self.hud.flash_full()
+            sound.sfx('box_full')
             # 이미 떠 있으면 시간만 처음부터
             if self.full_fx in game_world.objects[game_world.LAYER_FX]:
                 self.full_fx.time = 0.0
@@ -710,6 +720,9 @@ class Box:
         if platform:
             self.y = platform.surface_y(self.x)
             self.landing_fx(platform, -self.vy)
+            # 떨어진 높이 (꼭대기 -> 착지 = vy² / 2g)가 LAND_SOUND_MIN 이상일 때만 (작은 턱은 조용)
+            if self.vy * self.vy / (2 * config.GRAVITY) >= config.LAND_SOUND_MIN:
+                sound.sfx('box_land')
             self.vy = 0
             self.ground = platform
         return platform is not None
