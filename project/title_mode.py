@@ -6,11 +6,19 @@
 #   마우스를 올림 = *_shadow + *_label 로 바꿔 위로 들림, 그림자는 멀어짐
 # 설명 보기: 그림 칸의 제목 대신 조작법 (help_text.png, tools/handwriting/make_help_text.py), 0.2초 엇갈려 흐림
 #   아무 곳 클릭 / ESC / 주황 다시 -> 제목, 빨강·초록은 그대로 동작
+# 배경 (§7): 그림자 없는 책상(title_bg_flat) 위에 빛 무늬 층 shadow_mul(곱하기)·shadow_add(더하기)를
+#   각각 두 번, 서로 다른 오프셋 A·B로 어긋나게 그려 나뭇잎 그림자가 살랑임, 가끔 바람에 진폭 2배
+#   -> 그 위에 상자(box_patch) -> 제목 -> 크레파스 (상자·크레파스 조각에는 이미 빛이 들어 있음)
+#   세 파일 중 하나라도 없으면 정지 배경 title_bg.png
 # 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료 (설명 보기 중이면 설명 닫기), F1 = 클릭 판정 다각형
 import json
+import math
+import os
+import random
 
 from pico2d import (SDL_KEYDOWN, SDL_MOUSEBUTTONDOWN, SDL_MOUSEMOTION, SDL_QUIT, SDLK_ESCAPE, SDLK_F1, SDLK_KP_ENTER,
                     SDLK_RETURN, clear_canvas, draw_line, get_events, load_image, update_canvas)
+from sdl2 import SDL_BLENDMODE_ADD, SDL_BLENDMODE_BLEND, SDL_BLENDMODE_MOD, SDL_SetTextureBlendMode
 
 import config
 import game_framework
@@ -25,6 +33,9 @@ time = 0.0          # 타이틀에 들어온 뒤 흐른 시간
 show_poly = False   # F1
 help_on = False     # 설명 보기
 help_k = 0.0        # 설명이 보이는 정도 0(제목) ~ 1(설명), TITLE_HELP_FADE 동안 따라감
+next_gust = 0.0     # 다음 바람이 시작되는 time
+gust_start = None   # 지금 부는 바람이 시작된 time (None = 바람 없음)
+SWAY_FILES = ('title_bg_flat', 'shadow_mul', 'shadow_add')
 
 
 def image(name):
@@ -120,9 +131,10 @@ class Crayon:
 
 
 def init():
-    global time, pos, crayons, help_on, help_k
+    global time, pos, crayons, help_on, help_k, next_gust, gust_start
     time = 0.0
     help_on, help_k = False, 0.0
+    next_gust, gust_start = random.uniform(*config.TITLE_GUST_EVERY), None
     if pos is None:
         with open(DIR + 'crayon_pos.json', encoding='utf-8') as f:
             pos = json.load(f)
@@ -185,12 +197,58 @@ def update():
     time += dt
     step = dt / config.TITLE_HELP_FADE
     help_k = min(help_k + step, 1.0) if help_on else max(help_k - step, 0.0)
+    update_gust()
     for c in crayons:
         c.update(dt)    # 누른 크레파스는 여기서 동작 (모드가 바뀌어도 남은 크레파스 갱신은 상관없음)
 
 
-def draw_background():
-    draw_top_left(image('title_bg'), 0, 0)
+def update_gust():
+    # 바람: TITLE_GUST_EVERY 무작위 초마다 TITLE_GUST_TIME 동안
+    global next_gust, gust_start
+    if gust_start is None and time >= next_gust:
+        gust_start = time
+    elif gust_start is not None and time - gust_start >= config.TITLE_GUST_TIME:
+        gust_start = None
+        next_gust = time + random.uniform(*config.TITLE_GUST_EVERY)
+
+
+def gust_mul():
+    # 진폭 배율: 바람 동안 sin 모양으로 1 -> TITLE_GUST_MUL -> 1
+    if gust_start is None:
+        return 1.0
+    u = (time - gust_start) / config.TITLE_GUST_TIME
+    return 1 + (config.TITLE_GUST_MUL - 1) * math.sin(math.pi * min(u, 1.0))
+
+
+def sway(spec, t, mul):
+    # (dx, dy) 위가 0인 화면 기준 (dy > 0 = 아래)
+    return tuple(amp * mul * math.sin(w * t + ph) for amp, w, ph in spec)
+
+
+def sway_ready():
+    return all(os.path.exists(DIR + name + '.png') for name in SWAY_FILES)
+
+
+def draw_layer(img, mode, offset):
+    SDL_SetTextureBlendMode(img.texture, mode)
+    draw_top_left(img, *offset)
+    SDL_SetTextureBlendMode(img.texture, SDL_BLENDMODE_BLEND)
+
+
+def draw_background(offsets=None):
+    # offsets: (A, B) 오프셋을 직접 줌 (확인용, 없으면 지금 시간·바람으로)
+    if not sway_ready():
+        draw_top_left(image('title_bg'), 0, 0)      # 정지 배경
+        return
+    if offsets is None:
+        mul = gust_mul()
+        offsets = (sway(config.TITLE_SWAY_A, time, mul), sway(config.TITLE_SWAY_B, time, mul))
+    draw_top_left(image('title_bg_flat'), 0, 0)
+    for off in offsets:
+        draw_layer(image('shadow_mul'), SDL_BLENDMODE_MOD, off)
+    for off in offsets:
+        draw_layer(image('shadow_add'), SDL_BLENDMODE_ADD, off)
+    draw_top_left(image('box_patch'), *config.TITLE_BOX_PATCH_POS)
 
 
 def draw_title():

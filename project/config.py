@@ -309,3 +309,9 @@ TITLE_HELP_LINES = ('← → : 걷기',
 TITLE_HELP_COLOR, TITLE_HELP_ANGLE = (68, 48, 34), 8.75     # 제목 그림과 같은 색, 일기장 기울기 (도, 오른쪽이 내려감)
 TITLE_HELP_MAX_W = 980                  # 가장 긴 줄 폭 (기울이기 전 px, 그림 칸 폭 약 1120 안), 넘지 않는 가장 큰 글자 크기
 TITLE_HELP_MAX_SIZE, TITLE_HELP_LINE_GAP = 52, 1.7     # 글자 크기 최대, 줄 간격 (글자 크기 배)
+# 흔들리는 나뭇잎 그림자 (§7): title_bg_flat + shadow_mul 2번(곱하기) + shadow_add 2번(더하기), 1번 = A, 2번 = B 오프셋
+TITLE_SWAY_A = ((3, 0.9, 0.0), (2, 1.3, 0.5))     # (x, y) 각각 (진폭 px, 각속도 rad/s, 위상): d = 진폭 · sin(각속도 · t + 위상)
+TITLE_SWAY_B = ((4, 0.6, 2.0), (2, 1.1, 1.2))
+TITLE_GUST_EVERY = (6, 10)              # 바람: 지난 바람 뒤 이 범위 무작위 초마다
+TITLE_GUST_TIME, TITLE_GUST_MUL = 1.5, 2.0   # 바람 동안 진폭 배율 (sin 모양으로 1 -> 2 -> 1, 부드럽게)
+TITLE_BOX_PATCH_POS = (1300, 0)         # box_patch.png 왼쪽 위 (상자는 빛 무늬 층 위에 그대로)
