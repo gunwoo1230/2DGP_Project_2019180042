@@ -119,3 +119,51 @@
 그 사이 세 채는 어려움 묶음 `DAY_GROUPS` (accel·gap·basic / basic·accel·gap / accel·basic·basic) 중 하나, 바로 앞 묶음은 피함.
 테이프는 맵 조각 대신 6채마다 1개 (`TAPE_CHUNK`, 낮 한 판 5개로 전과 비슷). 시드 2000개로 규칙 확인 (오르는 곳 자리, gap 앞은 accel, accel 바로 뒤에 오르는 곳 없음).
 키 없이 돌리면 여전히 모두 잡힘 (1일째 26 ~ 48초, 3일째 19 ~ 20초).
+
+---
+
+# 사운드 (SND) — 4주차_5 두 번째 묶음
+
+> 원본 요구사항: `w4_5PREPRD.md` (BGM 5곡 · 효과음 33개 · 거리 볼륨). 같은 `week4_5` 브랜치, 접두어 `[week4_5]`.
+> 소리 파일은 `resource/sound/bgm/`·`sfx/`에 정리된 그대로 씀 (이름 바꾸기·다시 만들기 없음), 출처는 `planning/sound/CREDITS.md`.
+> 원본 소리 폴더(프로젝트 루트 `sound/`, 105MB)는 올리지 않음.
+
+## 9. 코드에서 찾은 자리 (PREPRD 5장 → 실제 함수)
+
+| PREPRD 5장 | 실제 자리 | 비고 |
+|---|---|---|
+| 프레임마다 `sound.update` | `game_framework.run` (모드 update 뒤) | 모든 모드 공통, 이번 프레임에 `loop`가 안 불린 루프는 여기서 멈춤 |
+| 타이틀 / 낮 / 보스 / 밤 BGM | `title_mode.init` / `play_mode.init`(타이틀에서 1.0초)·`restart` / `to_boss` / `to_night` | `restart`는 다음 날·R·T·B 모두 |
+| 점프 / 아래 점프 | `box.Jump.enter` (`KEY`·`BUFFER` / `DROP`) | 발판에서 걸어 나가 떨어지는 것(`AIR`)은 소리 없음 |
+| 착지 | `Box.move_in_air`에서 발판을 찾은 순간 | 떨어진 높이 = `vy² / 2g` (꼭대기에서 착지까지) |
+| 줍기 / 가득 참 | `box.Get.enter` / `Box.check_full` | **`box_full` 상황이 있음** ("가득 참!" 스티커) |
+| 맞음 | `Box.hit()`이 True (창문·비둘기) | 낮 방해물은 테이프를 깎지 않음 → 낮에 맞을 때 `box_hit` |
+| 기절 | `box.Recover.enter`, 피격에서 온 기절이 아닐 때만 | 피격 기절은 이미 `box_hit`·`box_tape_lose`가 남 |
+| 몸통박치기 / 테이프 떨어짐 | `box.Slam.enter` / `Box.boss_hit` | |
+| 비둘기 "!" / 창문 덜컹·열림 / 물웅덩이 | `Pigeon.update` sit→alert / `LiveWindow` shake·open / `Box.update_puddle` 들어간 순간 | 덜컹은 shake 동안 루프 |
+| 경비원·밤 방해물에 잡힘 | `play_mode.lose(cause)` | guard → `guard_catch`, cat·drunk·drone → `box_hit`, janitor는 `box_tape_lose`가 이미 남 |
+| 쓸기 / 쓰레받기 / 내려찍기 | `Boss.sweep_active` / dustpan active 동안 루프 / `Boss.strike` | |
+| **충격파** | `Boss.strike` (내려찍기와 같은 순간) | 지금 코드에는 굴러가는 충격파가 없고 찍는 순간 바람이 덮음 (11/28) → `boss_slam` + `boss_wave` 같이 |
+| 보스 맞음 / 2페이즈 / 쓰러짐 / +4시간 | `Boss.damage` / `do_idle`에서 angry / `Boss.die` / `WinText` | 마지막 한 방은 `boss_down`만 |
+| 고양이 깸·다시 잠 | `Cat.update`: wake 0 → 증가 / 0으로 돌아옴 | |
+| 아침 | `day.record` night → night_end | |
+| 장 넘김 | `page_turn.start` | 패배·밤 끝 + 타이틀 → 게임도 같은 넘김이라 같이 남 |
+| 결과 징글 / 결과 곡 / 도장 | `ResultScreen.update` 첫 프레임(넘김 끝) / 0.5초 뒤 / `landed` | |
+| 크레파스 올림·누름, 설명 닫기 | `title_mode.handle_events`, `Crayon.click` | 그만하기는 0.15초 뒤 종료 |
+
+- **M 키 충돌**: 지금 M은 디버그 "낮 맵 ↔ 시험 맵"이라 **O로 옮김** (M = 음소거, 모든 모드)
+
+## 10. 커밋 계획
+
+| # | 커밋 | 내용 | 확인 |
+|---|---|---|---|
+| S01 | `[week4_5] 사운드 계획` | 이 절, `w4_5PREPRD.md` | – |
+| S02 | `[week4_5] sound.py와 소리 수치` | • `sound.py` (PREPRD 4장 함수), `main.py`에서 `sound.init()`, `game_framework.run`에서 `sound.update` <br>• `config.py` 8장 수치 <br>• `resource/sound/`, `planning/sound/CREDITS.md` | 실행 시 경고 없음, 파일 하나 이름을 바꿔 경고만 나고 실행되는지 |
+| S03 | `[week4_5] 장면별 BGM과 페이드` | 타이틀·낮·보스·밤, 타이틀 → 게임 1.0초, 장면이 바뀌면 `stop_all_loops` | 곡 이름이 장면마다 바뀜 |
+| S04 | `[week4_5] 박스 효과음` | 점프·아래 점프·착지(`LAND_SOUND_MIN`)·줍기·가득 참·맞음·기절·몸통박치기·테이프 떨어짐 | 작은 턱 착지는 조용 |
+| S05 | `[week4_5] 낮 방해물 소리` | 경비원·비둘기·창문(덜컹 루프)·물웅덩이, 화면 밖(`SFX_OFFSCREEN`)은 조용 | |
+| S06 | `[week4_5] 보스 소리` | 쓸기·쓰레받기 루프·내려찍기·충격파·맞음·2페이즈·쓰러짐(BGM 끔)·+4시간 | |
+| S07 | `[week4_5] 밤 방해물 소리와 거리 볼륨` | 드론·취객 흥얼 루프 + 딸꾹, 고양이 깸·잠, 아침(BGM 끔), 거리 볼륨 (PREPRD 7장) | 다가가면 커지고 멀어지면 사라짐 |
+| S08 | `[week4_5] 결과 화면·타이틀 소리` | PREPRD 6장 순서, 장 넘김, 크레파스 올림·누름·설명 닫기, 그만하기 지연 | |
+| S09 | `[week4_5] 음소거 키와 디버그 표시` | M 음소거 + 오른쪽 위 `소리 끔`, F1이면 왼쪽 아래 BGM·루프 목록, 시험 맵 키 M → O | |
+| S10 | `[week4_5] 사운드 확인 결과` | 이 문서에 PREPRD 9장 확인 결과 | |
