@@ -18,7 +18,6 @@ import game_framework
 import game_world
 import parts
 import sound
-from box import floor_of
 from fx_sheet import FxPlayer
 from hud import draw_above_head
 
@@ -170,9 +169,8 @@ class Boss:
         self.stagger = max(self.stagger - dt, 0)
         getattr(self, 'do_' + (self.state if self.state not in PATTERNS else 'pattern'))(dt)
         if self.state == 'dustpan' and self.step == 'active':
-            # 끌어당기는 동안 반복 (보스와의 거리, 박스가 도로가 아니면 줄임), 끝나면 update가 멈춤
-            sound.loop(self, 'boss_dustpan',
-                       sound.distance_volume(self.x - self.box.x, floor_of(self.box.y) == 0))
+            # 끌어당기는 동안 반복 (공격 신호라 거리와 상관없이 1.0, 11/30), 끝나면 update가 멈춤
+            sound.loop(self, 'boss_dustpan')
 
     def set_state(self, state):
         self.state = state

@@ -43,7 +43,8 @@
 | `ui_click.wav` | Interface Sounds / `click_002.ogg` |
 | `box_pickup.wav` | Interface Sounds / `confirmation_001.ogg` |
 | `box_full.wav` | Interface Sounds / `error_004.ogg` |
-| `box_drop.wav`, `box_jump.wav` | Interface Sounds / `drop_002.ogg` (같은 소리) |
+| `box_jump.wav` | Interface Sounds / `drop_002.ogg` |
+| `box_drop.wav` | Interface Sounds / `minimize_008.ogg` (11/30 바꿈: 점프와 구분, 433 → 266Hz로 내려가는 소리, `tools/sound/kenney_to_wav.py`) |
 | `box_slam.wav` | Impact Sounds / `impactSoft_heavy_000.ogg` |
 | `boss_slam.wav` | Impact Sounds / `impactPunch_heavy_002.ogg` |
 | `boss_hurt.wav` | Impact Sounds / `impactPunch_medium_002.ogg` |

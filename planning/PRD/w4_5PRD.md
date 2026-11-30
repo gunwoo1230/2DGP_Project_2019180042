@@ -198,3 +198,9 @@
 - **장 넘김**: `page_turn.start`에 넣어 타이틀 → 게임 넘김에서도 남 (PREPRD는 패배·밤 끝만 적음)
 - **기절**: 두 층 떨어짐만 `box_dizzy` (피격 기절은 `box_hit`·`box_tape_lose`가 이미 남)
 - **디버그 키**: 시험 맵 M → **O** (M = 음소거)
+
+### 반영 (11/30 답: 1 · 2 · 5)
+- 1 → `SFX_GAIN['puddle_splash']` 0.8 → **0.5**
+- 2 → `box_drop.wav`를 Kenney Interface Sounds `minimize_008.ogg`로 바꿈 (0.21초, 433 → 266Hz로 내려가는 소리, 점프 `drop_002`는 약 750Hz 그대로). 변환은 `tools/sound/kenney_to_wav.py` (SDL_mixer로 풀어 모노 16bit 44.1kHz, 앞뒤 무음 자름, 최고 -3 dB) — 같은 방법으로 `drop_002`를 바꾸면 지금 `box_jump.wav`와 같은 길이·크기 (상관 0.89)
+- 5 → `SOUND_FAR` 900 → **1200**: 지붕 드론이 화면 오른쪽 끝 바로 밖(화면 x 1640)에서 0.03으로 들리기 시작 → 화면 x 1340에서 0.17 → 940에서 0.57. 보스 쓰레받기는 거리 볼륨을 빼고 **1.0**
+- 3 · 4는 그대로

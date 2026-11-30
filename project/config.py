@@ -347,7 +347,7 @@ SFX_GAIN_DEFAULT = 0.8                  # 효과음마다 보정이 없을 때 (
 SFX_GAIN = {'box_jump': 0.45, 'box_drop': 0.45, 'box_land': 0.5, 'ui_hover': 0.5, 'ui_click': 0.6,
             'box_pickup': 0.7, 'box_full': 0.5, 'drone_buzz': 0.5, 'drunk_hum': 0.55, 'boss_dustpan': 0.6,
             'window_rattle': 0.5, 'cat_sleep': 0.6, 'night_end': 0.8, 'stamp': 0.9, 'boss_down': 0.9,
-            'result_jingle': 0.9}       # 작은 소리·자주 나는 소리를 줄임
+            'result_jingle': 0.9, 'puddle_splash': 0.5}     # 작은 소리·자주 나는 소리를 줄임 (물웅덩이 11/30: 낮 방해 요소가 늘어 자주 남)
 SFX_COOLDOWN = 0.05                     # 같은 효과음을 다시 내기까지 (초, 같은 프레임에 여러 번 불려도 한 번)
 SOUND_CHANNELS = 16                     # 동시에 나는 효과음 수 (루프도 채널 하나씩)
 LOOP_FADE = 0.2                         # 루프를 멈출 때 줄이는 시간 (초)
@@ -357,7 +357,8 @@ RESULT_BGM_DELAY = 0.5                  # 결과 징글 뒤 결과 곡까지 (�
 RESULT_BGM_FADE = 1.0                   # 결과 곡을 키우는 시간 (초)
 LAND_SOUND_MIN = 40                     # 착지 소리가 나는 최소 낙하 높이 (px, 꼭대기 -> 착지)
 SFX_OFFSCREEN = 200                     # 화면 밖으로 이만큼 넘게 벗어난 방해물 소리는 내지 않음 (px)
-SOUND_NEAR, SOUND_FAR = 200, 900        # 거리 볼륨: NEAR 안은 1, FAR 밖은 0, 사이는 (1 - t)² (가로 거리 px)
+SOUND_NEAR, SOUND_FAR = 200, 1200       # 거리 볼륨: NEAR 안은 1, FAR 밖은 0, 사이는 (1 - t)² (가로 거리 px)
+                                        # FAR 11/30 900 -> 1200: 박스가 화면 x 400 ~ 640이라 화면 오른쪽 끝이 약 960 ~ 1200px (보일 때부터 들림)
 SOUND_FLOOR_MUL = 0.7                   # 박스와 층이 다르면 거리 볼륨에 곱함
 DRUNK_HICCUP_EVERY = (3, 7)             # 취객 딸꾹 간격 (초, 매번 무작위)
 DRUNK_HICCUP_MIN = 0.05                 # 거리 볼륨이 이보다 클 때만 딸꾹
