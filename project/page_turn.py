@@ -15,6 +15,7 @@ from sdl2 import (SDL_BLENDMODE_BLEND, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCE
 
 import config
 import game_framework
+import sound
 
 texture = None      # 찍어 둔 옛 장 (한 번 만들어 계속 씀)
 time = None         # 넘기기 시작 뒤 흐른 시간, None이면 넘기는 중이 아님
@@ -32,6 +33,7 @@ def start(draw_page, live=False):
     time = 0.0
     redraw = draw_page if live else None
     capture(draw_page)
+    sound.sfx('page_turn')     # 패배·밤 끝·타이틀 -> 게임
 
 
 def capture(draw_page):

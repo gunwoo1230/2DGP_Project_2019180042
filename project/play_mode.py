@@ -296,8 +296,11 @@ def lose(cause):
     global result_screen
     if day.phase == 'result':
         return
+    # 소리 (PREPRD 6장): 상대 소리 -> 루프 모두 멈춤, BGM 줄여 끔 -> 장 넘김(page_turn) -> 징글·결과 곡·도장 (result.py)
     if cause in LOSE_SOUNDS:
         sound.sfx(LOSE_SOUNDS[cause])
+    sound.stop_all_loops()
+    sound.bgm(None, config.BGM_LOSE_FADE)
     page_turn.start(lambda: draw_page(False))
     day.result_minutes = day.minutes()
     day.phase = 'result'

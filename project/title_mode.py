@@ -51,6 +51,7 @@ next_gust = 0.0     # 다음 바람이 시작되는 time
 gust_start = None   # 지금 부는 바람이 시작된 time (None = 바람 없음)
 SWAY_FILES = ('title_bg_flat', 'shadow_mul', 'shadow_add')
 zoom = None         # 게임 시작 확대가 시작된 뒤 흐른 시간 (None = 확대 중 아님)
+quit_at = None      # 그만하기: 이 time에 종료 (누름 소리가 들리도록 TITLE_QUIT_DELAY 뒤)
 scene_tex = None    # 확대할 때 장면을 그려 두는 화면 크기 텍스처 (한 번 만들어 계속 씀)
 
 
@@ -106,6 +107,7 @@ class Crayon:
     def click(self):
         if self.press is None:
             self.press = 0.0
+            sound.sfx('ui_click')
 
     def update(self, dt):
         step = dt / config.TITLE_HOVER_TIME
@@ -149,15 +151,16 @@ class Crayon:
 
 
 def init():
-    global time, pos, crayons, help_on, help_k, next_gust, gust_start, zoom
+    global time, pos, crayons, help_on, help_k, next_gust, gust_start, zoom, quit_at
     time = 0.0
     zoom = None
+    quit_at = None
     help_on, help_k = False, 0.0
     next_gust, gust_start = random.uniform(*config.TITLE_GUST_EVERY), None
     if pos is None:
         with open(DIR + 'crayon_pos.json', encoding='utf-8') as f:
             pos = json.load(f)
-    crayons = [Crayon('red', start_game), Crayon('orange', toggle_help), Crayon('green', game_framework.quit)]
+    crayons = [Crayon('red', start_game), Crayon('orange', toggle_help), Crayon('green', quit_later)]
     sound.stop_all_loops()
     sound.bgm('bgm_title')
 
@@ -180,6 +183,18 @@ def enter_game():
     t0 = zoom
     game_framework.change_mode(play_mode)
     page_turn.start(lambda: draw_zoomed(zoom_k(t0 + page_turn.time)), live=True)
+
+
+def quit_later():
+    global quit_at
+    if quit_at is None:
+        quit_at = time + config.TITLE_QUIT_DELAY
+
+
+def close_help():
+    # 설명 보기 중 빈 곳 클릭·ESC: 닫는 소리 + 닫기 (주황 크레파스는 click이 소리를 냄)
+    sound.sfx('ui_click')
+    toggle_help()
 
 
 def toggle_help():
@@ -205,23 +220,27 @@ def handle_events():
         elif event.type == SDL_MOUSEMOTION:
             hit = crayon_at(event.x, event.y)
             for c in crayons:
+                if c is hit and not c.hover:
+                    sound.sfx('ui_hover')      # 들어온 순간만
                 c.hover = c is hit
         elif event.type == SDL_MOUSEBUTTONDOWN:
             hit = crayon_at(event.x, event.y)
             if hit is not None:
                 hit.click()             # 설명 보기 중 주황 = 닫기 (toggle_help)
             elif help_on:
-                toggle_help()           # 설명 보기 중 빈 곳 클릭 = 닫기
+                close_help()            # 설명 보기 중 빈 곳 클릭 = 닫기
         elif event.type != SDL_KEYDOWN:
             continue
         elif event.key == SDLK_ESCAPE:
             if help_on:
-                toggle_help()
+                close_help()
             else:
                 game_framework.quit()
         elif event.key == SDLK_F1:
             show_poly = not show_poly
         elif event.key in (SDLK_RETURN, SDLK_KP_ENTER) and time >= config.TITLE_KEY_DELAY:
+            if zoom is None:
+                sound.sfx('ui_click')
             start_game()
             return
 
@@ -237,6 +256,8 @@ def update():
         image_cache.warm(config.TITLE_PRELOAD_BUDGET)     # 노는 동안 게임 그림을 조금씩 미리 읽음
     for c in crayons:
         c.update(dt)    # 누른 크레파스는 여기서 동작 (빨강 = start_game -> 확대 시작)
+    if quit_at is not None and time >= quit_at:
+        game_framework.quit()
     update_zoom(dt)
 
 

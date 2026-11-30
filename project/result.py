@@ -25,6 +25,7 @@ import font_data
 import game_framework
 import page_turn
 import parts
+import sound
 
 CAUSES = ('guard', 'janitor', 'cat', 'drunk', 'drone')   # 디버그 Y 순서
 _images = {}        # 이름: 그림 (없으면 None), 처음 쓸 때 한 번만 읽음
@@ -116,14 +117,23 @@ class ResultScreen:
         self.stamp_land = self.stamp_start + config.RESULT_STAMP_TIME
         self.key_time = self.stamp_land + config.RESULT_KEY_DELAY       # 화살표·아무 키
         self.landed = False
+        self.jingled = False    # 장 넘김이 끝나 징글을 냄
+        self.bgm_started = False
         make_stamp(day.result_minutes)
 
     def update(self):
         # 장 넘김 동안은 play_mode가 이 update를 부르지 않음 (넘김이 끝난 뒤부터 시간이 흐름)
         self.time += game_framework.frame_time
+        if not self.jingled:
+            self.jingled = True
+            sound.sfx('result_jingle')     # 장이 다 넘어감
+        if not self.bgm_started and self.time >= config.RESULT_BGM_DELAY:
+            self.bgm_started = True
+            sound.bgm('bgm_result', config.RESULT_BGM_FADE)     # 징글 뒤 작게 (BGM_GAIN)
         if not self.landed and self.time >= self.stamp_land:
             self.landed = True
             camera.shake(*config.RESULT_SHAKE)      # 도장이 닿는 순간
+            sound.sfx('stamp')
 
     def ready(self):
         # 아무 키를 받는지: 도장이 찍히고 화살표가 나온 뒤
