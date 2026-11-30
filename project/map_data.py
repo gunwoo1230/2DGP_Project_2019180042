@@ -31,17 +31,11 @@ NIGHT_MAPS = [
     },
 ]
 
-# 낮 맵 조각: 'climb' = 오르는 곳 (pipe 또는 pole)
-# 지킬 것: gap은 accel 바로 다음에만, climb은 accel과 gap 사이에 넣지 않음, 조각마다 climb 1개 이상
-EASY = [['basic', 'climb', 'basic'],
-        ['basic', 'basic', 'climb', 'basic'],
-        ['basic', 'accel', 'basic', 'climb']]
-NORMAL = [['basic', 'accel', 'gap', 'climb'],
-          ['climb', 'basic', 'accel', 'gap'],
-          ['basic', 'climb', 'accel', 'basic', 'basic']]
-HARD = [['accel', 'gap', 'accel', 'gap', 'climb'],
-        ['basic', 'accel', 'gap', 'basic', 'accel', 'gap', 'climb'],
-        ['climb', 'accel', 'gap', 'basic', 'accel', 'basic']]
+# 낮 맵 (w4_5): 건물 CLIMB_EVERY채마다 마지막 한 채는 오르는 곳(배수관·전봇대), 그 사이 세 채는 아래 묶음 중 하나 (어려움)
+# 지킬 것: gap은 accel 바로 다음에만, 묶음 끝은 accel이 아님 (accel -> 오르는 곳 -> gap이 되지 않게)
+DAY_GROUPS = [['accel', 'gap', 'basic'],
+              ['basic', 'accel', 'gap'],
+              ['accel', 'basic', 'basic']]
 
 
 def difficulty(built):
@@ -50,24 +44,18 @@ def difficulty(built):
 
 
 def make_day_map(rng):
-    # 시작 칸 + 건물 DAY_BUILDINGS칸: 건물 수에 맞는 난이도의 조각을 랜덤으로 이어 붙임 (바로 앞 조각은 피함)
-    # 타일 이름 목록과 조각 범위 목록 [(첫 타일 번호, 마지막 타일 번호)]을 돌려줌
+    # 시작 칸 + 건물 DAY_BUILDINGS채: (묶음 세 채 + 오르는 곳 한 채)를 이어 붙임 (바로 앞 묶음은 피함), 끝에서 넘치면 버림
+    # 타일 이름 목록과 테이프 조각 범위 목록 [(첫 타일 번호, 마지막 타일 번호)]을 돌려줌 (조각마다 테이프 1개, TAPE_CHUNK채씩)
     names = ['start']
-    chunks = []
     last = None
     while len(names) - 1 < config.DAY_BUILDINGS:
-        pool = (EASY, NORMAL, HARD)[difficulty(len(names) - 1)]
-        chunk = rng.choice([c for c in pool if c is not last])
-        last = chunk
-        first = len(names)
-        for name in chunk:
-            if len(names) - 1 >= config.DAY_BUILDINGS:
-                break       # 60칸이 되면 조각 나머지는 버림
-            names.append(rng.choice(config.CLIMB_TILES) if name == 'climb' else name)
-        chunks.append((first, len(names) - 1))     # 60칸 끝에서 잘린 조각은 잘린 데까지
-    return names, chunks
+        group = rng.choice([g for g in DAY_GROUPS if g is not last])
+        last = group
+        names += group[:config.CLIMB_EVERY - 1] + [rng.choice(config.CLIMB_TILES)]
+    names = names[:config.DAY_BUILDINGS + 1]
+    return names, test_chunks(names, config.TAPE_CHUNK)
 
 
 def test_chunks(names, size=3):
-    # 조각이 없는 맵(TEST_MAP)은 1번 타일부터 size칸씩 묶어 조각으로 침
+    # 1번 타일부터 size칸씩 묶어 조각으로 침 (낮 맵·TEST_MAP)
     return [(i, min(i + size - 1, len(names) - 1)) for i in range(1, len(names), size)]

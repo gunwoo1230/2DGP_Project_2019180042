@@ -27,8 +27,10 @@ INTRO_GUARD_SCREEN_X = 400              # ②가 끝날 때 경비원이 오는 
 INTRO_END_X = 620                       # 연출이 끝날 때 박스 x (첫 건물 칸 왼쪽 끝 = MAP_LEFT + TILE_W)
 INTRO_YARD_W = 1200                     # 낮 맵 첫 칸 왼쪽에 늘린 땅 (px, 도로 그림 600의 배수): 분리수거장 자리, 시작 연출에서 경비원이 달리는 곳
 DAY_BUILDINGS = 30                      # 낮 맵 건물 수 (시작 칸 빼고), 11/28 60 -> 30
-CHUNK_LEVELS = (0, 0)                   # 건물 수가 이 값보다 작으면 쉬움 / 보통 조각, 그 밖은 어려움 (w4_5: 낮 맵은 어려움만, 전에는 (10, 20))
-CLIMB_TILES = ('pipe', 'pole')          # 조각의 climb 자리에 들어갈 타일 (같은 확률로 고름)
+CHUNK_LEVELS = (0, 0)                   # 건물 수가 이 값보다 작으면 쉬움 / 보통, 그 밖은 어려움 (방해 요소 확률, w4_5: 낮은 어려움만, 전에는 (10, 20))
+CLIMB_TILES = ('pipe', 'pole')          # 오르는 곳 타일 (같은 확률로 고름)
+CLIMB_EVERY = 4                         # 낮 맵: 건물 이만큼마다 마지막 한 채는 오르는 곳 (w4_5, 4·8·12…번째)
+TAPE_CHUNK = 6                          # 낮 맵: 건물 이만큼마다 테이프 1개 (전에 맵 조각 평균 길이와 비슷하게)
 FIXED_SEED = None                       # 숫자를 넣으면 항상 그 시드로 맵을 만듦 (시험용)
 MINUTES_PER_TILE = 20                   # 건물 1칸 = 20분 (30채 x 20 = 낮 600분)
 NIGHT_MAP_INDEX = 0                     # 밤 맵 번호 (map_data.NIGHT_MAPS, 지금은 1개)
