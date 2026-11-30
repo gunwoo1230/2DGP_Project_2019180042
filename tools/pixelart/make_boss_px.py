@@ -1,6 +1,7 @@
 # PixelLab 환경미화원 결과(planning/pixellab/results/janitor/final/)를 보스 게임 시트로 합침
 # -> resource/parts/boss.png + boss.json (원본 1칸 = 1px -> NEAREST 2배, 게임 도트 1칸 = 화면 2px)
 # 저장소 루트에서: python tools/pixelart/make_boss_px.py [--debug 미리보기.png]
+#   만든 뒤 planning/pixel_src/parts/로 옮기고 python tools/pixelart/seat_fix.py (누움 장 엉덩이를 바닥에)
 # 규칙: planning/pixellab/integration.md
 #   - 원본 시트는 칸 128이지만 빈 칸이 섞여 있고 빗자루가 옆 칸으로 넘어가기도 함
 #     -> 칸 번호가 아니라 그림 덩어리(이어진 픽셀 묶음)로 자름: 큰 덩어리 = 몸 1장, 작은 덩어리(쓰레받기·모자)는 가장 가까운 몸에 묶음

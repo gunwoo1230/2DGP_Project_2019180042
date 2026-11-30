@@ -1,6 +1,7 @@
 # PixelLab 경비원 결과(planning/pixellab/results/guard/)를 게임 시트로 합침
 # -> resource/parts/guard.png + guard.json의 'guard' (원본 1칸 = 1px -> NEAREST 2배, 게임 도트 1칸 = 화면 2px)
 # 저장소 루트에서: python tools/pixelart/make_guard_px.py
+#   만든 뒤 planning/pixel_src/parts/로 옮기고 python tools/pixelart/seat_fix.py (주저앉은 장 엉덩이를 바닥에)
 # make_boss_px.py와 같은 방식 (그림 덩어리로 자르고 몸 가운데 x를 맞춤), 다른 점:
 #   - 발 높이는 장마다 맞추지 않고 한 시트의 땅(가장 낮은 발) 하나에 맞춤 -> 달리기 중 뜬 장은 뜬 채로
 #   - 오른쪽을 보는 그림 그대로 (face = right)
