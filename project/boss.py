@@ -17,6 +17,8 @@ import config
 import game_framework
 import game_world
 import parts
+import sound
+from box import floor_of
 from fx_sheet import FxPlayer
 from hud import draw_above_head
 
@@ -167,6 +169,10 @@ class Boss:
         self.invincible = max(self.invincible - dt, 0)
         self.stagger = max(self.stagger - dt, 0)
         getattr(self, 'do_' + (self.state if self.state not in PATTERNS else 'pattern'))(dt)
+        if self.state == 'dustpan' and self.step == 'active':
+            # 끌어당기는 동안 반복 (보스와의 거리, 박스가 도로가 아니면 줄임), 끝나면 update가 멈춤
+            sound.loop(self, 'boss_dustpan',
+                       sound.distance_volume(self.x - self.box.x, floor_of(self.box.y) == 0))
 
     def set_state(self, state):
         self.state = state
@@ -186,6 +192,7 @@ class Boss:
             self.phase2_ready = False
             self.set_state('angry')
             self.invincible = config.BOSS_ANGRY_TIME
+            sound.sfx('boss_angry')
             # 머리의 화남 표시·김·스트레스 선 (반복이라 화남이 끝나면 지움)
             self.angry_fx = spawn_fx('boss-angry', self.x, config.ROAD_Y + config.BOSS_ANGRY_FX_DY, flip=self.face < 0)
         elif self.time >= self.p('BOSS_IDLE_TIME'):
@@ -295,6 +302,7 @@ class Boss:
             self.zones.append(zone)
             game_world.add_object(zone, game_world.LAYER_ITEM)
             game_world.add_collision_pair('box:attack', None, zone)
+        sound.sfx('boss_sweep')
         spawn_fx('sweep-dust', self.x, config.ROAD_Y, flip=self.face < 0)     # 'ㄱ'자 판정을 덮는 바람 (custom melee/boss-sweep)
 
     def sweep_active_end(self):
@@ -366,6 +374,9 @@ class Boss:
             game_world.add_object(zone, game_world.LAYER_ITEM)
             game_world.add_collision_pair('box:attack', None, zone)
         camera.shake(*config.SLAM_BOSS_SHAKE)
+        # 찍는 순간 바람이 판정을 덮음 (굴러가는 충격파 없음) -> 내려찍기 + 충격파 소리를 같이
+        sound.sfx('boss_slam')
+        sound.sfx('boss_wave')
         # 효과도 판정 모양 그대로: 찍은 자리 먼지 기둥, 양쪽 바닥 바람, 무대 양끝 솟구침 (custom impacts/boss-*)
         spawn_fx('slam-impact', x, config.ROAD_Y)
         spawn_fx('slam-gust', x, config.ROAD_Y)
@@ -390,6 +401,7 @@ class Boss:
         if self.hp <= 0:
             self.die()
             return
+        sound.sfx('boss_hurt')
         if self.hp <= config.BOSS_PHASE2_HP and self.phase == 1 and self.state != 'angry':
             self.phase2_ready = True
         if self.state == 'idle' or self.step == 'recover':
@@ -402,6 +414,8 @@ class Boss:
         self.clear_attacks()
         self.set_state('down')
         spawn_fx('boss-down', self.x, config.ROAD_Y)
+        sound.sfx('boss_down')
+        sound.bgm(None)     # 보스 곡을 줄여 끔 (밤에 밤 곡)
 
     def drop_zone(self):
         for zone in self.zones:
@@ -632,6 +646,7 @@ class WinText:
         self.image = load_image('resource/ui_plus4h.png')
         self.box = box
         self.time = 0.0
+        sound.sfx('plus_time')
 
     def update(self):
         self.time += game_framework.frame_time
