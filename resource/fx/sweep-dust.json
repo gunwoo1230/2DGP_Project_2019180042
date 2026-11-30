@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 272,
-    "h": 236
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "boss-sweep 1",
    "frame": {
-    "x": 272,
+    "x": 544,
     "y": 0,
-    "w": 272,
-    "h": 236
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -47,10 +47,10 @@
   {
    "filename": "boss-sweep 2",
    "frame": {
-    "x": 544,
+    "x": 1088,
     "y": 0,
-    "w": 272,
-    "h": 236
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -69,10 +69,10 @@
   {
    "filename": "boss-sweep 3",
    "frame": {
-    "x": 816,
+    "x": 1632,
     "y": 0,
-    "w": 272,
-    "h": 236
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -91,10 +91,10 @@
   {
    "filename": "boss-sweep 4",
    "frame": {
-    "x": 1088,
+    "x": 2176,
     "y": 0,
-    "w": 272,
-    "h": 236
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -114,9 +114,9 @@
    "filename": "boss-sweep 5",
    "frame": {
     "x": 0,
-    "y": 236,
-    "w": 272,
-    "h": 236
+    "y": 472,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -135,10 +135,10 @@
   {
    "filename": "boss-sweep 6",
    "frame": {
-    "x": 272,
-    "y": 236,
-    "w": 272,
-    "h": 236
+    "x": 544,
+    "y": 472,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -157,10 +157,10 @@
   {
    "filename": "boss-sweep 7",
    "frame": {
-    "x": 544,
-    "y": 236,
-    "w": 272,
-    "h": 236
+    "x": 1088,
+    "y": 472,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -179,10 +179,10 @@
   {
    "filename": "boss-sweep 8",
    "frame": {
-    "x": 816,
-    "y": 236,
-    "w": 272,
-    "h": 236
+    "x": 1632,
+    "y": 472,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -201,10 +201,10 @@
   {
    "filename": "boss-sweep 9",
    "frame": {
-    "x": 1088,
-    "y": 236,
-    "w": 272,
-    "h": 236
+    "x": 2176,
+    "y": 472,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -224,9 +224,9 @@
    "filename": "boss-sweep 10",
    "frame": {
     "x": 0,
-    "y": 472,
-    "w": 272,
-    "h": 236
+    "y": 944,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "boss-sweep 11",
    "frame": {
-    "x": 272,
-    "y": 472,
-    "w": 272,
-    "h": 236
+    "x": 544,
+    "y": 944,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -267,10 +267,10 @@
   {
    "filename": "boss-sweep 12",
    "frame": {
-    "x": 544,
-    "y": 472,
-    "w": 272,
-    "h": 236
+    "x": 1088,
+    "y": 944,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "boss-sweep 13",
    "frame": {
-    "x": 816,
-    "y": 472,
-    "w": 272,
-    "h": 236
+    "x": 1632,
+    "y": 944,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -311,10 +311,10 @@
   {
    "filename": "boss-sweep 14",
    "frame": {
-    "x": 1088,
-    "y": 472,
-    "w": 272,
-    "h": 236
+    "x": 2176,
+    "y": 944,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -334,9 +334,9 @@
    "filename": "boss-sweep 15",
    "frame": {
     "x": 0,
-    "y": 708,
-    "w": 272,
-    "h": 236
+    "y": 1416,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -355,10 +355,10 @@
   {
    "filename": "boss-sweep 16",
    "frame": {
-    "x": 272,
-    "y": 708,
-    "w": 272,
-    "h": 236
+    "x": 544,
+    "y": 1416,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -377,10 +377,10 @@
   {
    "filename": "boss-sweep 17",
    "frame": {
-    "x": 544,
-    "y": 708,
-    "w": 272,
-    "h": 236
+    "x": 1088,
+    "y": 1416,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -399,10 +399,10 @@
   {
    "filename": "boss-sweep 18",
    "frame": {
-    "x": 816,
-    "y": 708,
-    "w": 272,
-    "h": 236
+    "x": 1632,
+    "y": 1416,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -421,10 +421,10 @@
   {
    "filename": "boss-sweep 19",
    "frame": {
-    "x": 1088,
-    "y": 708,
-    "w": 272,
-    "h": 236
+    "x": 2176,
+    "y": 1416,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -444,9 +444,9 @@
    "filename": "boss-sweep 20",
    "frame": {
     "x": 0,
-    "y": 944,
-    "w": 272,
-    "h": 236
+    "y": 1888,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -465,10 +465,10 @@
   {
    "filename": "boss-sweep 21",
    "frame": {
-    "x": 272,
-    "y": 944,
-    "w": 272,
-    "h": 236
+    "x": 544,
+    "y": 1888,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -487,10 +487,10 @@
   {
    "filename": "boss-sweep 22",
    "frame": {
-    "x": 544,
-    "y": 944,
-    "w": 272,
-    "h": 236
+    "x": 1088,
+    "y": 1888,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -509,10 +509,10 @@
   {
    "filename": "boss-sweep 23",
    "frame": {
-    "x": 816,
-    "y": 944,
-    "w": 272,
-    "h": 236
+    "x": 1632,
+    "y": 1888,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -531,10 +531,10 @@
   {
    "filename": "boss-sweep 24",
    "frame": {
-    "x": 1088,
-    "y": 944,
-    "w": 272,
-    "h": 236
+    "x": 2176,
+    "y": 1888,
+    "w": 544,
+    "h": 472
    },
    "rotated": false,
    "trimmed": false,
@@ -557,8 +557,8 @@
   "image": "sweep-dust.png",
   "format": "RGBA8888",
   "size": {
-   "w": 1360,
-   "h": 1180
+   "w": 2720,
+   "h": 2360
   },
   "scale": "1",
   "frameTags": [
@@ -594,7 +594,8 @@
      "#d9c9ac",
      0.5
     ]
-   }
+   },
+   "res": 2
   }
  }
 }

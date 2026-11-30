@@ -194,6 +194,42 @@ def crayonize(img, cell=None, tile=False, seed=1, scale=1, dot=2, wobble=1.0, ga
     return pre.resize(out_size, Image.BOX).convert('RGBA')
 
 
+def crayonize_soft(img, scale=2, seed=1, angle=32, grain_size=1.5, gap=0.35, wobble=0.4, blur_px=0.4, halo=0.18):
+    # 이펙트용: 반투명(빛·흐려지는 먼지)을 그대로 살리고 크레용 결만 입힘
+    #   crayonize는 알파를 반으로 잘라 반투명 부분이 사라지므로 이펙트에는 이것을 씀
+    #   1. scale배로 키우고 도트 계단을 살짝 흐림 (출력 px 기준 blur_px)
+    #   2. 가장자리를 부드러운 노이즈로 밀어 손으로 칠한 듯 구불구불
+    #   3. 결을 따라 알파가 군데군데 빠짐 (gap: 빠지는 세기), 색도 결 따라 조금 진하고 옅음
+    #   halo: 이 알파 아래의 옅은 빛 번짐은 지움 (도트 이펙트의 디지털 느낌), 그 위는 다시 0 ~ 1로 늘림
+    rng = np.random.default_rng(seed)
+    src = np.asarray(img.convert('RGBA')).astype(np.float32)
+    h, w = src.shape[:2]
+    H, W = h * scale, w * scale
+    big = np.repeat(np.repeat(src, scale, 0), scale, 1)
+    a = np.clip((big[..., 3] / 255 - halo) / (1 - halo), 0, 1)
+    rgb = big[..., :3] * a[..., None]                   # 알파를 곱해 흐려야 테두리 색이 검게 번지지 않음
+    if blur_px > 0:
+        a = blur(a, blur_px * scale / 2, False)
+        rgb = blur(rgb, blur_px * scale / 2, False)
+        a_gain = 1.4                                    # 흐리며 옅어진 가는 선을 다시 진하게
+    else:
+        a_gain = 1.0
+    rgb = rgb / np.maximum(a, 1e-4)[..., None]
+    a = np.clip(a * a_gain, 0, 1)
+    amp = wobble * scale
+    dy = (value_noise(H, W, 9 * scale, rng) - 0.5) * 2 * amp
+    dx = (value_noise(H, W, 9 * scale, rng) - 0.5) * 2 * amp
+    yy = np.clip(np.round(np.arange(H)[:, None] + dy).astype(int), 0, H - 1)
+    xx = np.clip(np.round(np.arange(W)[None, :] + dx).astype(int), 0, W - 1)
+    a, rgb = a[yy, xx], rgb[yy, xx]
+    g = grain(H, W, rng, angle, grain_size)
+    keep = np.clip(1 - gap * np.clip(0.5 - 0.5 * g, 0, 1), 0, 1)
+    a = a * keep
+    rgb = np.clip(rgb * (1 + 0.06 * g[..., None]), 0, 255)
+    out = np.dstack([rgb, np.clip(a, 0, 1) * 255]).round().astype(np.uint8)
+    return Image.fromarray(out, 'RGBA')
+
+
 def main():
     ap = argparse.ArgumentParser(description='도트 그림을 크레용 느낌으로')
     ap.add_argument('inputs', nargs='+')

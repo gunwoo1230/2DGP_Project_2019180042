@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 80,
-    "h": 80
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "boss-rage 1",
    "frame": {
-    "x": 80,
+    "x": 160,
     "y": 0,
-    "w": 80,
-    "h": 80
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -47,10 +47,10 @@
   {
    "filename": "boss-rage 2",
    "frame": {
-    "x": 160,
+    "x": 320,
     "y": 0,
-    "w": 80,
-    "h": 80
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -69,10 +69,10 @@
   {
    "filename": "boss-rage 3",
    "frame": {
-    "x": 240,
+    "x": 480,
     "y": 0,
-    "w": 80,
-    "h": 80
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -91,10 +91,10 @@
   {
    "filename": "boss-rage 4",
    "frame": {
-    "x": 320,
+    "x": 640,
     "y": 0,
-    "w": 80,
-    "h": 80
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -113,10 +113,10 @@
   {
    "filename": "boss-rage 5",
    "frame": {
-    "x": 400,
+    "x": 800,
     "y": 0,
-    "w": 80,
-    "h": 80
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -136,9 +136,9 @@
    "filename": "boss-rage 6",
    "frame": {
     "x": 0,
-    "y": 80,
-    "w": 80,
-    "h": 80
+    "y": 160,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -157,10 +157,10 @@
   {
    "filename": "boss-rage 7",
    "frame": {
-    "x": 80,
-    "y": 80,
-    "w": 80,
-    "h": 80
+    "x": 160,
+    "y": 160,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -179,10 +179,10 @@
   {
    "filename": "boss-rage 8",
    "frame": {
-    "x": 160,
-    "y": 80,
-    "w": 80,
-    "h": 80
+    "x": 320,
+    "y": 160,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -201,10 +201,10 @@
   {
    "filename": "boss-rage 9",
    "frame": {
-    "x": 240,
-    "y": 80,
-    "w": 80,
-    "h": 80
+    "x": 480,
+    "y": 160,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -223,10 +223,10 @@
   {
    "filename": "boss-rage 10",
    "frame": {
-    "x": 320,
-    "y": 80,
-    "w": 80,
-    "h": 80
+    "x": 640,
+    "y": 160,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "boss-rage 11",
    "frame": {
-    "x": 400,
-    "y": 80,
-    "w": 80,
-    "h": 80
+    "x": 800,
+    "y": 160,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -268,9 +268,9 @@
    "filename": "boss-rage 12",
    "frame": {
     "x": 0,
-    "y": 160,
-    "w": 80,
-    "h": 80
+    "y": 320,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "boss-rage 13",
    "frame": {
-    "x": 80,
-    "y": 160,
-    "w": 80,
-    "h": 80
+    "x": 160,
+    "y": 320,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -311,10 +311,10 @@
   {
    "filename": "boss-rage 14",
    "frame": {
-    "x": 160,
-    "y": 160,
-    "w": 80,
-    "h": 80
+    "x": 320,
+    "y": 320,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -333,10 +333,10 @@
   {
    "filename": "boss-rage 15",
    "frame": {
-    "x": 240,
-    "y": 160,
-    "w": 80,
-    "h": 80
+    "x": 480,
+    "y": 320,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -355,10 +355,10 @@
   {
    "filename": "boss-rage 16",
    "frame": {
-    "x": 320,
-    "y": 160,
-    "w": 80,
-    "h": 80
+    "x": 640,
+    "y": 320,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -377,10 +377,10 @@
   {
    "filename": "boss-rage 17",
    "frame": {
-    "x": 400,
-    "y": 160,
-    "w": 80,
-    "h": 80
+    "x": 800,
+    "y": 320,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -400,9 +400,9 @@
    "filename": "boss-rage 18",
    "frame": {
     "x": 0,
-    "y": 240,
-    "w": 80,
-    "h": 80
+    "y": 480,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -421,10 +421,10 @@
   {
    "filename": "boss-rage 19",
    "frame": {
-    "x": 80,
-    "y": 240,
-    "w": 80,
-    "h": 80
+    "x": 160,
+    "y": 480,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -443,10 +443,10 @@
   {
    "filename": "boss-rage 20",
    "frame": {
-    "x": 160,
-    "y": 240,
-    "w": 80,
-    "h": 80
+    "x": 320,
+    "y": 480,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -465,10 +465,10 @@
   {
    "filename": "boss-rage 21",
    "frame": {
-    "x": 240,
-    "y": 240,
-    "w": 80,
-    "h": 80
+    "x": 480,
+    "y": 480,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -487,10 +487,10 @@
   {
    "filename": "boss-rage 22",
    "frame": {
-    "x": 320,
-    "y": 240,
-    "w": 80,
-    "h": 80
+    "x": 640,
+    "y": 480,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -509,10 +509,10 @@
   {
    "filename": "boss-rage 23",
    "frame": {
-    "x": 400,
-    "y": 240,
-    "w": 80,
-    "h": 80
+    "x": 800,
+    "y": 480,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -532,9 +532,9 @@
    "filename": "boss-rage 24",
    "frame": {
     "x": 0,
-    "y": 320,
-    "w": 80,
-    "h": 80
+    "y": 640,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -553,10 +553,10 @@
   {
    "filename": "boss-rage 25",
    "frame": {
-    "x": 80,
-    "y": 320,
-    "w": 80,
-    "h": 80
+    "x": 160,
+    "y": 640,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -575,10 +575,10 @@
   {
    "filename": "boss-rage 26",
    "frame": {
-    "x": 160,
-    "y": 320,
-    "w": 80,
-    "h": 80
+    "x": 320,
+    "y": 640,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -597,10 +597,10 @@
   {
    "filename": "boss-rage 27",
    "frame": {
-    "x": 240,
-    "y": 320,
-    "w": 80,
-    "h": 80
+    "x": 480,
+    "y": 640,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -619,10 +619,10 @@
   {
    "filename": "boss-rage 28",
    "frame": {
-    "x": 320,
-    "y": 320,
-    "w": 80,
-    "h": 80
+    "x": 640,
+    "y": 640,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -641,10 +641,10 @@
   {
    "filename": "boss-rage 29",
    "frame": {
-    "x": 400,
-    "y": 320,
-    "w": 80,
-    "h": 80
+    "x": 800,
+    "y": 640,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -664,9 +664,9 @@
    "filename": "boss-rage 30",
    "frame": {
     "x": 0,
-    "y": 400,
-    "w": 80,
-    "h": 80
+    "y": 800,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -685,10 +685,10 @@
   {
    "filename": "boss-rage 31",
    "frame": {
-    "x": 80,
-    "y": 400,
-    "w": 80,
-    "h": 80
+    "x": 160,
+    "y": 800,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -707,10 +707,10 @@
   {
    "filename": "boss-rage 32",
    "frame": {
-    "x": 160,
-    "y": 400,
-    "w": 80,
-    "h": 80
+    "x": 320,
+    "y": 800,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -729,10 +729,10 @@
   {
    "filename": "boss-rage 33",
    "frame": {
-    "x": 240,
-    "y": 400,
-    "w": 80,
-    "h": 80
+    "x": 480,
+    "y": 800,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -751,10 +751,10 @@
   {
    "filename": "boss-rage 34",
    "frame": {
-    "x": 320,
-    "y": 400,
-    "w": 80,
-    "h": 80
+    "x": 640,
+    "y": 800,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -773,10 +773,10 @@
   {
    "filename": "boss-rage 35",
    "frame": {
-    "x": 400,
-    "y": 400,
-    "w": 80,
-    "h": 80
+    "x": 800,
+    "y": 800,
+    "w": 160,
+    "h": 160
    },
    "rotated": false,
    "trimmed": false,
@@ -799,8 +799,8 @@
   "image": "boss-angry.png",
   "format": "RGBA8888",
   "size": {
-   "w": 480,
-   "h": 480
+   "w": 960,
+   "h": 960
   },
   "scale": "1",
   "frameTags": [
@@ -835,7 +835,8 @@
     "fps": null,
     "shrink": 1,
     "no_actor": true
-   }
+   },
+   "res": 2
   }
  }
 }

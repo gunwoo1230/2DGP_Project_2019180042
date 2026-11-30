@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 56,
-    "h": 54
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "collect-burst 1",
    "frame": {
-    "x": 56,
+    "x": 112,
     "y": 0,
-    "w": 56,
-    "h": 54
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -47,10 +47,10 @@
   {
    "filename": "collect-burst 2",
    "frame": {
-    "x": 112,
+    "x": 224,
     "y": 0,
-    "w": 56,
-    "h": 54
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -69,10 +69,10 @@
   {
    "filename": "collect-burst 3",
    "frame": {
-    "x": 168,
+    "x": 336,
     "y": 0,
-    "w": 56,
-    "h": 54
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -91,10 +91,10 @@
   {
    "filename": "collect-burst 4",
    "frame": {
-    "x": 224,
+    "x": 448,
     "y": 0,
-    "w": 56,
-    "h": 54
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -113,10 +113,10 @@
   {
    "filename": "collect-burst 5",
    "frame": {
-    "x": 280,
+    "x": 560,
     "y": 0,
-    "w": 56,
-    "h": 54
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -135,10 +135,10 @@
   {
    "filename": "collect-burst 6",
    "frame": {
-    "x": 336,
+    "x": 672,
     "y": 0,
-    "w": 56,
-    "h": 54
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -158,9 +158,9 @@
    "filename": "collect-burst 7",
    "frame": {
     "x": 0,
-    "y": 54,
-    "w": 56,
-    "h": 54
+    "y": 108,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -179,10 +179,10 @@
   {
    "filename": "collect-burst 8",
    "frame": {
-    "x": 56,
-    "y": 54,
-    "w": 56,
-    "h": 54
+    "x": 112,
+    "y": 108,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -201,10 +201,10 @@
   {
    "filename": "collect-burst 9",
    "frame": {
-    "x": 112,
-    "y": 54,
-    "w": 56,
-    "h": 54
+    "x": 224,
+    "y": 108,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -223,10 +223,10 @@
   {
    "filename": "collect-burst 10",
    "frame": {
-    "x": 168,
-    "y": 54,
-    "w": 56,
-    "h": 54
+    "x": 336,
+    "y": 108,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "collect-burst 11",
    "frame": {
-    "x": 224,
-    "y": 54,
-    "w": 56,
-    "h": 54
+    "x": 448,
+    "y": 108,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -267,10 +267,10 @@
   {
    "filename": "collect-burst 12",
    "frame": {
-    "x": 280,
-    "y": 54,
-    "w": 56,
-    "h": 54
+    "x": 560,
+    "y": 108,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "collect-burst 13",
    "frame": {
-    "x": 336,
-    "y": 54,
-    "w": 56,
-    "h": 54
+    "x": 672,
+    "y": 108,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -312,9 +312,9 @@
    "filename": "collect-burst 14",
    "frame": {
     "x": 0,
-    "y": 108,
-    "w": 56,
-    "h": 54
+    "y": 216,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -333,10 +333,10 @@
   {
    "filename": "collect-burst 15",
    "frame": {
-    "x": 56,
-    "y": 108,
-    "w": 56,
-    "h": 54
+    "x": 112,
+    "y": 216,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -355,10 +355,10 @@
   {
    "filename": "collect-burst 16",
    "frame": {
-    "x": 112,
-    "y": 108,
-    "w": 56,
-    "h": 54
+    "x": 224,
+    "y": 216,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -377,10 +377,10 @@
   {
    "filename": "collect-burst 17",
    "frame": {
-    "x": 168,
-    "y": 108,
-    "w": 56,
-    "h": 54
+    "x": 336,
+    "y": 216,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -399,10 +399,10 @@
   {
    "filename": "collect-burst 18",
    "frame": {
-    "x": 224,
-    "y": 108,
-    "w": 56,
-    "h": 54
+    "x": 448,
+    "y": 216,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -421,10 +421,10 @@
   {
    "filename": "collect-burst 19",
    "frame": {
-    "x": 280,
-    "y": 108,
-    "w": 56,
-    "h": 54
+    "x": 560,
+    "y": 216,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -443,10 +443,10 @@
   {
    "filename": "collect-burst 20",
    "frame": {
-    "x": 336,
-    "y": 108,
-    "w": 56,
-    "h": 54
+    "x": 672,
+    "y": 216,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -466,9 +466,9 @@
    "filename": "collect-burst 21",
    "frame": {
     "x": 0,
-    "y": 162,
-    "w": 56,
-    "h": 54
+    "y": 324,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -487,10 +487,10 @@
   {
    "filename": "collect-burst 22",
    "frame": {
-    "x": 56,
-    "y": 162,
-    "w": 56,
-    "h": 54
+    "x": 112,
+    "y": 324,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -509,10 +509,10 @@
   {
    "filename": "collect-burst 23",
    "frame": {
-    "x": 112,
-    "y": 162,
-    "w": 56,
-    "h": 54
+    "x": 224,
+    "y": 324,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -531,10 +531,10 @@
   {
    "filename": "collect-burst 24",
    "frame": {
-    "x": 168,
-    "y": 162,
-    "w": 56,
-    "h": 54
+    "x": 336,
+    "y": 324,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -553,10 +553,10 @@
   {
    "filename": "collect-burst 25",
    "frame": {
-    "x": 224,
-    "y": 162,
-    "w": 56,
-    "h": 54
+    "x": 448,
+    "y": 324,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -575,10 +575,10 @@
   {
    "filename": "collect-burst 26",
    "frame": {
-    "x": 280,
-    "y": 162,
-    "w": 56,
-    "h": 54
+    "x": 560,
+    "y": 324,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -597,10 +597,10 @@
   {
    "filename": "collect-burst 27",
    "frame": {
-    "x": 336,
-    "y": 162,
-    "w": 56,
-    "h": 54
+    "x": 672,
+    "y": 324,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -620,9 +620,9 @@
    "filename": "collect-burst 28",
    "frame": {
     "x": 0,
-    "y": 216,
-    "w": 56,
-    "h": 54
+    "y": 432,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -641,10 +641,10 @@
   {
    "filename": "collect-burst 29",
    "frame": {
-    "x": 56,
-    "y": 216,
-    "w": 56,
-    "h": 54
+    "x": 112,
+    "y": 432,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -663,10 +663,10 @@
   {
    "filename": "collect-burst 30",
    "frame": {
-    "x": 112,
-    "y": 216,
-    "w": 56,
-    "h": 54
+    "x": 224,
+    "y": 432,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -685,10 +685,10 @@
   {
    "filename": "collect-burst 31",
    "frame": {
-    "x": 168,
-    "y": 216,
-    "w": 56,
-    "h": 54
+    "x": 336,
+    "y": 432,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -707,10 +707,10 @@
   {
    "filename": "collect-burst 32",
    "frame": {
-    "x": 224,
-    "y": 216,
-    "w": 56,
-    "h": 54
+    "x": 448,
+    "y": 432,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -729,10 +729,10 @@
   {
    "filename": "collect-burst 33",
    "frame": {
-    "x": 280,
-    "y": 216,
-    "w": 56,
-    "h": 54
+    "x": 560,
+    "y": 432,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -751,10 +751,10 @@
   {
    "filename": "collect-burst 34",
    "frame": {
-    "x": 336,
-    "y": 216,
-    "w": 56,
-    "h": 54
+    "x": 672,
+    "y": 432,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -774,9 +774,9 @@
    "filename": "collect-burst 35",
    "frame": {
     "x": 0,
-    "y": 270,
-    "w": 56,
-    "h": 54
+    "y": 540,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -795,10 +795,10 @@
   {
    "filename": "collect-burst 36",
    "frame": {
-    "x": 56,
-    "y": 270,
-    "w": 56,
-    "h": 54
+    "x": 112,
+    "y": 540,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -817,10 +817,10 @@
   {
    "filename": "collect-burst 37",
    "frame": {
-    "x": 112,
-    "y": 270,
-    "w": 56,
-    "h": 54
+    "x": 224,
+    "y": 540,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -839,10 +839,10 @@
   {
    "filename": "collect-burst 38",
    "frame": {
-    "x": 168,
-    "y": 270,
-    "w": 56,
-    "h": 54
+    "x": 336,
+    "y": 540,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -861,10 +861,10 @@
   {
    "filename": "collect-burst 39",
    "frame": {
-    "x": 224,
-    "y": 270,
-    "w": 56,
-    "h": 54
+    "x": 448,
+    "y": 540,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -883,10 +883,10 @@
   {
    "filename": "collect-burst 40",
    "frame": {
-    "x": 280,
-    "y": 270,
-    "w": 56,
-    "h": 54
+    "x": 560,
+    "y": 540,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -905,10 +905,10 @@
   {
    "filename": "collect-burst 41",
    "frame": {
-    "x": 336,
-    "y": 270,
-    "w": 56,
-    "h": 54
+    "x": 672,
+    "y": 540,
+    "w": 112,
+    "h": 108
    },
    "rotated": false,
    "trimmed": false,
@@ -931,8 +931,8 @@
   "image": "tape-sparkle.png",
   "format": "RGBA8888",
   "size": {
-   "w": 392,
-   "h": 324
+   "w": 784,
+   "h": 648
   },
   "scale": "1",
   "frameTags": [
@@ -976,7 +976,8 @@
     "seed": null,
     "fps": null,
     "shrink": 2
-   }
+   },
+   "res": 2
   }
  }
 }

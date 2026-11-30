@@ -21,7 +21,8 @@ class FxSheet:
         px = data['meta']['pixelfx']
         self.fps = px['fps']
         self.loop = px['loop']
-        self.w, self.h = px['frameSize']
+        self.w, self.h = px['frameSize']     # 그리는 크기 기준 (칸 크기 = 이 크기 × res)
+        self.res = px.get('res', 1)         # 크레용 시트는 2배 해상도 (tools/crayon/build.py)
         self.pivot = px['pivot']    # 칸 왼쪽 위에서 잰 이펙트 원점 (보통 발밑)
         sheet_h = data['meta']['size']['h']
         # pico2d clip_draw는 왼쪽 아래 기준이라 bottom으로 바꿔 둠
@@ -72,10 +73,11 @@ class FxPlayer:
         dx = (s.w / 2 - s.pivot[0]) * self.scale * (-1 if self.flip else 1)
         dy = (s.pivot[1] - s.h / 2) * self.scale
         w, h = s.w * self.scale, s.h * self.scale
+        cw, ch = s.w * s.res, s.h * s.res
         if self.flip:
-            s.image.clip_composite_draw(left, bottom, s.w, s.h, 0, 'h', x + dx, self.y + dy, w, h)
+            s.image.clip_composite_draw(left, bottom, cw, ch, 0, 'h', x + dx, self.y + dy, w, h)
         else:
-            s.image.clip_draw(left, bottom, s.w, s.h, x + dx, self.y + dy, w, h)
+            s.image.clip_draw(left, bottom, cw, ch, x + dx, self.y + dy, w, h)
 
     def get_bb(self):
         pass

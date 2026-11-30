@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 196,
-    "h": 146
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "boss-gust-wall 1",
    "frame": {
-    "x": 196,
+    "x": 392,
     "y": 0,
-    "w": 196,
-    "h": 146
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -47,10 +47,10 @@
   {
    "filename": "boss-gust-wall 2",
    "frame": {
-    "x": 392,
+    "x": 784,
     "y": 0,
-    "w": 196,
-    "h": 146
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -69,10 +69,10 @@
   {
    "filename": "boss-gust-wall 3",
    "frame": {
-    "x": 588,
+    "x": 1176,
     "y": 0,
-    "w": 196,
-    "h": 146
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -91,10 +91,10 @@
   {
    "filename": "boss-gust-wall 4",
    "frame": {
-    "x": 784,
+    "x": 1568,
     "y": 0,
-    "w": 196,
-    "h": 146
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -114,9 +114,9 @@
    "filename": "boss-gust-wall 5",
    "frame": {
     "x": 0,
-    "y": 146,
-    "w": 196,
-    "h": 146
+    "y": 292,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -135,10 +135,10 @@
   {
    "filename": "boss-gust-wall 6",
    "frame": {
-    "x": 196,
-    "y": 146,
-    "w": 196,
-    "h": 146
+    "x": 392,
+    "y": 292,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -157,10 +157,10 @@
   {
    "filename": "boss-gust-wall 7",
    "frame": {
-    "x": 392,
-    "y": 146,
-    "w": 196,
-    "h": 146
+    "x": 784,
+    "y": 292,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -179,10 +179,10 @@
   {
    "filename": "boss-gust-wall 8",
    "frame": {
-    "x": 588,
-    "y": 146,
-    "w": 196,
-    "h": 146
+    "x": 1176,
+    "y": 292,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -201,10 +201,10 @@
   {
    "filename": "boss-gust-wall 9",
    "frame": {
-    "x": 784,
-    "y": 146,
-    "w": 196,
-    "h": 146
+    "x": 1568,
+    "y": 292,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -224,9 +224,9 @@
    "filename": "boss-gust-wall 10",
    "frame": {
     "x": 0,
-    "y": 292,
-    "w": 196,
-    "h": 146
+    "y": 584,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "boss-gust-wall 11",
    "frame": {
-    "x": 196,
-    "y": 292,
-    "w": 196,
-    "h": 146
+    "x": 392,
+    "y": 584,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -267,10 +267,10 @@
   {
    "filename": "boss-gust-wall 12",
    "frame": {
-    "x": 392,
-    "y": 292,
-    "w": 196,
-    "h": 146
+    "x": 784,
+    "y": 584,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "boss-gust-wall 13",
    "frame": {
-    "x": 588,
-    "y": 292,
-    "w": 196,
-    "h": 146
+    "x": 1176,
+    "y": 584,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -311,10 +311,10 @@
   {
    "filename": "boss-gust-wall 14",
    "frame": {
-    "x": 784,
-    "y": 292,
-    "w": 196,
-    "h": 146
+    "x": 1568,
+    "y": 584,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -334,9 +334,9 @@
    "filename": "boss-gust-wall 15",
    "frame": {
     "x": 0,
-    "y": 438,
-    "w": 196,
-    "h": 146
+    "y": 876,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -355,10 +355,10 @@
   {
    "filename": "boss-gust-wall 16",
    "frame": {
-    "x": 196,
-    "y": 438,
-    "w": 196,
-    "h": 146
+    "x": 392,
+    "y": 876,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -377,10 +377,10 @@
   {
    "filename": "boss-gust-wall 17",
    "frame": {
-    "x": 392,
-    "y": 438,
-    "w": 196,
-    "h": 146
+    "x": 784,
+    "y": 876,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -399,10 +399,10 @@
   {
    "filename": "boss-gust-wall 18",
    "frame": {
-    "x": 588,
-    "y": 438,
-    "w": 196,
-    "h": 146
+    "x": 1176,
+    "y": 876,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -421,10 +421,10 @@
   {
    "filename": "boss-gust-wall 19",
    "frame": {
-    "x": 784,
-    "y": 438,
-    "w": 196,
-    "h": 146
+    "x": 1568,
+    "y": 876,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -444,9 +444,9 @@
    "filename": "boss-gust-wall 20",
    "frame": {
     "x": 0,
-    "y": 584,
-    "w": 196,
-    "h": 146
+    "y": 1168,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -465,10 +465,10 @@
   {
    "filename": "boss-gust-wall 21",
    "frame": {
-    "x": 196,
-    "y": 584,
-    "w": 196,
-    "h": 146
+    "x": 392,
+    "y": 1168,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -487,10 +487,10 @@
   {
    "filename": "boss-gust-wall 22",
    "frame": {
-    "x": 392,
-    "y": 584,
-    "w": 196,
-    "h": 146
+    "x": 784,
+    "y": 1168,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -509,10 +509,10 @@
   {
    "filename": "boss-gust-wall 23",
    "frame": {
-    "x": 588,
-    "y": 584,
-    "w": 196,
-    "h": 146
+    "x": 1176,
+    "y": 1168,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -531,10 +531,10 @@
   {
    "filename": "boss-gust-wall 24",
    "frame": {
-    "x": 784,
-    "y": 584,
-    "w": 196,
-    "h": 146
+    "x": 1568,
+    "y": 1168,
+    "w": 392,
+    "h": 292
    },
    "rotated": false,
    "trimmed": false,
@@ -557,8 +557,8 @@
   "image": "slam-gust-right.png",
   "format": "RGBA8888",
   "size": {
-   "w": 980,
-   "h": 730
+   "w": 1960,
+   "h": 1460
   },
   "scale": "1",
   "frameTags": [
@@ -598,7 +598,8 @@
      "#d9c9ac",
      0.5
     ]
-   }
+   },
+   "res": 2
   }
  }
 }

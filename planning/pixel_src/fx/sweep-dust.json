@@ -1,0 +1,600 @@
+{
+ "frames": [
+  {
+   "filename": "boss-sweep 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 1",
+   "frame": {
+    "x": 272,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 2",
+   "frame": {
+    "x": 544,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 3",
+   "frame": {
+    "x": 816,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 4",
+   "frame": {
+    "x": 1088,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 5",
+   "frame": {
+    "x": 0,
+    "y": 236,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 6",
+   "frame": {
+    "x": 272,
+    "y": 236,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 7",
+   "frame": {
+    "x": 544,
+    "y": 236,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 8",
+   "frame": {
+    "x": 816,
+    "y": 236,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 9",
+   "frame": {
+    "x": 1088,
+    "y": 236,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 10",
+   "frame": {
+    "x": 0,
+    "y": 472,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 11",
+   "frame": {
+    "x": 272,
+    "y": 472,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 12",
+   "frame": {
+    "x": 544,
+    "y": 472,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 13",
+   "frame": {
+    "x": 816,
+    "y": 472,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 14",
+   "frame": {
+    "x": 1088,
+    "y": 472,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 15",
+   "frame": {
+    "x": 0,
+    "y": 708,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 16",
+   "frame": {
+    "x": 272,
+    "y": 708,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 17",
+   "frame": {
+    "x": 544,
+    "y": 708,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 18",
+   "frame": {
+    "x": 816,
+    "y": 708,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 19",
+   "frame": {
+    "x": 1088,
+    "y": 708,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 20",
+   "frame": {
+    "x": 0,
+    "y": 944,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 21",
+   "frame": {
+    "x": 272,
+    "y": 944,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 22",
+   "frame": {
+    "x": 544,
+    "y": 944,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 23",
+   "frame": {
+    "x": 816,
+    "y": 944,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-sweep 24",
+   "frame": {
+    "x": 1088,
+    "y": 944,
+    "w": 272,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 236
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "sweep-dust.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1360,
+   "h": 1180
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "boss-sweep",
+    "from": 0,
+    "to": 24,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "melee/boss-sweep",
+   "name": "Boss sweep",
+   "fps": 30,
+   "loop": false,
+   "frames": 25,
+   "frameSize": [
+    272,
+    236
+   ],
+   "pivot": [
+    160,
+    232
+   ],
+   "columns": 5,
+   "source": {
+    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "opts": null,
+    "seed": null,
+    "fps": null,
+    "shrink": 1,
+    "tint": [
+     "#d9c9ac",
+     0.5
+    ]
+   }
+  }
+ }
+}

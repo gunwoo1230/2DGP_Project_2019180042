@@ -1,6 +1,7 @@
 # 게임 그림 전체를 크레용 느낌으로 다시 만듦
 # 원본 도트 그림: planning/pixel_src/ (resource/와 같은 경로) -> 결과: resource/
-# 저장소 루트에서: python tools/crayon/build.py [--out resource] [--only 이름 ...]
+# 저장소 루트에서: python tools/crayon/build.py [--out resource] [--only 이름 ...] [--fx [이름 ...]]
+#   --fx        이펙트만 (이름이 없으면 planning/pixel_src/fx 전부), 이름을 주면 그 이펙트만
 # 도트 그림을 새로 만들었으면 (tools/pixelart/make_*_px.py는 resource/에 씀) 그 파일을 planning/pixel_src/로 옮긴 뒤 이 스크립트를 돌림
 #
 # 겹마다 세기가 다름 (아이가 하늘은 살살, 주인공은 꾹 눌러 칠하듯)
@@ -11,6 +12,9 @@
 #   CLOUD  구름: 계단을 크게 다듬고 약하게
 #   GROUND 바닥 (동네 흙길·공원 흙): 가로 결, 약하게, 선 굵게
 #   PUDDLE 물웅덩이: 약하게, 선 조금 굵게
+#   UI     화면 크기 그대로 그리는 작은 그림 (화살표·느낌표·체력바·경비원 모자): 앞쪽보다 결을 곱게
+#   이펙트 (pixel_src/fx/*.png + json): crayon.crayonize_soft로 칸마다, 2배 해상도 (반투명 빛·먼지를 살림)
+#          json 칸 좌표도 2배로 고치고 meta.pixelfx.res = 2 (fx_sheet.py가 그리는 크기는 그대로 둠)
 # 만들어 내는 그림 (원본 없음)
 #   parts/road.png      동네 흙길: 공원 바닥에서 풀을 걷고 회갈색, 굵은 땅 선, 밟힌 흙 줄 (옆에서 본 길)
 #   parts/puddle_1·2    옆에서 본 물웅덩이: 위에서 본 웅덩이를 세로로 누르고 윗부분을 잘라 평평한 수면 + 물결 반짝임
@@ -37,6 +41,9 @@ NEAR = dict(tile=True, gap=0.6, angle=20, grain_size=2, outline=1.0)
 CLOUD = dict(dot=4, gap=0.3, angle=5, grain_size=2)
 GROUND = dict(tile=True, gap=0.35, angle=5, grain_size=2.5, outline=1.0)
 PUDDLE = dict(gap=0.3, angle=5, grain_size=2, outline=0.5)
+UI = dict(grain_size=1.5, gap=0.6, wobble=0.6, outline=0.5)
+FX = dict(grain_size=1.5)      # crayonize_soft 설정
+FX_RES = 2                     # 이펙트 시트 해상도 배율 (게임은 FX_SCALE배로 그리므로 2배면 화면 px과 거의 같음)
 
 # (resource 기준 경로, 설정, 시트 칸 크기 또는 None)
 JOBS = [
@@ -60,6 +67,8 @@ JOBS = [
     ('parts/road.png', GROUND, None),           # make_dirt_road()로 만든 도트 흙길
     ('parts/puddle_1.png', PUDDLE, None),       # make_side_puddles()로 만든 도트 웅덩이
     ('parts/puddle_2.png', PUDDLE, None),
+    *[(f'parts/{n}.png', UI, None) for n in ('alert', 'boss_hp_frame', 'boss_hp_cell', 'guard_hat')],
+    ('ui_arrow.png', UI, None),
 ]
 
 
@@ -109,6 +118,42 @@ def make_paper(path):
     Image.fromarray(np.dstack([v, v * 0.995, v * 0.975]).round().astype(np.uint8), 'RGB').save(path)
 
 
+def make_tape_icon(out_dir):
+    # 생명 칸 테이프 = 바닥 테이프(크레용 tape.png)를 줄인 것 (그림을 하나로 통일)
+    w, h = Image.open(os.path.join(SRC, 'tape_icon.png')).size
+    tape = Image.open(os.path.join(out_dir, 'tape.png')).convert('RGBA')
+    tape.resize((w, h), Image.LANCZOS).save(os.path.join(out_dir, 'tape_icon.png'))
+
+
+def convert_fx(name, out_dir):
+    # 이펙트 시트 한 장: 칸마다 crayonize_soft (모든 칸 같은 시드 -> 결이 튀지 않음), 칸 좌표·크기 FX_RES배
+    import json
+    src_dir = os.path.join(SRC, 'fx')
+    with open(os.path.join(src_dir, f'{name}.json'), encoding='utf-8') as f:
+        data = json.load(f)
+    src = Image.open(os.path.join(src_dir, data['meta']['image'])).convert('RGBA')
+    out = Image.new('RGBA', (src.width * FX_RES, src.height * FX_RES))
+    for fr in data['frames']:
+        r = fr['frame']
+        piece = src.crop((r['x'], r['y'], r['x'] + r['w'], r['y'] + r['h']))
+        if piece.getbbox():
+            out.paste(crayon.crayonize_soft(piece, scale=FX_RES, **FX), (r['x'] * FX_RES, r['y'] * FX_RES))
+        for k in ('x', 'y', 'w', 'h'):
+            r[k] *= FX_RES
+    data['meta']['size'] = {'w': out.width, 'h': out.height}
+    data['meta']['pixelfx']['res'] = FX_RES
+    dst = os.path.join(out_dir, 'fx')
+    os.makedirs(dst, exist_ok=True)
+    out.save(os.path.join(dst, data['meta']['image']))
+    with open(os.path.join(dst, f'{name}.json'), 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+    return f'fx/{name}'
+
+
+def fx_names():
+    return sorted(n[:-5] for n in os.listdir(os.path.join(SRC, 'fx')) if n.endswith('.json'))
+
+
 def convert(job, src_dir, out_dir):
     rel, opts, cell = job
     src = Image.open(os.path.join(src_dir, rel)).convert('RGBA')
@@ -135,7 +180,15 @@ def main():
     ap = argparse.ArgumentParser(description='게임 그림 전체 크레용 변환')
     ap.add_argument('--out', default=os.path.join(ROOT, 'resource'))
     ap.add_argument('--only', nargs='*', help='이 이름이 경로에 들어간 그림만 (예: road puddle)')
+    ap.add_argument('--fx', nargs='*', help='이펙트만 (이름이 없으면 전부)')
     args = ap.parse_args()
+
+    if args.fx is not None:
+        names = args.fx or fx_names()
+        with ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
+            for r in ex.map(convert_fx, names, [args.out] * len(names)):
+                print('ok', r)
+        return
 
     # 만들어 내는 도트 그림은 임시 폴더에 두고 거기서 변환
     gen = os.path.join(args.out, '_crayon_gen')
@@ -163,6 +216,14 @@ def main():
         glow[..., 3] = boss[..., 3]
         Image.fromarray(glow).save(os.path.join(args.out, 'parts', 'boss_glow.png'))
         print('ok parts/boss_glow.png')
+    if not args.only or any(k in 'tape_icon' for k in args.only):
+        make_tape_icon(args.out)
+        print('ok tape_icon.png')
+    if not args.only:
+        names = fx_names()
+        with ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
+            for r in ex.map(convert_fx, names, [args.out] * len(names)):
+                print('ok', r)
     if not args.only or 'paper' in args.only:
         make_paper(os.path.join(args.out, 'paper.png'))
         print('ok paper.png')

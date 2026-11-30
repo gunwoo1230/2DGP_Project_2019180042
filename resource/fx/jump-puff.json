@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 64,
-    "h": 28
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "jump-puff 1",
    "frame": {
-    "x": 64,
+    "x": 128,
     "y": 0,
-    "w": 64,
-    "h": 28
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -47,10 +47,10 @@
   {
    "filename": "jump-puff 2",
    "frame": {
-    "x": 128,
+    "x": 256,
     "y": 0,
-    "w": 64,
-    "h": 28
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -70,9 +70,9 @@
    "filename": "jump-puff 3",
    "frame": {
     "x": 0,
-    "y": 28,
-    "w": 64,
-    "h": 28
+    "y": 56,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -91,10 +91,10 @@
   {
    "filename": "jump-puff 4",
    "frame": {
-    "x": 64,
-    "y": 28,
-    "w": 64,
-    "h": 28
+    "x": 128,
+    "y": 56,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -113,10 +113,10 @@
   {
    "filename": "jump-puff 5",
    "frame": {
-    "x": 128,
-    "y": 28,
-    "w": 64,
-    "h": 28
+    "x": 256,
+    "y": 56,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -136,9 +136,9 @@
    "filename": "jump-puff 6",
    "frame": {
     "x": 0,
-    "y": 56,
-    "w": 64,
-    "h": 28
+    "y": 112,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -157,10 +157,10 @@
   {
    "filename": "jump-puff 7",
    "frame": {
-    "x": 64,
-    "y": 56,
-    "w": 64,
-    "h": 28
+    "x": 128,
+    "y": 112,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -179,10 +179,10 @@
   {
    "filename": "jump-puff 8",
    "frame": {
-    "x": 128,
-    "y": 56,
-    "w": 64,
-    "h": 28
+    "x": 256,
+    "y": 112,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -202,9 +202,9 @@
    "filename": "jump-puff 9",
    "frame": {
     "x": 0,
-    "y": 84,
-    "w": 64,
-    "h": 28
+    "y": 168,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -223,10 +223,10 @@
   {
    "filename": "jump-puff 10",
    "frame": {
-    "x": 64,
-    "y": 84,
-    "w": 64,
-    "h": 28
+    "x": 128,
+    "y": 168,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "jump-puff 11",
    "frame": {
-    "x": 128,
-    "y": 84,
-    "w": 64,
-    "h": 28
+    "x": 256,
+    "y": 168,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -268,9 +268,9 @@
    "filename": "jump-puff 12",
    "frame": {
     "x": 0,
-    "y": 112,
-    "w": 64,
-    "h": 28
+    "y": 224,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "jump-puff 13",
    "frame": {
-    "x": 64,
-    "y": 112,
-    "w": 64,
-    "h": 28
+    "x": 128,
+    "y": 224,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -311,10 +311,10 @@
   {
    "filename": "jump-puff 14",
    "frame": {
-    "x": 128,
-    "y": 112,
-    "w": 64,
-    "h": 28
+    "x": 256,
+    "y": 224,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -334,9 +334,9 @@
    "filename": "jump-puff 15",
    "frame": {
     "x": 0,
-    "y": 140,
-    "w": 64,
-    "h": 28
+    "y": 280,
+    "w": 128,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -359,8 +359,8 @@
   "image": "jump-puff.png",
   "format": "RGBA8888",
   "size": {
-   "w": 192,
-   "h": 168
+   "w": 384,
+   "h": 336
   },
   "scale": "1",
   "frameTags": [
@@ -392,7 +392,8 @@
     "seed": null,
     "fps": null,
     "shrink": 1
-   }
+   },
+   "res": 2
   }
  }
 }

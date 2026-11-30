@@ -3,7 +3,8 @@
 #   python tools/pixelfx/fx.py setup                    고정 커밋의 pixelfx와 Node 준비 (.tools/, git에 안 올라감)
 #   python tools/pixelfx/fx.py list frost               이펙트 찾기 (id, 이름, 태그, 설명)
 #   python tools/pixelfx/fx.py preview fire/torch       미리보기 contact.png 만들기 (.tools/pixelfx-out/)
-#   python tools/pixelfx/fx.py bake impacts/dust-puff   resource/fx/dust-puff.png + .json 만들기
+#   python tools/pixelfx/fx.py bake impacts/dust-puff   planning/pixel_src/fx/dust-puff.png + .json (도트 원본) 만들고
+#                                                      크레용으로 바꿔 resource/fx/에 (tools/crayon/build.py --fx)
 #       --name 이름   --opts '{"palette":["#102","#fff"]}'   --seed 3   --fps 12   --shrink 2   --tint '#e8dcc8' --tint-k 0.5
 #   python tools/pixelfx/fx.py new impacts/my-hit [--loop]   새 이펙트 초안 -> tools/pixelfx/custom/impacts/my-hit.js
 #   python tools/pixelfx/fx.py tool check.mjs impacts/my-hit  pixelfx node 도구 그대로 실행 (act.mjs 등)
@@ -29,7 +30,7 @@ TOOLS = ROOT / '.tools'
 CHECKOUT = TOOLS / 'pixelfx'
 NODE_DIR = TOOLS / 'node'
 OUT = TOOLS / 'pixelfx-out'
-FX_DIR = ROOT / 'resource' / 'fx'
+FX_DIR = ROOT / 'planning' / 'pixel_src' / 'fx'     # 구운 도트 원본 (게임은 크레용으로 바꾼 resource/fx를 읽음)
 CUSTOM = Path(__file__).parent / 'custom'
 PIN = json.loads((Path(__file__).parent / 'pin.json').read_text(encoding='utf-8'))
 COMMIT = PIN['pixelfx']['commit']
@@ -297,6 +298,7 @@ def cmd_bake(fx_id, name=None, opts=None, seed=None, fps=None, shrink=1, tint=No
     print(f'{FX_DIR / name}.png/.json  ({px["frames"]}프레임, {px["frameSize"][0]}x{px["frameSize"][1]}, '
           f'{px["fps"]}fps, loop={px["loop"]}, pivot={px["pivot"]})')
     print(f'미리보기: {src / "contact.png"}')
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'crayon' / 'build.py'), '--fx', name], check=True)
 
 
 def cmd_new(fx_id, loop=False):

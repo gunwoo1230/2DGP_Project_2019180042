@@ -1,0 +1,398 @@
+{
+ "frames": [
+  {
+   "filename": "jump-puff 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 1",
+   "frame": {
+    "x": 64,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 2",
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 3",
+   "frame": {
+    "x": 0,
+    "y": 28,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 4",
+   "frame": {
+    "x": 64,
+    "y": 28,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 5",
+   "frame": {
+    "x": 128,
+    "y": 28,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 6",
+   "frame": {
+    "x": 0,
+    "y": 56,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 7",
+   "frame": {
+    "x": 64,
+    "y": 56,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 8",
+   "frame": {
+    "x": 128,
+    "y": 56,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 9",
+   "frame": {
+    "x": 0,
+    "y": 84,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 10",
+   "frame": {
+    "x": 64,
+    "y": 84,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 11",
+   "frame": {
+    "x": 128,
+    "y": 84,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 12",
+   "frame": {
+    "x": 0,
+    "y": 112,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 13",
+   "frame": {
+    "x": 64,
+    "y": 112,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 14",
+   "frame": {
+    "x": 128,
+    "y": 112,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  },
+  {
+   "filename": "jump-puff 15",
+   "frame": {
+    "x": 0,
+    "y": 140,
+    "w": 64,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 28
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "jump-puff.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 192,
+   "h": 168
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "jump-puff",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/jump-puff",
+   "name": "Jump puff",
+   "fps": 30,
+   "loop": false,
+   "frames": 16,
+   "frameSize": [
+    64,
+    28
+   ],
+   "pivot": [
+    32,
+    20
+   ],
+   "columns": 3,
+   "source": {
+    "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "opts": null,
+    "seed": null,
+    "fps": null,
+    "shrink": 1
+   }
+  }
+ }
+}

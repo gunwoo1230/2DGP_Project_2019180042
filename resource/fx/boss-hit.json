@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 108,
-    "h": 68
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "crit-hit 1",
    "frame": {
-    "x": 108,
+    "x": 216,
     "y": 0,
-    "w": 108,
-    "h": 68
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -47,10 +47,10 @@
   {
    "filename": "crit-hit 2",
    "frame": {
-    "x": 216,
+    "x": 432,
     "y": 0,
-    "w": 108,
-    "h": 68
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -69,10 +69,10 @@
   {
    "filename": "crit-hit 3",
    "frame": {
-    "x": 324,
+    "x": 648,
     "y": 0,
-    "w": 108,
-    "h": 68
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -91,10 +91,10 @@
   {
    "filename": "crit-hit 4",
    "frame": {
-    "x": 432,
+    "x": 864,
     "y": 0,
-    "w": 108,
-    "h": 68
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -114,9 +114,9 @@
    "filename": "crit-hit 5",
    "frame": {
     "x": 0,
-    "y": 68,
-    "w": 108,
-    "h": 68
+    "y": 136,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -135,10 +135,10 @@
   {
    "filename": "crit-hit 6",
    "frame": {
-    "x": 108,
-    "y": 68,
-    "w": 108,
-    "h": 68
+    "x": 216,
+    "y": 136,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -157,10 +157,10 @@
   {
    "filename": "crit-hit 7",
    "frame": {
-    "x": 216,
-    "y": 68,
-    "w": 108,
-    "h": 68
+    "x": 432,
+    "y": 136,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -179,10 +179,10 @@
   {
    "filename": "crit-hit 8",
    "frame": {
-    "x": 324,
-    "y": 68,
-    "w": 108,
-    "h": 68
+    "x": 648,
+    "y": 136,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -201,10 +201,10 @@
   {
    "filename": "crit-hit 9",
    "frame": {
-    "x": 432,
-    "y": 68,
-    "w": 108,
-    "h": 68
+    "x": 864,
+    "y": 136,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -224,9 +224,9 @@
    "filename": "crit-hit 10",
    "frame": {
     "x": 0,
-    "y": 136,
-    "w": 108,
-    "h": 68
+    "y": 272,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "crit-hit 11",
    "frame": {
-    "x": 108,
-    "y": 136,
-    "w": 108,
-    "h": 68
+    "x": 216,
+    "y": 272,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -267,10 +267,10 @@
   {
    "filename": "crit-hit 12",
    "frame": {
-    "x": 216,
-    "y": 136,
-    "w": 108,
-    "h": 68
+    "x": 432,
+    "y": 272,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "crit-hit 13",
    "frame": {
-    "x": 324,
-    "y": 136,
-    "w": 108,
-    "h": 68
+    "x": 648,
+    "y": 272,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -311,10 +311,10 @@
   {
    "filename": "crit-hit 14",
    "frame": {
-    "x": 432,
-    "y": 136,
-    "w": 108,
-    "h": 68
+    "x": 864,
+    "y": 272,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -334,9 +334,9 @@
    "filename": "crit-hit 15",
    "frame": {
     "x": 0,
-    "y": 204,
-    "w": 108,
-    "h": 68
+    "y": 408,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -355,10 +355,10 @@
   {
    "filename": "crit-hit 16",
    "frame": {
-    "x": 108,
-    "y": 204,
-    "w": 108,
-    "h": 68
+    "x": 216,
+    "y": 408,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -377,10 +377,10 @@
   {
    "filename": "crit-hit 17",
    "frame": {
-    "x": 216,
-    "y": 204,
-    "w": 108,
-    "h": 68
+    "x": 432,
+    "y": 408,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -399,10 +399,10 @@
   {
    "filename": "crit-hit 18",
    "frame": {
-    "x": 324,
-    "y": 204,
-    "w": 108,
-    "h": 68
+    "x": 648,
+    "y": 408,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -421,10 +421,10 @@
   {
    "filename": "crit-hit 19",
    "frame": {
-    "x": 432,
-    "y": 204,
-    "w": 108,
-    "h": 68
+    "x": 864,
+    "y": 408,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -444,9 +444,9 @@
    "filename": "crit-hit 20",
    "frame": {
     "x": 0,
-    "y": 272,
-    "w": 108,
-    "h": 68
+    "y": 544,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -465,10 +465,10 @@
   {
    "filename": "crit-hit 21",
    "frame": {
-    "x": 108,
-    "y": 272,
-    "w": 108,
-    "h": 68
+    "x": 216,
+    "y": 544,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -487,10 +487,10 @@
   {
    "filename": "crit-hit 22",
    "frame": {
-    "x": 216,
-    "y": 272,
-    "w": 108,
-    "h": 68
+    "x": 432,
+    "y": 544,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -509,10 +509,10 @@
   {
    "filename": "crit-hit 23",
    "frame": {
-    "x": 324,
-    "y": 272,
-    "w": 108,
-    "h": 68
+    "x": 648,
+    "y": 544,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -531,10 +531,10 @@
   {
    "filename": "crit-hit 24",
    "frame": {
-    "x": 432,
-    "y": 272,
-    "w": 108,
-    "h": 68
+    "x": 864,
+    "y": 544,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -554,9 +554,9 @@
    "filename": "crit-hit 25",
    "frame": {
     "x": 0,
-    "y": 340,
-    "w": 108,
-    "h": 68
+    "y": 680,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -575,10 +575,10 @@
   {
    "filename": "crit-hit 26",
    "frame": {
-    "x": 108,
-    "y": 340,
-    "w": 108,
-    "h": 68
+    "x": 216,
+    "y": 680,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -597,10 +597,10 @@
   {
    "filename": "crit-hit 27",
    "frame": {
-    "x": 216,
-    "y": 340,
-    "w": 108,
-    "h": 68
+    "x": 432,
+    "y": 680,
+    "w": 216,
+    "h": 136
    },
    "rotated": false,
    "trimmed": false,
@@ -623,8 +623,8 @@
   "image": "boss-hit.png",
   "format": "RGBA8888",
   "size": {
-   "w": 540,
-   "h": 408
+   "w": 1080,
+   "h": 816
   },
   "scale": "1",
   "frameTags": [
@@ -668,7 +668,8 @@
     "seed": null,
     "fps": null,
     "shrink": 2
-   }
+   },
+   "res": 2
   }
  }
 }

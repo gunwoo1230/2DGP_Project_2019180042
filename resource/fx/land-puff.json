@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 80,
-    "h": 28
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "land-puff 1",
    "frame": {
-    "x": 80,
+    "x": 160,
     "y": 0,
-    "w": 80,
-    "h": 28
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -47,10 +47,10 @@
   {
    "filename": "land-puff 2",
    "frame": {
-    "x": 160,
+    "x": 320,
     "y": 0,
-    "w": 80,
-    "h": 28
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -70,9 +70,9 @@
    "filename": "land-puff 3",
    "frame": {
     "x": 0,
-    "y": 28,
-    "w": 80,
-    "h": 28
+    "y": 56,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -91,10 +91,10 @@
   {
    "filename": "land-puff 4",
    "frame": {
-    "x": 80,
-    "y": 28,
-    "w": 80,
-    "h": 28
+    "x": 160,
+    "y": 56,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -113,10 +113,10 @@
   {
    "filename": "land-puff 5",
    "frame": {
-    "x": 160,
-    "y": 28,
-    "w": 80,
-    "h": 28
+    "x": 320,
+    "y": 56,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -136,9 +136,9 @@
    "filename": "land-puff 6",
    "frame": {
     "x": 0,
-    "y": 56,
-    "w": 80,
-    "h": 28
+    "y": 112,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -157,10 +157,10 @@
   {
    "filename": "land-puff 7",
    "frame": {
-    "x": 80,
-    "y": 56,
-    "w": 80,
-    "h": 28
+    "x": 160,
+    "y": 112,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -179,10 +179,10 @@
   {
    "filename": "land-puff 8",
    "frame": {
-    "x": 160,
-    "y": 56,
-    "w": 80,
-    "h": 28
+    "x": 320,
+    "y": 112,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -202,9 +202,9 @@
    "filename": "land-puff 9",
    "frame": {
     "x": 0,
-    "y": 84,
-    "w": 80,
-    "h": 28
+    "y": 168,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -223,10 +223,10 @@
   {
    "filename": "land-puff 10",
    "frame": {
-    "x": 80,
-    "y": 84,
-    "w": 80,
-    "h": 28
+    "x": 160,
+    "y": 168,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "land-puff 11",
    "frame": {
-    "x": 160,
-    "y": 84,
-    "w": 80,
-    "h": 28
+    "x": 320,
+    "y": 168,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -268,9 +268,9 @@
    "filename": "land-puff 12",
    "frame": {
     "x": 0,
-    "y": 112,
-    "w": 80,
-    "h": 28
+    "y": 224,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "land-puff 13",
    "frame": {
-    "x": 80,
-    "y": 112,
-    "w": 80,
-    "h": 28
+    "x": 160,
+    "y": 224,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -311,10 +311,10 @@
   {
    "filename": "land-puff 14",
    "frame": {
-    "x": 160,
-    "y": 112,
-    "w": 80,
-    "h": 28
+    "x": 320,
+    "y": 224,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -334,9 +334,9 @@
    "filename": "land-puff 15",
    "frame": {
     "x": 0,
-    "y": 140,
-    "w": 80,
-    "h": 28
+    "y": 280,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -355,10 +355,10 @@
   {
    "filename": "land-puff 16",
    "frame": {
-    "x": 80,
-    "y": 140,
-    "w": 80,
-    "h": 28
+    "x": 160,
+    "y": 280,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -377,10 +377,10 @@
   {
    "filename": "land-puff 17",
    "frame": {
-    "x": 160,
-    "y": 140,
-    "w": 80,
-    "h": 28
+    "x": 320,
+    "y": 280,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -400,9 +400,9 @@
    "filename": "land-puff 18",
    "frame": {
     "x": 0,
-    "y": 168,
-    "w": 80,
-    "h": 28
+    "y": 336,
+    "w": 160,
+    "h": 56
    },
    "rotated": false,
    "trimmed": false,
@@ -425,8 +425,8 @@
   "image": "land-puff.png",
   "format": "RGBA8888",
   "size": {
-   "w": 240,
-   "h": 196
+   "w": 480,
+   "h": 392
   },
   "scale": "1",
   "frameTags": [
@@ -458,7 +458,8 @@
     "seed": null,
     "fps": null,
     "shrink": 1
-   }
+   },
+   "res": 2
   }
  }
 }

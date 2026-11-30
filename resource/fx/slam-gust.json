@@ -5,8 +5,8 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -25,10 +25,10 @@
   {
    "filename": "boss-gust 1",
    "frame": {
-    "x": 570,
+    "x": 1140,
     "y": 0,
-    "w": 570,
-    "h": 26
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -48,9 +48,9 @@
    "filename": "boss-gust 2",
    "frame": {
     "x": 0,
-    "y": 26,
-    "w": 570,
-    "h": 26
+    "y": 52,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -69,10 +69,10 @@
   {
    "filename": "boss-gust 3",
    "frame": {
-    "x": 570,
-    "y": 26,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 52,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -92,9 +92,9 @@
    "filename": "boss-gust 4",
    "frame": {
     "x": 0,
-    "y": 52,
-    "w": 570,
-    "h": 26
+    "y": 104,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -113,10 +113,10 @@
   {
    "filename": "boss-gust 5",
    "frame": {
-    "x": 570,
-    "y": 52,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 104,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -136,9 +136,9 @@
    "filename": "boss-gust 6",
    "frame": {
     "x": 0,
-    "y": 78,
-    "w": 570,
-    "h": 26
+    "y": 156,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -157,10 +157,10 @@
   {
    "filename": "boss-gust 7",
    "frame": {
-    "x": 570,
-    "y": 78,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 156,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -180,9 +180,9 @@
    "filename": "boss-gust 8",
    "frame": {
     "x": 0,
-    "y": 104,
-    "w": 570,
-    "h": 26
+    "y": 208,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -201,10 +201,10 @@
   {
    "filename": "boss-gust 9",
    "frame": {
-    "x": 570,
-    "y": 104,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 208,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -224,9 +224,9 @@
    "filename": "boss-gust 10",
    "frame": {
     "x": 0,
-    "y": 130,
-    "w": 570,
-    "h": 26
+    "y": 260,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -245,10 +245,10 @@
   {
    "filename": "boss-gust 11",
    "frame": {
-    "x": 570,
-    "y": 130,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 260,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -268,9 +268,9 @@
    "filename": "boss-gust 12",
    "frame": {
     "x": 0,
-    "y": 156,
-    "w": 570,
-    "h": 26
+    "y": 312,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -289,10 +289,10 @@
   {
    "filename": "boss-gust 13",
    "frame": {
-    "x": 570,
-    "y": 156,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 312,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -312,9 +312,9 @@
    "filename": "boss-gust 14",
    "frame": {
     "x": 0,
-    "y": 182,
-    "w": 570,
-    "h": 26
+    "y": 364,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -333,10 +333,10 @@
   {
    "filename": "boss-gust 15",
    "frame": {
-    "x": 570,
-    "y": 182,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 364,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -356,9 +356,9 @@
    "filename": "boss-gust 16",
    "frame": {
     "x": 0,
-    "y": 208,
-    "w": 570,
-    "h": 26
+    "y": 416,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -377,10 +377,10 @@
   {
    "filename": "boss-gust 17",
    "frame": {
-    "x": 570,
-    "y": 208,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 416,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -400,9 +400,9 @@
    "filename": "boss-gust 18",
    "frame": {
     "x": 0,
-    "y": 234,
-    "w": 570,
-    "h": 26
+    "y": 468,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -421,10 +421,10 @@
   {
    "filename": "boss-gust 19",
    "frame": {
-    "x": 570,
-    "y": 234,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 468,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -444,9 +444,9 @@
    "filename": "boss-gust 20",
    "frame": {
     "x": 0,
-    "y": 260,
-    "w": 570,
-    "h": 26
+    "y": 520,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -465,10 +465,10 @@
   {
    "filename": "boss-gust 21",
    "frame": {
-    "x": 570,
-    "y": 260,
-    "w": 570,
-    "h": 26
+    "x": 1140,
+    "y": 520,
+    "w": 1140,
+    "h": 52
    },
    "rotated": false,
    "trimmed": false,
@@ -491,8 +491,8 @@
   "image": "slam-gust.png",
   "format": "RGBA8888",
   "size": {
-   "w": 1140,
-   "h": 286
+   "w": 2280,
+   "h": 572
   },
   "scale": "1",
   "frameTags": [
@@ -528,7 +528,8 @@
      "#d9c9ac",
      0.5
     ]
-   }
+   },
+   "res": 2
   }
  }
 }
