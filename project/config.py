@@ -290,18 +290,6 @@ NIGHT_TINT = (20, 24, 60, 0.55)         # 어두운 판: 그림 칸 전체, 배�
 NIGHT_SILL_TINT = (110, 110, 150)       # 밤 창틀 색 곱 (불 켜진 창문 위에 다시 그리는 창틀을 어둡게)
 FRAME_TOP_LINE = 807                  # 플레이 칸 위 테두리 선 아래 끝 (선은 807 ~ 810, 하늘이 덮으므로 다시 그림)
 
-# 타이틀 화면 (임시, title_mode.py)
-TITLE_CARD = (380, 220, 1220, 720)      # 종이 카드 (왼, 아래, 오른, 위)
-TITLE_CARD_COLOR = (253, 251, 245, 0.92)
-TITLE_DIM = (40, 36, 60, 0.25)          # 뒤 장면을 살짝 어둡게
-TITLE_Y = 625                           # 제목 '박스야, 도망쳐!' 가운데 (font_sheet 큰 글씨)
-TITLE_BEST_Y, TITLE_BEST_SIZE = 535, 38  # 최고 기록 줄
-TITLE_PROMPT_Y, TITLE_PROMPT_SIZE = 455, 44
-TITLE_BLINK = 0.6                       # 시작 안내 깜빡임 (초)
-TITLE_KEY_DELAY = 0.3                   # 이 시간 뒤부터 키를 받음 (결과 화면에서 누른 키가 바로 넘어가지 않게)
-TITLE_HELP = ('방향키로 움직이고, 스페이스로 뛰어요',
-              '아래 + 스페이스로 아래층에 내려가요',
-              '쉬프트: 테이프 줍기 / 보스에게 몸통박치기')
-TITLE_HELP_Y, TITLE_HELP_GAP, TITLE_HELP_SIZE = 365, 46, 32
-TITLE_INK = (58, 52, 64)                # 연필색
-TITLE_RED = (222, 66, 52)               # 빨간 색연필
+# 타이틀 화면 (w4_4, title_mode.py, 그림 resource/title/) — 좌표는 위가 0인 화면 좌표
+TITLE_KEY_DELAY = 0.3                   # 들어온 뒤 이 시간 동안 키를 받지 않음 (결과 화면에서 누른 키·반복 입력으로 바로 넘어가지 않게)
+TITLE_TEXT_POS = (620, 520)             # 제목·설명 그림 가운데 (crayon_pos.json의 title_text)

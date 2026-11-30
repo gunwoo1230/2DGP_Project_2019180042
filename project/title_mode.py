@@ -1,31 +1,37 @@
-# 타이틀 화면 (임시): 게임 첫 장면 위에 종이 카드 + 제목 + 시작 안내 + 조작
-# play_mode 위에 push_mode로 올라옴 (게임 시작 때, 결과 화면 뒤), 아무 키나 누르면 pop -> 1일째 낮
-# 최고 기록(record.py)을 제목 아래에 (없으면 '아직 기록이 없어요')
-import math
-
-from pico2d import SDL_KEYDOWN, SDL_QUIT, SDLK_ESCAPE, clear_canvas, get_events, load_font, load_image, update_canvas
+# 타이틀 화면 (w4_4): 책상 위에 펼친 그림일기, 그림 칸에 손글씨 제목
+# 실행하면 여기서 시작 (main.py), 결과 화면 뒤 아무 키도 여기로 (play_mode)
+# 그림: resource/title/ (1600 x 900 화면 기준, 좌표는 위가 0인 화면 좌표 -> 그릴 때만 pico2d 좌표로 바꿈)
+# 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료
+from pico2d import (SDL_KEYDOWN, SDL_QUIT, SDLK_ESCAPE, SDLK_KP_ENTER, SDLK_RETURN, clear_canvas, get_events,
+                    load_image, update_canvas)
 
 import config
-import font_data
 import game_framework
-import parts
 import play_mode
-import record
 
-sheet = None        # 손글씨 시트 (제목 큰 글씨)
-prompt_font = None
-help_font = None
-best_font = None
-time = 0.0
+DIR = 'resource/title/'
+images = {}         # 이름: 그림 (처음 쓸 때 한 번만 읽음)
+time = 0.0          # 타이틀에 들어온 뒤 흐른 시간
+
+
+def image(name):
+    if name not in images:
+        images[name] = load_image(DIR + name + '.png')
+    return images[name]
+
+
+def draw_top_left(img, x0, y0):
+    # 위가 0인 화면 좌표 (x0, y0) = 그림 왼쪽 위
+    img.draw(x0 + img.w / 2, config.SCREEN_H - (y0 + img.h / 2))
+
+
+def draw_center(img, cx, cy):
+    # 위가 0인 화면 좌표 (cx, cy) = 그림 가운데
+    img.draw(cx, config.SCREEN_H - cy)
 
 
 def init():
-    global sheet, prompt_font, help_font, best_font, time
-    if sheet is None:
-        sheet = load_image('resource/font_sheet.png')
-        prompt_font = load_font(config.FONT_PATH, config.TITLE_PROMPT_SIZE)
-        help_font = load_font(config.FONT_PATH, config.TITLE_HELP_SIZE)
-        best_font = load_font(config.FONT_PATH, config.TITLE_BEST_SIZE)
+    global time
     time = 0.0
 
 
@@ -33,12 +39,21 @@ def finish():
     pass
 
 
+def start_game():
+    game_framework.change_mode(play_mode)       # 1일째 낮부터 (play_mode.init)
+
+
 def handle_events():
     for event in get_events():
-        if event.type == SDL_QUIT or (event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE):
+        if event.type == SDL_QUIT:
             game_framework.quit()
-        elif event.type == SDL_KEYDOWN and time >= config.TITLE_KEY_DELAY:
-            game_framework.pop_mode()       # 아래의 play_mode(1일째 낮 처음)로
+        elif event.type != SDL_KEYDOWN:
+            continue
+        elif event.key == SDLK_ESCAPE:
+            game_framework.quit()
+        elif event.key in (SDLK_RETURN, SDLK_KP_ENTER) and time >= config.TITLE_KEY_DELAY:
+            start_game()
+            return
 
 
 def update():
@@ -46,27 +61,16 @@ def update():
     time += game_framework.frame_time
 
 
+def draw_background():
+    draw_top_left(image('title_bg'), 0, 0)
+
+
+def draw_title():
+    draw_center(image('title_text'), *config.TITLE_TEXT_POS)
+
+
 def draw():
     clear_canvas()
-    play_mode.draw_page(False)      # 뒤에 1일째 낮 첫 장면 (멈춘 채)
-    cx = (config.PLAY_LEFT + config.PLAY_RIGHT) / 2
-    l, b, r, t = config.TITLE_CARD
-    parts.fill_rect(config.PLAY_LEFT, config.PLAY_BOTTOM, config.PLAY_RIGHT, config.PLAY_TOP, config.TITLE_DIM)
-    parts.fill_rect(l, b, r, t, config.TITLE_CARD_COLOR)
-    # 제목: 살짝 둥실
-    font_data.draw_title(sheet, cx, config.TITLE_Y + 6 * math.sin(time * 2))
-    # 최고 기록
-    best = record.get()
-    if best > 0:
-        days, hours, mins = best // (24 * 60), best // 60 % 24, best % 60
-        text = f'최고 기록  {days}일 {hours}시간 {mins}분'
-    else:
-        text = '아직 기록이 없어요'
-    font_data.draw_text_center(best_font, text, cx, config.TITLE_BEST_Y, config.TITLE_INK)
-    # 시작 안내: 천천히 깜빡임
-    if time >= config.TITLE_KEY_DELAY and int(time / config.TITLE_BLINK) % 2 == 0:
-        font_data.draw_text_center(prompt_font, '아무 키나 누르면 시작해요', cx, config.TITLE_PROMPT_Y, config.TITLE_RED)
-    for i, line in enumerate(config.TITLE_HELP):
-        font_data.draw_text_center(help_font, line, cx, config.TITLE_HELP_Y - i * config.TITLE_HELP_GAP,
-                                   config.TITLE_INK)
+    draw_background()
+    draw_title()
     update_canvas()

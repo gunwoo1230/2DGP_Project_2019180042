@@ -18,6 +18,7 @@ import page_turn
 import parts
 import record
 import result
+import title_mode
 from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
 from dummy import Dummy
@@ -202,8 +203,10 @@ def to_night():
 
 
 def init():
-    global hud, box, level, guard, show_collision_boxes, paper
+    # 실행 뒤 타이틀에서 들어올 때마다 1일째 낮부터 (타이틀 <-> 게임은 change_mode, 그때마다 finish -> init)
+    global hud, box, level, guard, show_collision_boxes, paper, boss, boss_ui, result_screen, ending, end_center
     show_collision_boxes = False
+    boss, boss_ui, result_screen, ending, end_center = None, [], None, None, 0.0
     # 그림·이펙트를 처음 나올 때 읽지 않고 미리 (낮 맵에서 새 건물이 나올 때마다 한 프레임씩 끊기던 것)
     parts.preload()
     fx_sheet.preload()
@@ -240,13 +243,6 @@ def init():
     game_world.add_object(guard, game_world.LAYER_ITEM)
     game_world.add_object(GuardMarker(guard), game_world.LAYER_UI)    # Hud 다음: 테두리 덮개 위에 그림
     camera.init(level.right)
-    show_title()    # 처음에는 타이틀 화면부터
-
-
-def show_title():
-    # 타이틀 화면을 위에 올림 (아무 키 -> 이 모드로 돌아와 1일째 낮)
-    import title_mode
-    game_framework.push_mode(title_mode)
 
 
 def finish():
@@ -417,8 +413,8 @@ def handle_events():
         elif day.phase == 'result':
             # 결과 화면: 받을 수 있게 되면 아무 키(디버그 키 포함)로 1일째 낮부터, 그 전에는 모두 무시
             if event.type == SDL_KEYDOWN and result_screen.ready():
-                restart('day')
-                show_title()
+                game_framework.change_mode(title_mode)      # 타이틀로 (다시 시작은 타이틀에서)
+                return
         elif page_turn.active() and not (event.type in (SDL_KEYDOWN, SDL_KEYUP) and event.key in (SDLK_LEFT, SDLK_RIGHT, SDLK_DOWN)):
             pass    # 일기장 넘기는 동안은 방향키 누름·뗌만 기억 (넘긴 뒤 바로 걸을 수 있게)
         elif page_turn.active():
