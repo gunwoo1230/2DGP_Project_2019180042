@@ -19,6 +19,7 @@ import page_turn
 import parts
 import record
 import result
+import sound
 import title_mode
 from boss import Boss, BossHpBar, WinText
 from box import Box, Recover
@@ -161,6 +162,8 @@ def restart(kind=None, same_seed=False, keep=False):
     game_world.remove_layer(game_world.LAYER_FX)
     level.load(*new_map(kind, same_seed))
     camera.init(level.right, level.left)
+    sound.stop_all_loops()
+    sound.bgm('bgm_day')     # 다음 날 아침·다시 시작 (이미 낮 곡이면 그대로)
     spawn_tapes()
     spawn_hazards()
     guard.reset()
@@ -190,6 +193,8 @@ def to_boss():
     apply_zone()
     level.load(BOSS_ARENA, [], None)     # 공원은 조각·난수를 쓰지 않음
     camera.init(level.right, level.left)
+    sound.stop_all_loops()
+    sound.bgm('bgm_boss')
     game_world.remove_layer(game_world.LAYER_ITEM)     # 바닥 테이프·경비원·방해 요소
     clear_boss()
     spawn_boss()
@@ -205,6 +210,8 @@ def to_night():
     level.load(*new_map('night'))
     night.check_layout(level)
     camera.init(level.right, level.left)
+    sound.stop_all_loops()
+    sound.bgm('bgm_night')
     night.spawn(level, box)
     box.reset()
     apply_zone()
@@ -251,10 +258,13 @@ def init():
     game_world.add_object(guard, game_world.LAYER_ITEM)
     game_world.add_object(GuardMarker(guard), game_world.LAYER_UI)    # Hud 다음: 테두리 덮개 위에 그림
     camera.init(level.right, level.left)
+    sound.stop_all_loops()
+    sound.bgm('bgm_day', config.BGM_FADE_TITLE)    # 타이틀 곡을 천천히 줄이고 낮 곡
     start_intro()
 
 
 def finish():
+    sound.stop_all_loops()
     game_world.clear()
 
 

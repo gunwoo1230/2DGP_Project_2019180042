@@ -36,6 +36,7 @@ import game_framework
 import image_cache
 import page_turn
 import play_mode
+import sound
 
 DIR = 'resource/title/'
 COLORS = ('red', 'orange', 'green')
@@ -157,6 +158,8 @@ def init():
         with open(DIR + 'crayon_pos.json', encoding='utf-8') as f:
             pos = json.load(f)
     crayons = [Crayon('red', start_game), Crayon('orange', toggle_help), Crayon('green', game_framework.quit)]
+    sound.stop_all_loops()
+    sound.bgm('bgm_title')
 
 
 def finish():
