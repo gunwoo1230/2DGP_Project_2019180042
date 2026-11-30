@@ -215,6 +215,8 @@ def handle_events():
     for event in get_events():
         if event.type == SDL_QUIT:
             game_framework.quit()
+        elif event.type == SDL_KEYDOWN and event.key == config.MUTE_KEY:
+            sound.toggle_mute()
         elif zoom is not None:
             continue                    # 게임 시작 확대 중에는 입력을 받지 않음
         elif event.type == SDL_MOUSEMOTION:
@@ -391,4 +393,5 @@ def draw():
     else:
         render_scene()
         draw_zoomed(zoom_k())
+    sound.draw_overlay(show_poly)     # 음소거 표시, F1이면 BGM·루프 목록
     update_canvas()

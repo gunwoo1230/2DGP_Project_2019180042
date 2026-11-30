@@ -408,6 +408,7 @@ def draw():
     clear_canvas()
     draw_page(show_collision_boxes)
     page_turn.draw()        # 다음 날로 넘어가는 중이면 옛 장이 새 장 위에서 넘어감
+    sound.draw_overlay(show_collision_boxes)     # 음소거 표시, F1이면 BGM·루프 목록
     update_canvas()
 
 
@@ -439,6 +440,8 @@ def handle_events():
             game_framework.quit()
         elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
             game_framework.quit()
+        elif event.type == SDL_KEYDOWN and event.key == config.MUTE_KEY:
+            sound.toggle_mute()     # 결과 화면·장 넘김 중에도 (결과 화면의 아무 키로 치지 않음)
         elif day.phase == 'result':
             # 결과 화면: 받을 수 있게 되면 아무 키(디버그 키 포함)로 1일째 낮부터, 그 전에는 모두 무시
             if event.type == SDL_KEYDOWN and result_screen.ready():
@@ -484,8 +487,8 @@ def handle_events():
                 guard.enabled = not guard.enabled   # 끄면 멈추고 잡힘·게이지 없음 (맵 시험용)
         elif event.type == SDL_KEYDOWN and event.key == SDLK_h:
             hazard.enabled = not hazard.enabled     # 끄면 감속·창문·비둘기·피격 없음 (맵 시험용)
-        elif event.type == SDL_KEYDOWN and event.key == SDLK_m:
-            restart('test' if map_kind == 'day' else 'day', same_seed=True)
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_o:
+            restart('test' if map_kind == 'day' else 'day', same_seed=True)   # 시험 맵 (M은 음소거, w4_5)
         elif event.type == SDL_KEYDOWN and event.key in DROP_KEYS:
             box.drop_to(DROP_KEYS[event.key])
         elif day.phase == 'intro':

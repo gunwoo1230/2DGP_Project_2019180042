@@ -9,11 +9,14 @@
 # 루프: key(예: 드론 객체)마다 채널 하나, 매 프레임 loop()를 부르면 볼륨만 바뀜
 #   이번 프레임에 loop()가 안 불린 루프는 update()가 멈춤 (장 넘김·결과 화면처럼 게임이 멈추면 저절로 조용)
 # 채널은 비어 있는 것을 먼저 골라 볼륨을 정한 뒤 재생 (재생 뒤 볼륨을 바꾸면 앞부분이 이전 볼륨으로 날 수 있음)
+import ctypes
 import os
 import time
 
 import pico2d.pico2d as p2
-from pico2d import load_music, load_wav
+from pico2d import load_font, load_music, load_wav
+import parts
+from sdl2.sdlttf import TTF_SizeUTF8
 from sdl2.sdlmixer import (MIX_FADING_OUT, Mix_AllocateChannels, Mix_FadeInMusic, Mix_FadeOutChannel,
                            Mix_FadeOutMusic, Mix_FadingMusic, Mix_GroupAvailable, Mix_HaltChannel, Mix_HaltMusic,
                            Mix_PlayChannel, Mix_Playing, Mix_PlayingMusic, Mix_PlayMusic, Mix_Volume, Mix_VolumeMusic)
@@ -39,6 +42,7 @@ pending = None      # (곡 이름 또는 None, 키우는 시간): 지금 곡이 
 last_play = {}      # 효과음 이름: 마지막으로 낸 시각 (SFX_COOLDOWN)
 loops = {}          # key: [이름, 채널(-1 = 안 남), 부른 볼륨]
 touched = set()     # 이번 프레임에 loop()가 불린 key
+_font = None        # 음소거 표시·디버그 글자
 
 
 def init():
@@ -221,3 +225,49 @@ def on_screen(world_x):
     # 화면에서 SFX_OFFSCREEN 넘게 벗어나지 않았는지 (방해물 소리)
     sx = camera.to_screen(world_x)
     return -config.SFX_OFFSCREEN <= sx <= config.SCREEN_W + config.SFX_OFFSCREEN
+
+
+# ---------- 화면 표시 ----------
+def font():
+    global _font
+    if _font is None:
+        _font = load_font(config.FONT_PATH, config.SOUND_UI_SIZE)
+    return _font
+
+
+def text_width(text):
+    w, h = ctypes.c_int(), ctypes.c_int()
+    TTF_SizeUTF8(font().font, text.encode('utf-8'), ctypes.byref(w), ctypes.byref(h))
+    return w.value
+
+
+def debug_lines():
+    # 지금 BGM (바뀌는 중이면 -> 다음 곡), 나오는 루프마다 이름·부른 볼륨·최종 볼륨
+    head = f'BGM {playing or "-"}'
+    if pending is not None:
+        head += f' -> {pending[0] or "끔"}'
+    lines = [head + (' (음소거)' if muted else '')]
+    for name, channel, volume in loops.values():
+        state = f'ch{channel}' if channel != -1 else '안 남'
+        lines.append(f'  {name} {volume:.2f} -> {sfx_volume(name, volume):.2f} {state}')
+    return lines
+
+
+def draw_overlay(debug=False):
+    # 모든 모드의 draw 끝에서: 음소거면 오른쪽 위 '소리 끔', debug(F1)면 왼쪽 아래 BGM·루프 목록
+    if muted:
+        x, y = config.SOUND_MUTE_POS
+        text = '소리 끔'
+        draw_lines([text], x - text_width(text), y, config.SOUND_MUTE_COLOR)
+    if debug:
+        draw_lines(debug_lines(), *config.SOUND_DEBUG_POS, config.SOUND_DEBUG_COLOR)
+
+
+def draw_lines(lines, x, y, color):
+    # 글자 줄들 (x = 왼쪽 끝, y = 마지막 줄 가운데, 위로 쌓음) + 밑에 종이색 판
+    step = config.SOUND_UI_SIZE * 1.2
+    pad, half = config.SOUND_UI_PAD, config.SOUND_UI_SIZE * 0.6
+    width = max(text_width(line) for line in lines)
+    parts.fill_rect(x - pad, y - half - pad, x + width + pad, y + step * (len(lines) - 1) + half + pad, config.SOUND_UI_BG)
+    for i, line in enumerate(reversed(lines)):     # 첫 줄 = 맨 위
+        font().draw(x, y + i * step, line, color)
