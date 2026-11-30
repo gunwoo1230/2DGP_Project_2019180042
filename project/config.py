@@ -293,3 +293,10 @@ FRAME_TOP_LINE = 807                  # 플레이 칸 위 테두리 선 아래 �
 # 타이틀 화면 (w4_4, title_mode.py, 그림 resource/title/) — 좌표는 위가 0인 화면 좌표
 TITLE_KEY_DELAY = 0.3                   # 들어온 뒤 이 시간 동안 키를 받지 않음 (결과 화면에서 누른 키·반복 입력으로 바로 넘어가지 않게)
 TITLE_TEXT_POS = (620, 520)             # 제목·설명 그림 가운데 (crayon_pos.json의 title_text)
+TITLE_HOVER_TIME = 0.1                  # 크레파스 들림·내려감 (초)
+TITLE_LIFT, TITLE_SLIDE = 6, 0          # 들릴 때 위·왼쪽 (px), 옆으로는 밀지 않음 (뒤쪽 끝이 화면 오른쪽에서 잘려 있어 빈틈이 보임)
+TITLE_SHADOW_SHIFT = (2, 6)             # 들릴 때 그림자를 오른쪽·아래로 (px, 들린 만큼 멀어짐)
+TITLE_SHADOW_HOVER_ALPHA = 0.8          # 들릴 때 그림자 알파 배율
+TITLE_REST_FADE = 0.05                  # 들림이 0 근처인 마지막 이 시간 동안 *_rest 조각과 들린 그림을 엇갈려 흐림 (바뀌는 순간이 튀지 않게)
+TITLE_PRESS_TIME, TITLE_PRESS_DOWN = 0.08, 2   # 누르면 이 시간 동안 아래로 눌렸다가 동작 (초, px)
+TITLE_POLY_COLOR = (255, 60, 60)        # F1 클릭 판정 다각형

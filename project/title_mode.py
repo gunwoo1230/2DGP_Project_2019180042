@@ -1,17 +1,26 @@
-# 타이틀 화면 (w4_4): 책상 위에 펼친 그림일기, 그림 칸에 손글씨 제목
+# 타이틀 화면 (w4_4): 책상 위에 펼친 그림일기, 그림 칸에 손글씨 제목, 오른쪽 크레파스 3자루가 버튼
 # 실행하면 여기서 시작 (main.py), 결과 화면 뒤 아무 키도 여기로 (play_mode)
 # 그림: resource/title/ (1600 x 900 화면 기준, 좌표는 위가 0인 화면 좌표 -> 그릴 때만 pico2d 좌표로 바꿈)
-# 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료
-from pico2d import (SDL_KEYDOWN, SDL_QUIT, SDLK_ESCAPE, SDLK_KP_ENTER, SDLK_RETURN, clear_canvas, get_events,
-                    load_image, update_canvas)
+# 크레파스: 빨강 = 게임 시작, 주황 = 설명 보기, 초록 = 그만하기 (마우스로 누름)
+#   가만히 = *_rest 조각 (크레파스 + 그림자 + 주변 책상, 원래 사진 그대로)
+#   마우스를 올림 = *_shadow + *_label 로 바꿔 위로 들림, 그림자는 멀어짐
+# 키보드: Enter = 게임 시작 (1일째 낮), ESC = 종료, F1 = 클릭 판정 다각형
+import json
+
+from pico2d import (SDL_KEYDOWN, SDL_MOUSEBUTTONDOWN, SDL_MOUSEMOTION, SDL_QUIT, SDLK_ESCAPE, SDLK_F1, SDLK_KP_ENTER,
+                    SDLK_RETURN, clear_canvas, draw_line, get_events, load_image, update_canvas)
 
 import config
 import game_framework
 import play_mode
 
 DIR = 'resource/title/'
+COLORS = ('red', 'orange', 'green')
 images = {}         # 이름: 그림 (처음 쓸 때 한 번만 읽음)
+pos = None          # crayon_pos.json
+crayons = []
 time = 0.0          # 타이틀에 들어온 뒤 흐른 시간
+show_poly = False   # F1
 
 
 def image(name):
@@ -20,9 +29,13 @@ def image(name):
     return images[name]
 
 
-def draw_top_left(img, x0, y0):
+def draw_top_left(img, x0, y0, alpha=1.0):
     # 위가 0인 화면 좌표 (x0, y0) = 그림 왼쪽 위
+    if alpha <= 0:
+        return
+    img.opacify(alpha)
     img.draw(x0 + img.w / 2, config.SCREEN_H - (y0 + img.h / 2))
+    img.opacify(1)
 
 
 def draw_center(img, cx, cy):
@@ -30,9 +43,81 @@ def draw_center(img, cx, cy):
     img.draw(cx, config.SCREEN_H - cy)
 
 
+def point_in_poly(x, y, poly):
+    # 점이 다각형 안인지 (반직선 교차 수, 꼭짓점 목록은 닫지 않아도 됨)
+    inside = False
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
+
+
+class Crayon:
+    # 크레파스 버튼 하나: lift 0(가만히) ~ 1(다 들림), 마우스가 올라가 있으면 1로, 아니면 0으로 HOVER_TIME 동안
+    def __init__(self, color, action):
+        self.color = color
+        self.action = action
+        self.poly = pos[f'{color}_poly']
+        self.hover = False
+        self.lift = 0.0
+        self.press = None       # 누른 뒤 흐른 시간 (None = 안 누름)
+
+    def contains(self, x, y):
+        return point_in_poly(x, y, self.poly)
+
+    def click(self):
+        if self.press is None:
+            self.press = 0.0
+
+    def update(self, dt):
+        step = dt / config.TITLE_HOVER_TIME
+        self.lift = min(self.lift + step, 1.0) if self.hover else max(self.lift - step, 0.0)
+        if self.press is not None:
+            self.press += dt
+            if self.press >= config.TITLE_PRESS_TIME:
+                self.press = None
+                self.action()       # 눌렸다가 동작 (모드가 바뀔 수 있으므로 맨 끝에)
+
+    def blend(self):
+        # (가만히 조각 알파, 들린 그림 알파): 들림이 0 근처인 마지막 REST_FADE 동안만 엇갈림
+        k = min(self.lift * config.TITLE_HOVER_TIME / config.TITLE_REST_FADE, 1.0)
+        return 1.0 - k, k
+
+    def draw_rest(self):
+        rest_alpha, _ = self.blend()
+        x0, y0 = pos[f'{self.color}_rest'][:2]
+        draw_top_left(image(f'crayon_{self.color}_rest'), x0, y0, rest_alpha)
+
+    def draw_lifted(self):
+        _, alpha = self.blend()
+        if alpha <= 0:
+            return
+        sx, sy = config.TITLE_SHADOW_SHIFT
+        x0, y0 = pos[f'{self.color}_shadow'][:2]
+        shadow_alpha = 1 - (1 - config.TITLE_SHADOW_HOVER_ALPHA) * self.lift
+        draw_top_left(image(f'crayon_{self.color}_shadow'), x0 + sx * self.lift, y0 + sy * self.lift,
+                      alpha * shadow_alpha)
+        down = config.TITLE_PRESS_DOWN if self.press is not None else 0
+        x0, y0 = pos[self.color][:2]
+        draw_top_left(image(f'crayon_{self.color}_label'), x0 - config.TITLE_SLIDE * self.lift,
+                      y0 - config.TITLE_LIFT * self.lift + down, alpha)
+
+    def draw_poly(self):
+        H = config.SCREEN_H
+        for (x1, y1), (x2, y2) in zip(self.poly, self.poly[1:] + self.poly[:1]):
+            draw_line(x1, H - y1, x2, H - y2, *config.TITLE_POLY_COLOR)
+
+
 def init():
-    global time
+    global time, pos, crayons
     time = 0.0
+    if pos is None:
+        with open(DIR + 'crayon_pos.json', encoding='utf-8') as f:
+            pos = json.load(f)
+    crayons = [Crayon('red', start_game), Crayon('orange', toggle_help), Crayon('green', game_framework.quit)]
 
 
 def finish():
@@ -43,14 +128,37 @@ def start_game():
     game_framework.change_mode(play_mode)       # 1일째 낮부터 (play_mode.init)
 
 
+def toggle_help():
+    pass
+
+
+def crayon_at(x, y):
+    # 위가 0인 화면 좌표의 크레파스 (겹치면 위쪽(먼저) 크레파스)
+    for c in crayons:
+        if c.contains(x, y):
+            return c
+    return None
+
+
 def handle_events():
+    global show_poly
     for event in get_events():
         if event.type == SDL_QUIT:
             game_framework.quit()
+        elif event.type == SDL_MOUSEMOTION:
+            hit = crayon_at(event.x, event.y)
+            for c in crayons:
+                c.hover = c is hit
+        elif event.type == SDL_MOUSEBUTTONDOWN:
+            hit = crayon_at(event.x, event.y)
+            if hit is not None:
+                hit.click()
         elif event.type != SDL_KEYDOWN:
             continue
         elif event.key == SDLK_ESCAPE:
             game_framework.quit()
+        elif event.key == SDLK_F1:
+            show_poly = not show_poly
         elif event.key in (SDLK_RETURN, SDLK_KP_ENTER) and time >= config.TITLE_KEY_DELAY:
             start_game()
             return
@@ -58,7 +166,10 @@ def handle_events():
 
 def update():
     global time
-    time += game_framework.frame_time
+    dt = game_framework.frame_time
+    time += dt
+    for c in crayons:
+        c.update(dt)    # 누른 크레파스는 여기서 동작 (모드가 바뀌어도 남은 크레파스 갱신은 상관없음)
 
 
 def draw_background():
@@ -69,8 +180,20 @@ def draw_title():
     draw_center(image('title_text'), *config.TITLE_TEXT_POS)
 
 
+def draw_crayons():
+    # 가만히 조각 먼저 (서로 겹쳐도 순서와 상관없이 같음), 들린 크레파스는 그 위에
+    for c in crayons:
+        c.draw_rest()
+    for c in crayons:
+        c.draw_lifted()
+    if show_poly:
+        for c in crayons:
+            c.draw_poly()
+
+
 def draw():
     clear_canvas()
     draw_background()
     draw_title()
+    draw_crayons()
     update_canvas()
