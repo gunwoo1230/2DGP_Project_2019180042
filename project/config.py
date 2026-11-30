@@ -26,13 +26,13 @@ INTRO_BOX_SCREEN_X = 400                # ① 동안 박스 화면 x (경비원�
 INTRO_GUARD_SCREEN_X = 400              # ②가 끝날 때 경비원이 오는 화면 x
 INTRO_END_X = 620                       # 연출이 끝날 때 박스 x (첫 건물 칸 왼쪽 끝 = MAP_LEFT + TILE_W)
 INTRO_YARD_W = 1200                     # 낮 맵 첫 칸 왼쪽에 늘린 땅 (px, 도로 그림 600의 배수): 분리수거장 자리, 시작 연출에서 경비원이 달리는 곳
-DAY_BUILDINGS = 30                      # 낮 맵 건물 수 (시작 칸 빼고), 11/28 60 -> 30
+DAY_BUILDINGS = 60                      # 낮 맵 건물 수 (시작 칸 빼고), 11/28 60 -> 30, 11/30 30 -> 60
 CHUNK_LEVELS = (0, 0)                   # 건물 수가 이 값보다 작으면 쉬움 / 보통, 그 밖은 어려움 (방해 요소 확률, w4_5: 낮은 어려움만, 전에는 (10, 20))
 CLIMB_TILES = ('pipe', 'pole')          # 오르는 곳 타일 (같은 확률로 고름)
 CLIMB_EVERY = 4                         # 낮 맵: 건물 이만큼마다 마지막 한 채는 오르는 곳 (w4_5, 4·8·12…번째)
 TAPE_CHUNK = 6                          # 낮 맵: 건물 이만큼마다 테이프 1개 (전에 맵 조각 평균 길이와 비슷하게)
 FIXED_SEED = None                       # 숫자를 넣으면 항상 그 시드로 맵을 만듦 (시험용)
-MINUTES_PER_TILE = 20                   # 건물 1칸 = 20분 (30채 x 20 = 낮 600분)
+MINUTES_PER_TILE = 10                   # 건물 1칸 = 10분 (60채 x 10 = 낮 600분, 11/30 20 -> 10)
 NIGHT_MAP_INDEX = 0                     # 밤 맵 번호 (map_data.NIGHT_MAPS, 지금은 1개)
 NIGHT_MINUTES_PER_TILE = 60             # 밤 건물 1채 = 60분 (하루: 낮 600 + 보스 240 + 밤 600 = 1440분)
 SUN_LEFT_X, SUN_RIGHT_X, SUN_Y = 80, 1520, 770     # 해 일직선 길 (화면 좌표, 플레이 칸 맨 위)
@@ -67,8 +67,9 @@ POLE_PEG_SIDES = ('R', 'L', 'R', 'L')   # 못 높이마다 기둥 오른쪽·왼
 CLOTHESLINE_CHANCE = 0.6                # 일반 건물 사이 빨랫줄 확률 (accel -> gap 사이는 항상, 11/16 0.3 -> 0.6)
 LINE_FROM = ('basic', 'pipe', 'accel', 'gap', 'pole')   # 빨랫줄이 시작될 수 있는 앞 타일
 LINE_TO = ('basic', 'pipe', 'accel')    # 빨랫줄이 이어질 수 있는 다음 타일 (gap은 항상)
-HAZARD_CHANCE = (0.2, 0.35, 0.5)        # 건물 한 채에 방해 요소가 나올 확률 (쉬움·보통·어려움 구간)
-HAZARD_FREE = 2                         # 첫 건물 몇 채는 방해 요소 없음 (비둘기도)
+HAZARD_CHANCE = (0.2, 0.35, 0.9)        # 건물 한 채에 방해 요소가 나올 확률 (쉬움·보통·어려움 구간, 11/30 어려움 0.5 -> 0.9)
+HAZARD_DOUBLE_CHANCE = 0.45             # 방해 요소가 나온 건물에 다른 종류가 하나 더 나올 확률 (창문 + 물웅덩이, 11/30)
+HAZARD_FREE = 1                         # 첫 건물 몇 채는 방해 요소 없음 (비둘기도, 11/30 2 -> 1)
 PUDDLE_W, PUDDLE_H = 140, 18            # 물웅덩이 크기 (도로 윗면에 걸침)
 PUDDLE_EDGE = 20                        # 물웅덩이를 타일 양쪽 끝에서 이만큼 안쪽에
 PUDDLE_RISE = 6                         # 물웅덩이가 도로 윗면 위로 올라오는 높이 (나머지는 아래로)
@@ -76,7 +77,7 @@ PUDDLE_SLOW, PUDDLE_AFTER = 0.7, 0.5    # 물웅덩이 속도 배율, 나온 뒤
 PUDDLE_CLIMB_GAP = 80                   # 물웅덩이를 배수관 받침·전봇대 못 x 범위에서 이만큼 떨어뜨림
 PUDDLE_DRAW_Y = ROAD_Y - 10             # 물웅덩이 그림 세로 가운데 (옆에서 본 웅덩이 22px: 수면 = 그림 윗줄이 도로 윗면 바로 위)
 PUDDLE_FRAME = 0.4                      # 물웅덩이 그림 두 장이 바뀌는 간격 (초)
-PIGEON_CHECK_TIME = (4, 8)              # 평평한 지붕에 이만큼 있으면 비둘기를 한 번 굴림 (초, 매번 새로 고름)
+PIGEON_CHECK_TIME = (2, 4)              # 평평한 지붕에 이만큼 있으면 비둘기를 한 번 굴림 (초, 매번 새로 고름, 11/30 (4, 8) -> (2, 4))
 PIGEON_SPAWN_MARGIN = 60                # 비둘기를 화면 오른쪽 끝보다 이만큼 더 밖의 지붕에 미리 앉힘
 PIGEON_ALERT_DX = 500                   # 박스가 이 가로 거리 안으로 다가오면 "!" (그 뒤 PIGEON_ALERT_TIME에 돌진)
 PIGEON_ALERT_TIME = 0.8                 # 앉아서 "!"를 띄우는 시간 (초)

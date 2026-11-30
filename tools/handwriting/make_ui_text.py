@@ -1,6 +1,6 @@
 # 화면에 잠깐 뜨는 글자 그림을 손글씨(Gaegu Bold)로 만듦: 색연필 글자 + 흰 스티커 테두리 + 가는 가위선
 # 저장소 루트에서: python tools/handwriting/make_ui_text.py
-#   resource/ui_plus_minutes.png  "+20분"   낮 점수 (건물 1채 = 20분)
+#   resource/ui_plus_minutes.png  "+10분"   낮 점수 (건물 1채 = 10분)
 #   resource/ui_plus_hour.png     "+1시간"  밤 점수 (건물 1채 = 60분)
 #   resource/ui_plus4h.png        "+4시간"  보스 승리
 #   resource/ui_full.png          "가득 참!" 생명 칸이 꽉 찼을 때
@@ -23,7 +23,7 @@ WHITE = (253, 251, 245)     # 스티커 종이색 (일기장 종이 #FDFBF5)
 LINE = (70, 56, 50)         # 가위선
 
 TEXTS = [
-    ('ui_plus_minutes.png', '+20분', 46, RED),
+    ('ui_plus_minutes.png', '+10분', 46, RED),
     ('ui_plus_hour.png', '+1시간', 46, RED),
     ('ui_plus4h.png', '+4시간', 60, RED),
     ('ui_full.png', '가득 참!', 46, PENCIL),

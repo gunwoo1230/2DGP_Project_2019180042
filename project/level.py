@@ -76,7 +76,8 @@ class Level:
 
     def place_hazards(self, rng):
         # 타일마다 방해 요소 목록 [('window', 창문 번호) / ('puddle', 타일 안 x)], 조각이 없는 맵(보스 무대)은 없음
-        # 첫 건물 몇 채는 없고, 건물마다 많아야 하나, 바로 앞 타일과 같은 종류는 연달아 나오지 않음
+        # 첫 건물 몇 채는 없고, 바로 앞 타일과 같은 종류로 시작하지 않음
+        # 어려움 구간은 HAZARD_DOUBLE_CHANCE로 다른 종류가 하나 더 (창문 + 물웅덩이, 11/30)
         hazards = [[] for _ in self.tiles]
         if rng is None or self.layout is not None:     # 보스 무대·밤 맵에는 없음
             return hazards
@@ -86,10 +87,14 @@ class Level:
             # 앞 조건이 거짓이면 난수를 쓰지 않음 (참고 구현과 같은 난수 순서)
             if i > config.HAZARD_FREE and tile['name'] != 'start'                     and rng.random() < config.HAZARD_CHANCE[difficulty(i - 1)]:
                 kind = rng.choice([k for k in ('window', 'puddle') if k != prev_kind])
-                if kind == 'window':
-                    hazards[i] = [('window', rng.randrange(len(tile['windows'])))]
-                else:
-                    hazards[i] = [('puddle', self.puddle_x(tile['name'], rng))]
+                kinds = [kind]
+                if difficulty(i - 1) == 2 and rng.random() < config.HAZARD_DOUBLE_CHANCE:
+                    kinds.append('puddle' if kind == 'window' else 'window')
+                for k in kinds:
+                    if k == 'window':
+                        hazards[i].append(('window', rng.randrange(len(tile['windows']))))
+                    else:
+                        hazards[i].append(('puddle', self.puddle_x(tile['name'], rng)))
             prev_kind = kind
         return hazards
 

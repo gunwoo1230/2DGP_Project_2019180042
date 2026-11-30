@@ -95,7 +95,7 @@ def dhm(m):
 
 
 def minutes():
-    # 점수 = 쌓인 점수 + 지금 최고 도달 타일 × (밤 60분 / 낮 20분), 결과 화면이면 진 순간의 값
+    # 점수 = 쌓인 점수 + 지금 최고 도달 타일 × (밤 60분 / 낮 10분), 결과 화면이면 진 순간의 값
     if phase == 'result':
         return result_minutes
     per_tile = config.NIGHT_MINUTES_PER_TILE if at_night else config.MINUTES_PER_TILE
