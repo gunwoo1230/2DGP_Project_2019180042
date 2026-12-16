@@ -1,4 +1,11 @@
-from pico2d import open_canvas, close_canvas
+import os
+import sys
+
+# 패키징된 exe(tools/package/build.py)로 실행하면 exe가 있는 폴더를 기준으로 resource/, save/를 찾음
+if getattr(sys, 'frozen', False):
+    os.chdir(os.path.dirname(sys.executable))
+
+from pico2d import open_canvas, close_canvas  # noqa: E402
 
 import image_cache
 image_cache.install()   # 같은 그림은 한 번만 읽음: 게임 모듈을 import하기 전에 (그 안의 load_image가 캐시 함수가 되도록)

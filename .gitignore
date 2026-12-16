@@ -12,3 +12,7 @@ Thumbs.db
 
 # 최고 기록 (게임이 만듦, project/record.py)
 save/
+
+# 패키징 결과 (python tools/package/build.py)
+build/
+dist/
