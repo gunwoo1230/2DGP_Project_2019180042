@@ -19,6 +19,7 @@ import page_turn
 import parts
 import record
 import result
+import screen
 import sound
 import title_mode
 from boss import Boss, BossHpBar, WinText
@@ -442,6 +443,8 @@ def handle_events():
             game_framework.quit()
         elif event.type == SDL_KEYDOWN and event.key == config.MUTE_KEY:
             sound.toggle_mute()     # 결과 화면·장 넘김 중에도 (결과 화면의 아무 키로 치지 않음)
+        elif event.type == SDL_KEYDOWN and event.key == config.FULLSCREEN_KEY:
+            screen.toggle()         # 음소거처럼 결과 화면의 아무 키로 치지 않음
         elif day.phase == 'result':
             # 결과 화면: 받을 수 있게 되면 아무 키(디버그 키 포함)로 1일째 낮부터, 그 전에는 모두 무시
             if event.type == SDL_KEYDOWN and result_screen.ready():

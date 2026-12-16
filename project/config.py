@@ -350,7 +350,7 @@ TITLE_ZOOM_W = 1170                     # 다 확대했을 때 화면 폭이 보
 TITLE_ZOOM_W_EASE = 1.5                 # 폭은 1 - (1 - k)^이 값으로 먼저 줄임 (돌면서 화면 모서리가 사진 밖으로 나가지 않게)
 
 # 소리 (w4_5 SND, sound.py): 최종 볼륨 = 부른 볼륨 × SFX_GAIN[이름] × SFX_VOLUME (BGM은 BGM_GAIN[이름] × BGM_VOLUME), 0 ~ 1
-from sdl2 import SDLK_m  # noqa: E402
+from sdl2 import SDLK_F11, SDLK_m  # noqa: E402
 BGM_VOLUME = 0.6                        # BGM 전체
 SFX_VOLUME = 1.0                        # 효과음 전체
 BGM_GAIN = {'bgm_result': 0.6}          # 곡마다 보정 (없으면 1.0), 결과 곡은 징글 뒤 작게
@@ -375,6 +375,8 @@ DRUNK_HICCUP_EVERY = (3, 7)             # 취객 딸꾹 간격 (초, 매번 무�
 DRUNK_HICCUP_MIN = 0.05                 # 거리 볼륨이 이보다 클 때만 딸꾹
 TITLE_QUIT_DELAY = 0.15                 # 그만하기: 누름 소리가 들리도록 이만큼 뒤 종료 (초)
 MUTE_KEY = SDLK_m                       # 음소거 켜고 끄기 (모든 모드)
+FULLSCREEN = True                       # 전체화면으로 시작 (screen.py, 바탕화면 해상도에 맞춰 늘림)
+FULLSCREEN_KEY = SDLK_F11               # 전체화면 켜고 끄기 (모든 모드)
 SOUND_UI_SIZE = 22                      # 음소거 표시·디버그 글자 크기
 SOUND_MUTE_POS = (1560, 785)            # '소리 끔' 오른쪽 끝 x, 글자 가운데 y (화면 좌표, 아래가 0): 그림 칸 오른쪽 위 안
 SOUND_MUTE_COLOR = (130, 130, 130)

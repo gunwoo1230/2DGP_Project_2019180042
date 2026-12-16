@@ -33,6 +33,7 @@ from sdl2 import (SDL_BLENDMODE_ADD, SDL_BLENDMODE_BLEND, SDL_BLENDMODE_MOD, SDL
 
 import config
 import game_framework
+import screen
 import image_cache
 import page_turn
 import play_mode
@@ -217,6 +218,8 @@ def handle_events():
             game_framework.quit()
         elif event.type == SDL_KEYDOWN and event.key == config.MUTE_KEY:
             sound.toggle_mute()
+        elif event.type == SDL_KEYDOWN and event.key == config.FULLSCREEN_KEY:
+            screen.toggle()
         elif zoom is not None:
             continue                    # 게임 시작 확대 중에는 입력을 받지 않음
         elif event.type == SDL_MOUSEMOTION:
